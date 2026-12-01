@@ -1,0 +1,39 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- L'application garde sa charte claire rouge / bordeaux / blanc,
+         même lorsque le téléphone est en mode sombre (lisibilité médicale).
+         Le thème de base est donc identique à celui de values/themes.xml. -->
+    <style name="Base.Theme.BloodConnect" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/bc_rouge</item>
+        <item name="colorOnPrimary">@color/bc_blanc</item>
+        <item name="colorPrimaryContainer">@color/bc_rouge_pale</item>
+        <item name="colorOnPrimaryContainer">@color/bc_bordeaux</item>
+        <item name="colorSecondary">@color/bc_bordeaux</item>
+        <item name="colorOnSecondary">@color/bc_blanc</item>
+        <item name="colorSecondaryContainer">@color/bc_rouge_pale_2</item>
+        <item name="colorOnSecondaryContainer">@color/bc_bordeaux_fonce</item>
+        <item name="colorTertiary">@color/bc_succes</item>
+        <item name="colorError">@color/bc_rouge</item>
+        <item name="android:colorBackground">@color/bc_fond</item>
+        <item name="colorSurface">@color/bc_surface</item>
+        <item name="colorOnSurface">@color/bc_texte</item>
+        <item name="colorOnSurfaceVariant">@color/bc_texte_secondaire</item>
+        <item name="colorSurfaceContainer">@color/bc_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/bc_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/bc_surface</item>
+        <item name="colorOutline">@color/bc_contour_fort</item>
+        <item name="colorOutlineVariant">@color/bc_contour</item>
+        <item name="colorControlActivated">@color/bc_rouge</item>
+        <item name="colorAccent">@color/bc_rouge</item>
+        <item name="android:textColorPrimary">@color/bc_texte</item>
+        <item name="android:textColorSecondary">@color/bc_texte_secondaire</item>
+        <item name="android:textColorHint">@color/bc_texte_indice</item>
+        <item name="android:textColorHighlight">@color/bc_rouge_pale_2</item>
+        <item name="android:windowAnimationStyle">@style/BC.Animation.Activite</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <item name="android:navigationBarColor">@color/bc_surface</item>
+        <item name="android:statusBarColor">@color/bc_bordeaux</item>
+        <item name="materialAlertDialogTheme">@style/BC.Dialogue</item>
+        <item name="alertDialogTheme">@style/BC.Dialogue.Compat</item>
+    </style>
+</resources>

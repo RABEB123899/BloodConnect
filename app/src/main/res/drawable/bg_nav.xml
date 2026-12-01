@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Barre de navigation inférieure : blanche, fin trait supérieur -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><solid android:color="@color/bc_contour"/></shape></item>
+    <item android:top="1dp"><shape><solid android:color="@color/bc_surface"/></shape></item>
+</layer-list>

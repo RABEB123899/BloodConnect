@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carte d'une demande de sang : groupe sanguin, quantité, urgence, statut -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dashboard_card"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <!-- Groupe sanguin -->
+
+        <TextView
+            android:id="@+id/itemGroupe"
+            android:layout_width="58dp"
+            android:layout_height="58dp"
+            android:background="@drawable/bg_groupe_sanguin"
+            android:fontFamily="sans-serif-black"
+            android:gravity="center"
+            android:textColor="@color/bc_blanc"
+            android:textSize="19sp"
+            tools:text="O+"/>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="14dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/itemEtablissement"
+                style="@style/BC.Texte.SousTitre"
+                android:layout_width="match_parent"
+                android:maxLines="2"
+                android:ellipsize="end"
+                tools:text="Hôpital Charles Nicolle"/>
+
+            <TextView
+                android:id="@+id/itemQuantite"
+                style="@style/BC.Texte.Legende"
+                android:layout_width="match_parent"
+                android:layout_marginTop="2dp"
+                tools:text="3 poche(s) · Urgente"/>
+
+            <!-- Niveau d'urgence et statut -->
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/itemUrgenceDemande"
+                    style="@style/BC.Badge"
+                    android:layout_marginEnd="6dp"
+                    android:drawablePadding="4dp"
+                    app:drawableStartCompat="@drawable/ic_urgence_mini"
+                    tools:text="Urgente"/>
+
+                <TextView
+                    android:id="@+id/itemStatutDemande"
+                    style="@style/BC.Badge"
+                    tools:text="● En attente"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Dates et demandeur -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_pastille_grise"
+        android:orientation="vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="10dp">
+
+        <TextView
+            android:id="@+id/itemDates"
+            style="@style/BC.Texte.Info"
+            android:textColor="@color/bc_texte"
+            app:drawableStartCompat="@drawable/ic_calendar"
+            app:drawableTint="@color/bc_rouge"
+            tools:text="Le 27/11/2026 · avant le 05/12/2026"/>
+
+        <TextView
+            android:id="@+id/itemDemandeur"
+            style="@style/BC.Texte.Info"
+            android:textColor="@color/bc_texte"
+            android:visibility="gone"
+            app:drawableStartCompat="@drawable/ic_person"
+            app:drawableTint="@color/bc_rouge"
+            tools:text="Mohamed Ben Ali"
+            tools:visibility="visible"/>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/itemDescriptionDemande"
+        style="@style/BC.Texte.Corps"
+        android:layout_width="match_parent"
+        android:layout_marginTop="10dp"
+        android:maxLines="3"
+        android:ellipsize="end"
+        android:textSize="13sp"
+        tools:text="Patient opéré, besoin urgent"/>
+
+    <!-- Actions (masquées en lecture seule) -->
+
+    <LinearLayout
+        android:id="@+id/zoneActionsDemande"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:baselineAligned="false"
+        android:divider="@drawable/bc_espace_actions"
+        android:showDividers="middle"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/btnModifierItemDemande"
+            style="@style/BC.ActionCarte.Neutre">
+
+            <ImageView
+                style="@style/BC.ActionCarte.Icone"
+                android:src="@drawable/ic_edit"
+                app:tint="@color/bc_texte"/>
+
+            <TextView
+                style="@style/BC.ActionCarte.Texte"
+                android:text="@string/gestion_modifier"
+                android:textColor="@color/bc_texte"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnAnnulerItemDemande"
+            style="@style/BC.ActionCarte.Danger">
+
+            <ImageView
+                style="@style/BC.ActionCarte.Icone"
+                android:src="@drawable/ic_cancel"
+                app:tint="@color/bc_rouge"/>
+
+            <TextView
+                style="@style/BC.ActionCarte.Texte"
+                android:text="@string/demande_annuler"
+                android:textColor="@color/bc_rouge"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

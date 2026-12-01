@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Page de bienvenue (AccueilActivity) : charte graphique (textes dans strings.xml) -->
+<resources>
+
+    <!-- Charte graphique -->
+    <color name="accueil_rouge">#D3122F</color>
+    <color name="accueil_bordeaux">#8C0A22</color>
+    <color name="accueil_rouge_clair">#FDEDF0</color>
+    <color name="accueil_blanc">#FFFFFF</color>
+    <color name="accueil_gris">#1D1719</color>
+    <color name="accueil_gris_doux">#6E6468</color>
+    <color name="accueil_vert">#16935A</color>
+</resources>

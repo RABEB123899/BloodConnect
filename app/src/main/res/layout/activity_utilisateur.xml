@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Administrateur : consultation des utilisateurs (recherche, filtres rôle et statut) -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bc_fond"
+    android:orientation="vertical"
+    tools:context=".activities.UtilisateurActivity">
+
+    <!-- Barre d'en-tête -->
+
+    <LinearLayout
+        android:id="@id/entete"
+        style="@style/BC.Barre">
+
+        <ImageView
+            android:id="@+id/btnRetourUtilisateurs"
+            style="@style/BC.Barre.Bouton"
+            android:src="@drawable/ic_back"
+            android:contentDescription="@string/campagne_retour"/>
+
+        <TextView
+            style="@style/BC.Barre.Titre"
+            android:text="@string/admin_titre_liste"/>
+
+        <ImageView
+            android:id="@+id/btnAjouterUtilisateurHaut"
+            style="@style/BC.Barre.Bouton"
+            android:src="@drawable/ic_ajout_personne"
+            android:contentDescription="@string/admin_titre_ajout"/>
+
+    </LinearLayout>
+
+    <!-- Recherche -->
+
+    <EditText
+        android:id="@+id/edtRechercheUtilisateur"
+        style="@style/BC.Recherche"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="16dp"
+        android:hint="@string/admin_hint_recherche"/>
+
+    <!-- Filtres : rôle et statut -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_pastille_rouge"
+            android:padding="10dp"
+            android:src="@drawable/ic_filtre"
+            android:importantForAccessibility="no"
+            app:tint="@color/bc_rouge"/>
+
+        <Spinner
+            android:id="@+id/spinnerFiltreRole"
+            style="@style/BC.Spinner"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_spinner_pilule"/>
+
+        <Spinner
+            android:id="@+id/spinnerFiltreStatut"
+            style="@style/BC.Spinner"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_spinner_pilule"/>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtNombreUtilisateurs"
+        style="@style/BC.Texte.TitreSection"
+        android:layout_width="match_parent"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="10dp"
+        tools:text="Utilisateurs (0)"/>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/listUtilisateurs"
+            style="@style/BC.Liste"
+            tools:listitem="@layout/item_utilisateur"/>
+
+        <TextView
+            android:id="@+id/txtAucunUtilisateur"
+            style="@style/BC.Vide"
+            android:text="@string/admin_aucun_utilisateur"
+            android:visibility="gone"/>
+
+    </FrameLayout>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnNouvelUtilisateur"
+        style="@style/BC.Bouton.Principal"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/admin_bouton_nouvel"/>
+
+</LinearLayout>

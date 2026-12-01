@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bouton principal : dégradé rouge vers bordeaux, effet d'onde au toucher -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#40FFFFFF">
+    <item>
+        <selector>
+            <item android:state_enabled="false">
+                <shape><solid android:color="#E3C9CF"/><corners android:radius="16dp"/></shape>
+            </item>
+            <item>
+                <shape>
+                    <gradient android:angle="315" android:startColor="@color/bc_rouge_vif" android:endColor="@color/bc_bordeaux"/>
+                    <corners android:radius="16dp"/>
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

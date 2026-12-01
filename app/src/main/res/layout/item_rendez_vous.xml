@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carte d'un rendez-vous (Agent) : donneur, date, heure, statut, actions -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dashboard_card"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            style="@style/BC.Pastille.Bleue"
+            android:src="@drawable/ic_person"
+            android:importantForAccessibility="no"/>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/itemNomRDV"
+                style="@style/BC.Texte.SousTitre"
+                android:layout_width="match_parent"
+                tools:text="Donneur de test"/>
+
+            <TextView
+                android:id="@+id/itemContactRDV"
+                style="@style/BC.Texte.Legende"
+                android:layout_width="match_parent"
+                android:layout_marginTop="2dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                tools:text="donneur@demo.tn · 00000000"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/itemStatutRDV"
+            style="@style/BC.Badge"
+            tools:text="● En attente"/>
+
+    </LinearLayout>
+
+    <!-- Date et heure -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_pastille_grise"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="10dp">
+
+        <TextView
+            android:id="@+id/itemDateRDV"
+            style="@style/BC.Texte.Info"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:textColor="@color/bc_texte"
+            app:drawableStartCompat="@drawable/ic_calendar"
+            app:drawableTint="@color/bc_rouge"
+            tools:text="30/11/2026"/>
+
+        <TextView
+            android:id="@+id/itemHeureRDV"
+            style="@style/BC.Texte.Info"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:textColor="@color/bc_texte"
+            app:drawableStartCompat="@drawable/ic_clock"
+            app:drawableTint="@color/bc_rouge"
+            tools:text="10:30"/>
+
+    </LinearLayout>
+
+    <!-- Actions -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:baselineAligned="false"
+        android:divider="@drawable/bc_espace_actions"
+        android:showDividers="middle"
+        android:orientation="horizontal">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnConfirmerRDV"
+            style="@style/BC.Bouton"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_action_succes"
+            android:drawableStart="@drawable/ic_confirmed"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="@string/inscription_confirmer"
+            android:textColor="@color/bc_succes"
+            android:textSize="13sp"
+            app:drawableTint="@color/bc_succes"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnAnnulerRDV"
+            style="@style/BC.Bouton"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_action_danger"
+            android:drawableStart="@drawable/ic_cancel"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="@string/inscription_annuler"
+            android:textColor="@color/bc_rouge"
+            android:textSize="13sp"
+            app:drawableTint="@color/bc_rouge"/>
+
+    </LinearLayout>
+
+</LinearLayout>

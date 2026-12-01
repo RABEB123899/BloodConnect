@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Identifiants communs utilisés par BaseActivity pour l'affichage bord à bord -->
+<resources>
+    <item name="entete" type="id"/>
+    <item name="barreNav" type="id"/>
+</resources>

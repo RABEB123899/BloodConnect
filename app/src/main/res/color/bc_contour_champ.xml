@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contour des champs Material : rouge au focus -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/bc_rouge" android:state_focused="true"/>
+    <item android:color="@color/bc_rouge" android:state_hovered="true"/>
+    <item android:color="@color/bc_contour_fort"/>
+</selector>

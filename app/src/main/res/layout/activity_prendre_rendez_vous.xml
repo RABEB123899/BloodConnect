@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Donneur : prise de rendez-vous (centre, date, heure) -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bc_fond"
+    android:orientation="vertical"
+    tools:context=".activities.PrendreRendezVousActivity">
+
+    <!-- Barre d'en-tête -->
+
+    <LinearLayout
+        android:id="@id/entete"
+        style="@style/BC.Barre">
+
+        <ImageView
+            android:id="@+id/btnRetourPrendreRDV"
+            style="@style/BC.Barre.Bouton"
+            android:src="@drawable/ic_back"
+            android:contentDescription="@string/campagne_retour"/>
+
+        <TextView
+            style="@style/BC.Barre.Titre"
+            android:text="@string/bc_rdv_titre"/>
+
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Présentation -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:paddingBottom="12dp">
+
+                <ImageView
+                    style="@style/BC.Pastille"
+                    android:layout_width="@dimen/bc_pastille_icone_l"
+                    android:layout_height="@dimen/bc_pastille_icone_l"
+                    android:padding="13dp"
+                    android:src="@drawable/ic_calendar"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/BC.Texte.Titre"
+                        android:text="@string/bc_rdv_nouveau"
+                        android:textSize="20sp"/>
+
+                    <TextView
+                        style="@style/BC.Texte.Legende"
+                        android:text="@string/bc_rdv_sous_titre"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Formulaire -->
+
+            <LinearLayout
+                style="@style/BC.Carte"
+                android:paddingTop="4dp">
+
+                <TextView
+                    style="@style/BC.Texte.Label"
+                    android:text="@string/bc_rdv_centre"/>
+
+                <Spinner
+                    android:id="@+id/spinnerCentresRDV"
+                    style="@style/BC.Spinner"/>
+
+                <TextView
+                    style="@style/BC.Texte.Label"
+                    android:text="@string/bc_rdv_date"/>
+
+                <EditText
+                    android:id="@+id/edtDateRDV"
+                    style="@style/BC.Champ"
+                    android:clickable="true"
+                    android:cursorVisible="false"
+                    android:drawableStart="@drawable/ic_calendar"
+                    android:drawableEnd="@drawable/ic_chevron_bas"
+                    android:focusable="false"
+                    android:hint="@string/bc_rdv_hint_date"/>
+
+                <TextView
+                    style="@style/BC.Texte.Label"
+                    android:text="@string/bc_rdv_heure"/>
+
+                <EditText
+                    android:id="@+id/edtHeureRDV"
+                    style="@style/BC.Champ"
+                    android:layout_marginBottom="16dp"
+                    android:clickable="true"
+                    android:cursorVisible="false"
+                    android:drawableStart="@drawable/ic_clock"
+                    android:drawableEnd="@drawable/ic_chevron_bas"
+                    android:focusable="false"
+                    android:hint="@string/bc_rdv_hint_heure"/>
+
+            </LinearLayout>
+
+            <!-- Information -->
+
+            <TextView
+                style="@style/BC.Texte.Erreur"
+                android:background="@drawable/bg_alerte_attente"
+                android:drawableStart="@drawable/ic_clock"
+                android:text="@string/bc_rdv_info"
+                android:textColor="@color/bc_attente_texte"
+                app:drawableTint="@color/bc_attente"/>
+
+            <TextView
+                android:id="@+id/txtErreurRDV"
+                style="@style/BC.Texte.Erreur"
+                android:visibility="gone"/>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnReserverRDV"
+                style="@style/BC.Bouton.Principal"
+                android:layout_marginTop="20dp"
+                android:drawableStart="@drawable/ic_confirmed"
+                android:paddingStart="24dp"
+                android:paddingEnd="48dp"
+                android:text="@string/bc_rdv_reserver"/>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnAnnulerReservation"
+                style="@style/BC.Bouton.Contour"
+                android:layout_marginTop="12dp"
+                android:text="@string/campagne_bouton_annuler"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

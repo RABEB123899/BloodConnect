@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Illustration de la page de bienvenue : une poche de sang reliée à un
+     cœur (le don), un badge de confirmation vert et des éléments décoratifs. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="200dp"
+    android:height="137.5dp"
+    android:viewportWidth="320"
+    android:viewportHeight="220">
+
+    <!-- Disque de fond rouge clair -->
+    <path
+        android:fillColor="#F8E8EB"
+        android:pathData="M62,112a98,98 0,1 0,196 0a98,98 0,1 0,-196 0Z"/>
+
+    <!-- Ombre au sol -->
+    <path
+        android:fillColor="#F1D3D9"
+        android:pathData="M58,206a102,7 0,1 0,204 0a102,7 0,1 0,-204 0Z"/>
+
+    <!-- Décor : croix médicales et points -->
+    <path
+        android:fillColor="#E7B3BE"
+        android:pathData="M30,52h6v-6h4v6h6v4h-6v6h-4v-6h-6Z"/>
+    <path
+        android:fillColor="#E7B3BE"
+        android:pathData="M282,36h5v-5h3v5h5v3h-5v5h-3v-5h-5Z"/>
+    <path
+        android:fillColor="#F2C4CD"
+        android:pathData="M290,96a5,5 0,1 0,10 0a5,5 0,1 0,-10 0Z"/>
+    <path
+        android:fillColor="#F2C4CD"
+        android:pathData="M22,150a4,4 0,1 0,8 0a4,4 0,1 0,-8 0Z"/>
+    <path
+        android:fillColor="#F2C4CD"
+        android:pathData="M150,36C147,41 143,45 143,49A7,7 0,0 0,157 49C157,45 153,41 150,36Z"/>
+
+    <!-- Tube : de la poche vers le cœur -->
+    <path
+        android:strokeColor="#B5092B"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:pathData="M96,154C96,204 172,208 205,148"/>
+
+    <!-- Anneau de suspension -->
+    <path
+        android:strokeColor="#800020"
+        android:strokeWidth="3"
+        android:pathData="M90,22a6,6 0,1 0,12 0a6,6 0,1 0,-12 0Z"/>
+
+    <!-- Poche de sang : contour -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#B5092B"
+        android:strokeWidth="3.5"
+        android:pathData="M76,30h40a14,14 0,0 1,14 14v84a16,16 0,0 1,-16 16h-36a16,16 0,0 1,-16 -16v-84a14,14 0,0 1,14 -14Z"/>
+
+    <!-- Poche de sang : contenu -->
+    <path android:pathData="M67,72h58v56a11,11 0,0 1,-11 11h-36a11,11 0,0 1,-11 -11Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="96"
+                android:startY="72"
+                android:endX="96"
+                android:endY="139"
+                android:startColor="#D0153C"
+                android:endColor="#800020"/>
+        </aapt:attr>
+    </path>
+
+    <!-- Niveau : graduations -->
+    <path
+        android:strokeColor="#E7B3BE"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M112,44h8M114,54h6M112,64h8"/>
+
+    <!-- Étiquette -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M80,86h32a5,5 0,0 1,5 5v20a5,5 0,0 1,-5 5h-32a5,5 0,0 1,-5 -5v-20a5,5 0,0 1,5 -5Z"/>
+    <path
+        android:fillColor="#B5092B"
+        android:pathData="M87,98h18v6h-18ZM93,92h6v18h-6Z"/>
+
+    <!-- Embout de la poche -->
+    <path
+        android:fillColor="#800020"
+        android:pathData="M90,143h12v8a3,3 0,0 1,-3 3h-6a3,3 0,0 1,-3 -3Z"/>
+
+    <!-- Cœur -->
+    <path android:pathData="M232,162C195,138 183,119 183,100C183,84 195,73 209,73C219,73 227,79 232,87C237,79 245,73 255,73C269,73 281,84 281,100C281,119 269,138 232,162Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="195"
+                android:startY="76"
+                android:endX="268"
+                android:endY="160"
+                android:startColor="#D0153C"
+                android:endColor="#800020"/>
+        </aapt:attr>
+    </path>
+
+    <!-- Reflet du cœur -->
+    <path
+        android:strokeColor="#55FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M193,98C193,90 199,84 206,83"/>
+
+    <!-- Battement de cœur -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M196,112H213L220,97L228,127L237,104L243,112H268"/>
+
+    <!-- Badge de confirmation -->
+    <path
+        android:fillColor="@color/accueil_vert"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:pathData="M255,154a16,16 0,1 0,32 0a16,16 0,1 0,-32 0Z"/>
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M263,154L269,160L280,148"/>
+
+</vector>

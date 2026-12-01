@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Donneur : gestion de la disponibilité (interrupteur + statut) -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bc_fond"
+    android:orientation="vertical"
+    tools:context=".activities.DisponibiliteActivity">
+
+    <!-- Barre d'en-tête -->
+
+    <LinearLayout
+        android:id="@id/entete"
+        style="@style/BC.Barre">
+
+        <ImageView
+            android:id="@+id/btnRetourDisponibilite"
+            style="@style/BC.Barre.Bouton"
+            android:src="@drawable/ic_back"
+            android:contentDescription="@string/campagne_retour"/>
+
+        <TextView
+            style="@style/BC.Barre.Titre"
+            android:text="@string/donneur_disponibilite"/>
+
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Présentation -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="12dp"
+                android:paddingBottom="20dp">
+
+                <ImageView
+                    style="@style/BC.Pastille"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:padding="18dp"
+                    android:src="@drawable/ic_coeur"/>
+
+                <TextView
+                    style="@style/BC.Texte.Titre"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/donneur_disponibilite"/>
+
+                <TextView
+                    style="@style/BC.Texte.Corps"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:text="@string/bc_dispo_sous_titre"/>
+
+            </LinearLayout>
+
+            <!-- Statut -->
+
+            <LinearLayout style="@style/BC.Carte">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/BC.Texte.SousTitre"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="@string/bc_donneur_dispo"/>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchDisponibilite"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+
+                </LinearLayout>
+
+                <View
+                    style="@style/BC.Separateur"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="14dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/imgStatutDisponibilite"
+                        android:layout_width="@dimen/bc_pastille_icone_l"
+                        android:layout_height="@dimen/bc_pastille_icone_l"
+                        android:background="@drawable/bg_pastille_grise"
+                        android:padding="13dp"
+                        android:src="@drawable/ic_confirmed"
+                        android:importantForAccessibility="no"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="14dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txtStatutDisponibilite"
+                            style="@style/BC.Texte.Titre"
+                            android:textSize="19sp"
+                            tools:text="Disponible"/>
+
+                        <TextView
+                            android:id="@+id/txtDescriptionDisponibilite"
+                            style="@style/BC.Texte.Corps"
+                            android:layout_marginTop="2dp"
+                            android:textSize="13sp"
+                            tools:text="Je suis disponible pour donner mon sang."/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Information -->
+
+            <TextView
+                style="@style/BC.Texte.Erreur"
+                android:background="@drawable/bg_alerte_info"
+                android:text="@string/bc_dispo_info"
+                android:textColor="@color/bc_info"
+                app:drawableTint="@color/bc_info"/>
+
+            <TextView
+                android:id="@+id/txtMessageDisponibilite"
+                style="@style/BC.Texte"
+                android:layout_width="match_parent"
+                android:layout_marginTop="14dp"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:visibility="gone"/>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnEnregistrerDisponibilite"
+                style="@style/BC.Bouton.Principal"
+                android:layout_marginTop="20dp"
+                android:text="@string/bc_dispo_enregistrer"/>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnAnnulerDisponibilite"
+                style="@style/BC.Bouton.Contour"
+                android:layout_marginTop="12dp"
+                android:text="@string/campagne_bouton_annuler"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

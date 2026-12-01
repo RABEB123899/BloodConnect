@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fiche « Mon profil » affichée dans une boîte de dialogue (BaseActivity.afficherProfil) -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- En-tête dégradé : avatar, nom, rôle -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_entete_profil"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingTop="24dp"
+        android:paddingBottom="20dp">
+
+        <ImageView
+            android:id="@+id/imgProfil"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:background="@drawable/bg_avatar"
+            android:padding="18dp"
+            android:src="@drawable/ic_person"
+            app:tint="@color/bc_blanc"
+            android:importantForAccessibility="no"/>
+
+        <TextView
+            android:id="@+id/txtProfilNom"
+            style="@style/BC.Texte.Titre"
+            android:layout_marginTop="10dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:gravity="center"
+            android:textColor="@color/bc_blanc"
+            android:textSize="20sp"
+            tools:text="Ahmed Ben Ali"/>
+
+        <TextView
+            android:id="@+id/txtProfilRole"
+            style="@style/BC.Badge"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_badge_blanc"
+            android:textColor="@color/bc_blanc"
+            tools:text="Donneur"/>
+
+    </LinearLayout>
+
+    <!-- Coordonnées -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="12dp">
+
+        <TextView
+            android:id="@+id/txtProfilEmail"
+            style="@style/BC.Texte.Info"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/bc_texte"
+            android:textSize="14sp"
+            app:drawableStartCompat="@drawable/ic_email"
+            app:drawableTint="@color/bc_rouge"
+            tools:text="donneur@demo.tn"/>
+
+        <TextView
+            android:id="@+id/txtProfilTelephone"
+            style="@style/BC.Texte.Info"
+            android:layout_marginTop="14dp"
+            android:textColor="@color/bc_texte"
+            android:textSize="14sp"
+            app:drawableStartCompat="@drawable/ic_phone"
+            app:drawableTint="@color/bc_rouge"
+            tools:text="22000000"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_shield"
+                app:tint="@color/bc_rouge"
+                android:importantForAccessibility="no"/>
+
+            <TextView
+                style="@style/BC.Texte"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:text="@string/bc_profil_statut"
+                android:textColor="@color/bc_texte"/>
+
+            <TextView
+                android:id="@+id/txtProfilStatut"
+                style="@style/BC.Badge"
+                tools:text="Actif"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

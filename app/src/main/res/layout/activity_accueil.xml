@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Page de bienvenue : bandeau dégradé (logo, slogan, illustration),
+     présentation courte, trois atouts, puis « Se connecter » / « Créer un compte ».
+     ScrollView + fillViewport : tout reste accessible sur un petit écran. -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/accueilRacine"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bc_blanc"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    tools:context=".activities.AccueilActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- ===== Bandeau dégradé ===== -->
+
+        <LinearLayout
+            android:id="@+id/heroAccueil"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_hero_accueil"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="30dp">
+
+            <!-- Logo + nom + slogan -->
+
+            <LinearLayout
+                android:id="@+id/blocEnteteAccueil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/bg_rond_blanc"
+                    android:elevation="4dp"
+                    android:padding="7dp"
+                    android:src="@drawable/logo_bloodconnect_accueil"
+                    android:importantForAccessibility="no"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/BC.Texte.Titre"
+                        android:text="@string/app_name"
+                        android:textColor="@color/bc_blanc"
+                        android:textSize="23sp"/>
+
+                    <TextView
+                        style="@style/BC.Texte"
+                        android:layout_marginTop="3dp"
+                        android:background="@drawable/bg_badge_blanc"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:paddingTop="2dp"
+                        android:paddingBottom="2dp"
+                        android:text="@string/accueil_slogan"
+                        android:textColor="@color/bc_blanc"
+                        android:textSize="11sp"/>
+
+                </LinearLayout>
+
+                <!-- Changer la langue -->
+
+                <TextView
+                    android:id="@+id/btnLangueAccueil"
+                    style="@style/BC.Texte"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_puce_langue"
+                    android:contentDescription="@string/langue_changer"
+                    android:drawableStart="@drawable/ic_langue"
+                    android:drawablePadding="6dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center_vertical"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="12dp"
+                    android:textColor="@color/bc_blanc"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    app:drawableTint="@color/bc_blanc"
+                    tools:text="FR"/>
+
+            </LinearLayout>
+
+            <!-- Illustration dans un médaillon blanc -->
+
+            <FrameLayout
+                android:id="@+id/imgIllustrationAccueil"
+                android:layout_width="@dimen/bc_illustration_accueil"
+                android:layout_height="@dimen/bc_illustration_accueil"
+                android:layout_marginTop="22dp"
+                android:background="@drawable/bg_rond_blanc"
+                android:elevation="10dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="18dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/illustration_don_sang"
+                    android:contentDescription="@string/accueil_illustration"/>
+
+            </FrameLayout>
+
+        </LinearLayout>
+
+        <!-- ===== Présentation ===== -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:paddingTop="24dp"
+            android:paddingBottom="16dp">
+
+            <TextView
+                android:id="@+id/txtTitreAccueil"
+                style="@style/BC.Texte.Affiche"
+                android:layout_width="match_parent"
+                android:text="@string/accueil_titre"
+                android:textSize="26sp"/>
+
+            <TextView
+                android:id="@+id/txtDescriptionAccueil"
+                style="@style/BC.Texte.Corps"
+                android:layout_width="match_parent"
+                android:layout_marginTop="10dp"
+                android:lineSpacingExtra="3dp"
+                android:text="@string/accueil_description"
+                android:textSize="15sp"/>
+
+            <!-- Trois atouts : Donner / Localiser / Réserver -->
+
+            <LinearLayout
+                android:id="@+id/blocCartesAccueil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:layout_marginStart="-6dp"
+                android:layout_marginEnd="-6dp"
+                android:baselineAligned="false"
+                android:clipToPadding="false"
+                android:orientation="horizontal"
+                android:paddingBottom="4dp">
+
+                <LinearLayout
+                    style="@style/BC.Tuile"
+                    android:layout_height="match_parent"
+                    android:clickable="false"
+                    android:focusable="false">
+
+                    <ImageView
+                        style="@style/BC.Pastille"
+                        android:src="@drawable/ic_goutte_pleine"/>
+
+                    <TextView
+                        style="@style/BC.Tuile.Texte"
+                        android:text="@string/accueil_carte_donner"/>
+
+                    <TextView
+                        style="@style/BC.Texte.Legende"
+                        android:layout_marginTop="2dp"
+                        android:gravity="center"
+                        android:text="@string/accueil_carte_donner_detail"
+                        android:textSize="11sp"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/BC.Tuile"
+                    android:layout_height="match_parent"
+                    android:clickable="false"
+                    android:focusable="false">
+
+                    <ImageView
+                        style="@style/BC.Pastille.Bleue"
+                        android:src="@drawable/ic_location"/>
+
+                    <TextView
+                        style="@style/BC.Tuile.Texte"
+                        android:text="@string/accueil_carte_localiser"/>
+
+                    <TextView
+                        style="@style/BC.Texte.Legende"
+                        android:layout_marginTop="2dp"
+                        android:gravity="center"
+                        android:text="@string/accueil_carte_localiser_detail"
+                        android:textSize="11sp"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/BC.Tuile"
+                    android:layout_height="match_parent"
+                    android:clickable="false"
+                    android:focusable="false">
+
+                    <ImageView
+                        style="@style/BC.Pastille.Verte"
+                        android:src="@drawable/ic_calendar"/>
+
+                    <TextView
+                        style="@style/BC.Tuile.Texte"
+                        android:text="@string/accueil_carte_reserver"/>
+
+                    <TextView
+                        style="@style/BC.Texte.Legende"
+                        android:layout_marginTop="2dp"
+                        android:gravity="center"
+                        android:text="@string/accueil_carte_reserver_detail"
+                        android:textSize="11sp"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:minHeight="20dp"/>
+
+            <!-- Boutons -->
+
+            <LinearLayout
+                android:id="@+id/blocBoutonsAccueil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnAccueilConnexion"
+                    style="@style/BC.Bouton.Principal"
+                    android:layout_height="56dp"
+                    android:drawableEnd="@drawable/ic_fleche_droite"
+                    android:paddingStart="48dp"
+                    android:paddingEnd="22dp"
+                    android:text="@string/accueil_se_connecter"
+                    android:textSize="16sp"/>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnAccueilCreerCompte"
+                    style="@style/BC.Bouton.Contour"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/accueil_creer_compte"
+                    android:textSize="16sp"/>
+
+                <TextView
+                    style="@style/BC.Texte.Legende"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center"
+                    android:text="@string/accueil_pied"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Valeurs utilisées uniquement par les attributs tools: (aperçu du mode
+     Design d'Android Studio). À l'exécution, le Spinner de la carte est
+     rempli par MapsActivity (tableau DISTANCES). -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string-array name="apercu_distances_carte" tools:ignore="UnusedResources">
+        <item>Toutes les distances</item>
+        <item>5 km</item>
+        <item>10 km</item>
+        <item>20 km</item>
+        <item>50 km</item>
+    </string-array>
+
+</resources>

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Agent : gestion des inscriptions (statistiques, filtre par campagne, recherche) -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bc_fond"
+    android:orientation="vertical"
+    tools:context=".activities.InscriptionActivity">
+
+    <!-- Barre d'en-tête -->
+
+    <LinearLayout
+        android:id="@id/entete"
+        style="@style/BC.Barre">
+
+        <ImageView
+            android:id="@+id/btnRetourInscriptions"
+            style="@style/BC.Barre.Bouton"
+            android:src="@drawable/ic_back"
+            android:contentDescription="@string/campagne_retour"/>
+
+        <TextView
+            style="@style/BC.Barre.Titre"
+            android:text="@string/inscription_titre_ecran"/>
+
+        <ImageView
+            style="@style/BC.Barre.Bouton"
+            android:clickable="false"
+            android:src="@drawable/ic_users"
+            android:importantForAccessibility="no"/>
+
+    </LinearLayout>
+
+    <!-- Statistiques -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="10dp">
+
+        <LinearLayout
+            style="@style/BC.CarteStat"
+            android:clickable="false"
+            android:focusable="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                style="@style/BC.Pastille"
+                android:src="@drawable/ic_users"/>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtTotalInscrits"
+                    style="@style/BC.CarteStat.Chiffre"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/agent_valeur_zero"
+                    android:textSize="22sp"/>
+
+                <TextView
+                    style="@style/BC.CarteStat.Libelle"
+                    android:text="@string/inscription_total_inscrits"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/BC.CarteStat"
+            android:clickable="false"
+            android:focusable="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                style="@style/BC.Pastille.Verte"
+                android:src="@drawable/ic_confirmed"/>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtTotalConfirmes"
+                    style="@style/BC.CarteStat.Chiffre"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/agent_valeur_zero"
+                    android:textSize="22sp"/>
+
+                <TextView
+                    style="@style/BC.CarteStat.Libelle"
+                    android:text="@string/stat_confirmes"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Filtres -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <TextView
+            style="@style/BC.Texte.Label"
+            android:layout_marginTop="10dp"
+            android:text="@string/inscription_selectionner_campagne"/>
+
+        <Spinner
+            android:id="@+id/spinnerCampagnes"
+            style="@style/BC.Spinner"
+            android:layout_height="50dp"/>
+
+        <EditText
+            android:id="@+id/edtRechercheDonneur"
+            style="@style/BC.Recherche"
+            android:layout_marginTop="12dp"
+            android:hint="@string/recherche_donneur_hint"/>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtNombreInscriptions"
+        style="@style/BC.Texte.TitreSection"
+        android:layout_width="match_parent"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginTop="18dp"
+        android:layout_marginBottom="10dp"
+        tools:text="Liste des inscriptions (0)"/>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/listInscriptions"
+            style="@style/BC.Liste"
+            tools:listitem="@layout/item_inscription"/>
+
+        <TextView
+            android:id="@+id/txtAucuneInscription"
+            style="@style/BC.Vide"
+            android:text="@string/inscription_aucune"
+            android:visibility="gone"/>
+
+    </FrameLayout>
+
+</LinearLayout>

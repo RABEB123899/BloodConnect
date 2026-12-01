@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bandeau supérieur de la page de bienvenue -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:angle="300" android:startColor="@color/bc_rouge_vif" android:centerColor="@color/bc_rouge" android:endColor="@color/bc_bordeaux_fonce"/>
+    <corners android:bottomLeftRadius="40dp" android:bottomRightRadius="40dp"/>
+</shape>

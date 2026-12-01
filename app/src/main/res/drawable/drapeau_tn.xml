@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drapeau de la Tunisie -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="32dp" android:viewportWidth="30" android:viewportHeight="20">
+    <path android:fillColor="#E70013" android:pathData="M0,0h30v20h-30z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M15,10m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0"/>
+    <path android:fillColor="#E70013" android:pathData="M15,10m-3.75,0a3.75,3.75 0,1 1,7.5 0a3.75,3.75 0,1 1,-7.5 0"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M15.95,10m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0"/>
+    <path android:fillColor="#E70013" android:pathData="M13.700,10.000L15.231,9.442L15.289,7.813L16.294,9.096L17.861,8.648L16.950,10.000L17.861,11.352L16.294,10.904L15.289,12.187L15.231,10.558Z"/>
+</vector>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aperçu de la carte pour le mode Design d'Android Studio UNIQUEMENT.
+     Référencé seulement par tools:layout dans activity_maps.xml : jamais
+     affiché dans l'application (la vraie carte est le fragment MapLibre).
+     Image : capture de la carte OpenStreetMap de l'application
+     (© OpenStreetMap contributors). -->
+<ImageView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:scaleType="centerCrop"
+    android:src="@drawable/apercu_carte_tunisie"
+    android:importantForAccessibility="no"
+    tools:ignore="UnusedResources" />

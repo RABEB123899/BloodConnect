@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bannière mise en avant (Centres de don à proximité) -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#33FFFFFF">
+    <item>
+        <shape>
+            <gradient android:angle="0" android:startColor="@color/bc_bordeaux" android:endColor="@color/bc_rouge_vif"/>
+            <corners android:radius="20dp"/>
+        </shape>
+    </item>
+</ripple>

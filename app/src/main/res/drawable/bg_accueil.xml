@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fond de la page de bienvenue : blanc + formes décoratives rouge clair -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item>
+        <color android:color="@color/accueil_blanc"/>
+    </item>
+
+    <!-- Grand cercle en haut à droite -->
+    <item
+        android:width="260dp"
+        android:height="260dp"
+        android:gravity="top|end"
+        android:top="-110dp"
+        android:right="-100dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/accueil_rouge_clair"/>
+        </shape>
+    </item>
+
+    <!-- Anneau sur le bord gauche -->
+    <item
+        android:width="120dp"
+        android:height="120dp"
+        android:gravity="top|start"
+        android:top="150dp"
+        android:left="-70dp">
+        <shape android:shape="oval">
+            <stroke android:width="14dp" android:color="@color/accueil_rouge_clair"/>
+        </shape>
+    </item>
+
+    <!-- Cercle en bas à gauche -->
+    <item
+        android:width="200dp"
+        android:height="200dp"
+        android:gravity="bottom|start"
+        android:bottom="-110dp"
+        android:left="-80dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/accueil_rouge_clair"/>
+        </shape>
+    </item>
+
+</layer-list>

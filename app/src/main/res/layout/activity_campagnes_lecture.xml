@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Demandeur : campagnes de don en lecture seule -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bc_fond"
+    android:orientation="vertical"
+    tools:context=".activities.CampagnesLectureActivity">
+
+    <!-- Barre d'en-tête -->
+
+    <LinearLayout
+        android:id="@id/entete"
+        style="@style/BC.Barre">
+
+        <ImageView
+            android:id="@+id/btnRetourCampagnesLecture"
+            style="@style/BC.Barre.Bouton"
+            android:src="@drawable/ic_back"
+            android:contentDescription="@string/campagne_retour"/>
+
+        <TextView
+            style="@style/BC.Barre.Titre"
+            android:text="@string/lecture_titre_campagnes"/>
+
+        <ImageView
+            style="@style/BC.Barre.Bouton"
+            android:clickable="false"
+            android:src="@drawable/ic_campagne"
+            android:importantForAccessibility="no"/>
+
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/edtRechercheLecture"
+        style="@style/BC.Recherche"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="16dp"
+        android:hint="@string/gestion_hint_recherche"/>
+
+    <TextView
+        android:id="@+id/txtNombreLecture"
+        style="@style/BC.Texte.TitreSection"
+        android:layout_width="match_parent"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginTop="18dp"
+        android:layout_marginBottom="10dp"
+        tools:text="Campagnes disponibles (0)"/>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/listCampagnesLecture"
+            style="@style/BC.Liste"
+            tools:listitem="@layout/item_campagne_donneur"/>
+
+        <TextView
+            android:id="@+id/txtAucuneLecture"
+            style="@style/BC.Vide"
+            android:text="@string/donneur_aucune_campagne"
+            android:visibility="gone"/>
+
+    </FrameLayout>
+
+</LinearLayout>

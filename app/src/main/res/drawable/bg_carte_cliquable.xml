@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carte blanche cliquable avec effet d'onde -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#14D3122F">
+    <item android:drawable="@drawable/bg_dashboard_card"/>
+</ripple>

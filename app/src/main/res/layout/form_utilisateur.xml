@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Formulaire commun Ajouter / Modifier un utilisateur (Administrateur) -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- Identité -->
+
+    <LinearLayout
+        style="@style/BC.Carte"
+        android:paddingTop="4dp">
+
+        <TextView
+            style="@style/BC.Texte.Label"
+            android:text="@string/compte_nom"/>
+
+        <EditText
+            android:id="@+id/edtNomUser"
+            style="@style/BC.Champ"
+            android:drawableStart="@drawable/ic_person"
+            android:hint="@string/compte_nom"
+            android:inputType="textPersonName|textCapWords"/>
+
+        <TextView
+            style="@style/BC.Texte.Label"
+            android:text="@string/login_email"/>
+
+        <EditText
+            android:id="@+id/edtEmailUser"
+            style="@style/BC.Champ"
+            android:drawableStart="@drawable/ic_email"
+            android:hint="@string/admin_hint_email"
+            android:inputType="textEmailAddress"/>
+
+        <TextView
+            style="@style/BC.Texte.Label"
+            android:text="@string/compte_telephone"/>
+
+        <EditText
+            android:id="@+id/edtTelUser"
+            style="@style/BC.Champ"
+            android:drawableStart="@drawable/ic_phone"
+            android:hint="@string/admin_hint_telephone"
+            android:inputType="phone"/>
+
+        <TextView
+            android:id="@+id/lblPasswordUser"
+            style="@style/BC.Texte.Label"
+            android:text="@string/login_mot_de_passe"/>
+
+        <EditText
+            android:id="@+id/edtPasswordUser"
+            style="@style/BC.Champ"
+            android:drawableStart="@drawable/ic_lock"
+            android:hint="@string/admin_hint_password"
+            android:inputType="textPassword"/>
+
+        <EditText
+            android:id="@+id/edtConfirmUser"
+            style="@style/BC.Champ"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="16dp"
+            android:drawableStart="@drawable/ic_lock"
+            android:hint="@string/compte_confirmation"
+            android:inputType="textPassword"/>
+
+    </LinearLayout>
+
+    <!-- Rôle et statut -->
+
+    <LinearLayout
+        style="@style/BC.Carte"
+        android:layout_marginTop="12dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingTop="4dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/BC.Texte.Label"
+                android:text="@string/admin_label_role"/>
+
+            <Spinner
+                android:id="@+id/spinnerRoleUser"
+                style="@style/BC.Spinner"
+                android:layout_marginBottom="4dp"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/BC.Texte.Label"
+                android:text="@string/campagne_label_statut"/>
+
+            <Spinner
+                android:id="@+id/spinnerStatutUser"
+                style="@style/BC.Spinner"
+                android:layout_marginBottom="4dp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Information (modification) -->
+
+    <TextView
+        android:id="@+id/txtInfoUser"
+        style="@style/BC.Texte.Erreur"
+        android:background="@drawable/bg_alerte_info"
+        android:textColor="@color/bc_info"
+        app:drawableTint="@color/bc_info"
+        android:visibility="gone"
+        tools:text="Information"/>
+
+    <!-- Erreur -->
+
+    <TextView
+        android:id="@+id/txtErreurUser"
+        style="@style/BC.Texte.Erreur"
+        android:visibility="gone"/>
+
+</LinearLayout>

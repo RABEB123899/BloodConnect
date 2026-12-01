@@ -1,0 +1,583 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ===========================================================
+     Styles BloodConnect : typographie, boutons, champs, cartes,
+     barres d'en-tête, navigation inférieure et badges.
+     Tous les écrans utilisent ces styles pour rester cohérents.
+     =========================================================== -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Racine de tous les styles BC.* -->
+    <style name="BC"/>
+
+    <!-- ===================== Typographie ===================== -->
+
+    <style name="BC.Texte">
+        <!-- Sens du paragraphe = langue de l'interface (RTL en arabe), même pour un texte saisi en caractères latins -->
+        <item name="android:textDirection">locale</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/bc_texte</item>
+        <item name="android:textSize">@dimen/bc_texte_corps</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="BC.Texte.Affiche">
+        <item name="android:textSize">@dimen/bc_texte_affiche</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <style name="BC.Texte.Titre">
+        <item name="android:textSize">@dimen/bc_texte_titre</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="BC.Texte.TitreSection">
+        <item name="android:textSize">@dimen/bc_texte_titre_section</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="BC.Texte.SousTitre">
+        <item name="android:textSize">@dimen/bc_texte_sous_titre</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="BC.Texte.Corps">
+        <item name="android:textColor">@color/bc_texte_secondaire</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <style name="BC.Texte.Legende">
+        <item name="android:textColor">@color/bc_texte_secondaire</item>
+        <item name="android:textSize">@dimen/bc_texte_legende</item>
+    </style>
+
+    <!-- Ligne d'information avec icône (date, lieu, centre…) -->
+    <style name="BC.Texte.Info">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:textColor">@color/bc_texte_secondaire</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="drawableTint">@color/bc_texte_indice</item>
+    </style>
+
+    <!-- Libellé au-dessus d'un champ de formulaire -->
+    <style name="BC.Texte.Label">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/bc_texte</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+
+    <!-- Message d'erreur de formulaire -->
+    <style name="BC.Texte.Erreur">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:background">@drawable/bg_alerte_erreur</item>
+        <item name="android:textColor">@color/bc_bordeaux</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:drawableStart">@drawable/ic_info</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="drawableTint">@color/bc_rouge</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:layout_marginTop">16dp</item>
+    </style>
+
+    <!-- ======================== Boutons ======================= -->
+
+    <style name="BC.Bouton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/bc_hauteur_bouton</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="BC.Bouton.Principal">
+        <item name="android:background">@drawable/btnstyle</item>
+        <item name="android:textColor">@color/bc_blanc</item>
+        <item name="drawableTint">@color/bc_blanc</item>
+        <item name="android:elevation">3dp</item>
+    </style>
+
+    <style name="BC.Bouton.Contour">
+        <item name="android:background">@drawable/bg_cancel</item>
+        <item name="android:textColor">@color/bc_rouge</item>
+        <item name="drawableTint">@color/bc_rouge</item>
+    </style>
+
+    <style name="BC.Bouton.Doux">
+        <item name="android:background">@drawable/bg_bouton_doux</item>
+        <item name="android:textColor">@color/bc_bordeaux</item>
+        <item name="drawableTint">@color/bc_rouge</item>
+    </style>
+
+    <style name="BC.Bouton.Texte">
+        <item name="android:background">@drawable/bg_ripple_arrondi</item>
+        <item name="android:textColor">@color/bc_texte_secondaire</item>
+        <item name="android:layout_height">@dimen/bc_hauteur_bouton_s</item>
+    </style>
+
+    <!-- Petit bouton d'action dans une carte (Modifier, Supprimer…) -->
+    <style name="BC.ActionCarte">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">42dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="BC.ActionCarte.Neutre">
+        <item name="android:background">@drawable/bg_action_neutre</item>
+    </style>
+
+    <style name="BC.ActionCarte.Danger">
+        <item name="android:background">@drawable/bg_action_danger</item>
+    </style>
+
+    <style name="BC.ActionCarte.Succes">
+        <item name="android:background">@drawable/bg_action_succes</item>
+    </style>
+
+    <style name="BC.ActionCarte.Icone" parent="BC">
+        <item name="android:layout_width">18dp</item>
+        <item name="android:layout_height">18dp</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="BC.ActionCarte.Texte" parent="BC">
+        <!-- Sens du paragraphe = langue de l'interface (RTL en arabe), même pour un texte saisi en caractères latins -->
+        <item name="android:textDirection">locale</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- ===================== Champs de saisie ================= -->
+
+    <style name="BC.Champ">
+        <!-- Sens du paragraphe = langue de l'interface (RTL en arabe), même pour un texte saisi en caractères latins -->
+        <item name="android:textDirection">locale</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/bc_hauteur_champ</item>
+        <item name="android:background">@drawable/inputstyle</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:textColor">@color/bc_texte</item>
+        <item name="android:textColorHint">@color/bc_texte_indice</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:drawablePadding">12dp</item>
+        <item name="drawableTint">@color/bc_texte_indice</item>
+        <item name="android:importantForAutofill">no</item>
+    </style>
+
+    <style name="BC.Champ.Multiligne">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">110dp</item>
+        <item name="android:gravity">top|start</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+    </style>
+
+    <!-- Barre de recherche -->
+    <style name="BC.Recherche" parent="BC.Champ">
+        <item name="android:layout_height">50dp</item>
+        <item name="android:background">@drawable/bg_recherche</item>
+        <item name="android:drawableStart">@drawable/ic_search</item>
+        <item name="android:inputType">text</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:imeOptions">actionSearch</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="BC.Spinner">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/bc_hauteur_champ</item>
+        <item name="android:background">@drawable/bg_spinner</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">40dp</item>
+        <item name="android:popupBackground">@drawable/bg_popup</item>
+        <item name="android:spinnerMode">dropdown</item>
+        <item name="android:dropDownVerticalOffset">6dp</item>
+    </style>
+
+    <!-- Champ Material (authentification) : icône, contour arrondi, œil du mot de passe -->
+    <style name="BC.ChampMaterial" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="boxCornerRadiusTopStart">@dimen/bc_rayon_m</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/bc_rayon_m</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/bc_rayon_m</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/bc_rayon_m</item>
+        <item name="boxStrokeColor">@color/bc_contour_champ</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="boxBackgroundColor">@color/bc_surface</item>
+        <item name="startIconTint">@color/bc_icone_champ</item>
+        <item name="endIconTint">@color/bc_texte_secondaire</item>
+        <item name="hintTextColor">@color/bc_rouge</item>
+        <item name="android:textColorHint">@color/bc_texte_indice</item>
+        <item name="errorEnabled">false</item>
+    </style>
+
+    <!-- ========================= Cartes ======================= -->
+
+    <style name="BC.Carte">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_dashboard_card</item>
+        <item name="android:elevation">@dimen/bc_elevation_carte</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">16dp</item>
+    </style>
+
+    <!-- Carte de statistique (tableaux de bord) -->
+    <style name="BC.CarteStat">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">6dp</item>
+        <item name="android:background">@drawable/bg_carte_cliquable</item>
+        <item name="android:elevation">@dimen/bc_elevation_carte</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="BC.CarteStat.Chiffre" parent="BC">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:textSize">@dimen/bc_texte_chiffre</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:textColor">@color/bc_texte</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="BC.CarteStat.Libelle" parent="BC">
+        <!-- Sens du paragraphe = langue de l'interface (RTL en arabe), même pour un texte saisi en caractères latins -->
+        <item name="android:textDirection">locale</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/bc_texte_secondaire</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- Pastille ronde contenant une icône -->
+    <style name="BC.Pastille">
+        <item name="android:layout_width">@dimen/bc_pastille_icone</item>
+        <item name="android:layout_height">@dimen/bc_pastille_icone</item>
+        <item name="android:padding">11dp</item>
+        <item name="android:background">@drawable/bg_pastille_rouge</item>
+        <item name="tint">@color/bc_rouge</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="BC.Pastille.Verte">
+        <item name="android:background">@drawable/bg_pastille_verte</item>
+        <item name="tint">@color/bc_succes</item>
+    </style>
+
+    <style name="BC.Pastille.Orange">
+        <item name="android:background">@drawable/bg_pastille_orange</item>
+        <item name="tint">@color/bc_attente</item>
+    </style>
+
+    <style name="BC.Pastille.Bleue">
+        <item name="android:background">@drawable/bg_pastille_bleue</item>
+        <item name="tint">@color/bc_info</item>
+    </style>
+
+    <style name="BC.Pastille.Violette">
+        <item name="android:background">@drawable/bg_pastille_violette</item>
+        <item name="tint">@color/bc_violet</item>
+    </style>
+
+    <style name="BC.Pastille.Grise">
+        <item name="android:background">@drawable/bg_pastille_grise</item>
+        <item name="tint">@color/bc_neutre</item>
+    </style>
+
+    <style name="BC.Pastille.Blanche">
+        <item name="android:background">@drawable/bg_pastille_blanche</item>
+        <item name="tint">@color/bc_blanc</item>
+    </style>
+
+    <!-- Ligne d'action (tableau de bord) : icône + texte + chevron -->
+    <style name="BC.LigneAction">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:background">@drawable/bg_carte_cliquable</item>
+        <item name="android:elevation">@dimen/bc_elevation_carte</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="BC.Chevron">
+        <item name="android:layout_width">20dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:src">@drawable/ic_chevron_droite</item>
+        <item name="tint">@color/bc_texte_indice</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <!-- Tuile d'action rapide (grille) -->
+    <style name="BC.Tuile">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">6dp</item>
+        <item name="android:background">@drawable/bg_carte_cliquable</item>
+        <item name="android:elevation">@dimen/bc_elevation_carte</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="BC.Tuile.Texte" parent="BC">
+        <!-- Sens du paragraphe = langue de l'interface (RTL en arabe), même pour un texte saisi en caractères latins -->
+        <item name="android:textDirection">locale</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/bc_texte</item>
+        <item name="android:lineSpacingExtra">1dp</item>
+    </style>
+
+    <!-- ============== Barre d'en-tête des écrans ============== -->
+
+    <style name="BC.Barre">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_barre</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:elevation">4dp</item>
+    </style>
+
+    <style name="BC.Barre.Bouton" parent="BC">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:background">@drawable/bg_ripple_rond_clair</item>
+        <item name="tint">@color/bc_blanc</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="BC.Barre.Titre" parent="BC">
+        <!-- Sens du paragraphe = langue de l'interface (RTL en arabe), même pour un texte saisi en caractères latins -->
+        <item name="android:textDirection">locale</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:textColor">@color/bc_blanc</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- ================= Navigation inférieure ================= -->
+
+    <style name="BC.Nav">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_nav</item>
+        <item name="android:elevation">12dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
+    </style>
+
+    <style name="BC.Nav.Item" parent="BC">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">@dimen/bc_hauteur_nav</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/bg_ripple_rond</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="BC.Nav.Icone" parent="BC">
+        <item name="android:layout_width">56dp</item>
+        <item name="android:layout_height">30dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="tint">@color/bc_texte_secondaire</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="BC.Nav.Icone.Actif">
+        <item name="android:background">@drawable/bg_nav_actif</item>
+        <item name="tint">@color/bc_rouge</item>
+    </style>
+
+    <style name="BC.Nav.Texte" parent="BC">
+        <!-- Sens du paragraphe = langue de l'interface (RTL en arabe), même pour un texte saisi en caractères latins -->
+        <item name="android:textDirection">locale</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/bc_texte_secondaire</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="BC.Nav.Texte.Actif">
+        <item name="android:textColor">@color/bc_rouge</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- ========================= Badges ======================= -->
+
+    <style name="BC.Badge">
+        <!-- Sens du paragraphe = langue de l'interface (RTL en arabe), même pour un texte saisi en caractères latins -->
+        <item name="android:textDirection">locale</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_badge</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/bc_attente</item>
+    </style>
+
+    <!-- ============ Sélection de la langue ============ -->
+
+    <style name="BC.CarteLangue" parent="BC">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:background">@drawable/bg_carte_langue</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">76dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <style name="BC.CarteLangue.Textes" parent="BC">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="BC.CarteLangue.Coche" parent="BC">
+        <item name="android:layout_width">26dp</item>
+        <item name="android:layout_height">26dp</item>
+        <item name="android:src">@drawable/ic_coche</item>
+        <item name="android:visibility">invisible</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="BC.Drapeau" parent="BC">
+        <item name="android:layout_width">52dp</item>
+        <item name="android:layout_height">36dp</item>
+        <item name="android:background">@drawable/bg_drapeau</item>
+        <item name="android:padding">1dp</item>
+        <item name="android:scaleType">fitXY</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <!-- Séparateur fin -->
+    <style name="BC.Separateur">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">@color/bc_contour</item>
+    </style>
+
+    <!-- Message de liste vide -->
+    <style name="BC.Vide">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">32dp</item>
+        <item name="android:drawableTop">@drawable/illustration_vide</item>
+        <item name="android:drawablePadding">14dp</item>
+        <item name="android:textColor">@color/bc_texte_secondaire</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <!-- Liste de cartes -->
+    <style name="BC.Liste">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:divider">@android:color/transparent</item>
+        <item name="android:dividerHeight">12dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">20dp</item>
+        <item name="android:scrollbars">none</item>
+        <item name="android:listSelector">@android:color/transparent</item>
+        <item name="android:layoutAnimation">@anim/bc_liste_cascade</item>
+        <item name="android:overScrollMode">never</item>
+    </style>
+</resources>

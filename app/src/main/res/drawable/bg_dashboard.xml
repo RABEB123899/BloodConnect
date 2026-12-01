@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- En-tête des tableaux de bord : dégradé rouge vers bordeaux, bas arrondi -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:angle="315" android:startColor="@color/bc_rouge_vif" android:centerColor="@color/bc_rouge" android:endColor="@color/bc_bordeaux"/>
+    <corners android:bottomLeftRadius="28dp" android:bottomRightRadius="28dp"/>
+</shape>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tuile du groupe sanguin (cartes de demandes) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:angle="315" android:startColor="@color/bc_rouge_vif" android:endColor="@color/bc_bordeaux"/>
+    <corners android:radius="16dp"/>
+</shape>

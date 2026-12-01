@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dimensions centralisées : espacements, rayons, tailles de texte -->
+<resources>
+
+    <!-- Espacements (grille de 4 dp) -->
+    <dimen name="bc_espace_xs">4dp</dimen>
+    <dimen name="bc_espace_s">8dp</dimen>
+    <dimen name="bc_espace_m">12dp</dimen>
+    <dimen name="bc_espace_l">16dp</dimen>
+    <dimen name="bc_espace_xl">20dp</dimen>
+    <dimen name="bc_espace_xxl">24dp</dimen>
+    <dimen name="bc_marge_ecran">20dp</dimen>
+
+    <!-- Rayons -->
+    <dimen name="bc_rayon_s">10dp</dimen>
+    <dimen name="bc_rayon_m">14dp</dimen>
+    <dimen name="bc_rayon_l">20dp</dimen>
+    <dimen name="bc_rayon_entete">28dp</dimen>
+
+    <!-- Composants -->
+    <dimen name="bc_hauteur_bouton">54dp</dimen>
+    <dimen name="bc_hauteur_bouton_s">44dp</dimen>
+    <dimen name="bc_hauteur_champ">54dp</dimen>
+    <dimen name="bc_hauteur_barre">64dp</dimen>
+    <dimen name="bc_hauteur_nav">68dp</dimen>
+    <dimen name="bc_icone_s">18dp</dimen>
+    <dimen name="bc_icone_m">22dp</dimen>
+    <dimen name="bc_icone_l">26dp</dimen>
+    <dimen name="bc_pastille_icone">44dp</dimen>
+    <dimen name="bc_pastille_icone_l">52dp</dimen>
+    <dimen name="bc_elevation_carte">2dp</dimen>
+    <dimen name="bc_elevation_flottante">8dp</dimen>
+
+    <!-- Illustration de la page de bienvenue (petits écrans ; voir values-h720dp) -->
+    <dimen name="bc_illustration_accueil">168dp</dimen>
+
+    <!-- Textes -->
+    <dimen name="bc_texte_affiche">28sp</dimen>
+    <dimen name="bc_texte_titre">22sp</dimen>
+    <dimen name="bc_texte_titre_section">17sp</dimen>
+    <dimen name="bc_texte_sous_titre">16sp</dimen>
+    <dimen name="bc_texte_corps">14sp</dimen>
+    <dimen name="bc_texte_legende">12sp</dimen>
+    <dimen name="bc_texte_mini">11sp</dimen>
+    <dimen name="bc_texte_chiffre">26sp</dimen>
+</resources>

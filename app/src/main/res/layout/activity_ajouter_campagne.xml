@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Agent : ajout / modification d'une campagne -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bc_fond"
+    android:orientation="vertical"
+    tools:context=".activities.AjouterCampagneActivity">
+
+    <!-- Barre d'en-tête -->
+
+    <LinearLayout
+        android:id="@id/entete"
+        style="@style/BC.Barre">
+
+        <ImageView
+            android:id="@+id/btnRetour"
+            style="@style/BC.Barre.Bouton"
+            android:src="@drawable/ic_back"
+            android:contentDescription="@string/campagne_retour"/>
+
+        <TextView
+            style="@style/BC.Barre.Titre"
+            android:text="@string/campagne_titre_ecran"/>
+
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Présentation du formulaire -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:paddingBottom="12dp">
+
+                <ImageView
+                    style="@style/BC.Pastille"
+                    android:layout_width="@dimen/bc_pastille_icone_l"
+                    android:layout_height="@dimen/bc_pastille_icone_l"
+                    android:padding="13dp"
+                    android:src="@drawable/ic_campagne"
+                    android:contentDescription="@string/campagne_icone"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/BC.Texte.Titre"
+                        android:text="@string/campagne_nouvelle"
+                        android:textSize="20sp"/>
+
+                    <TextView
+                        style="@style/BC.Texte.Legende"
+                        android:text="@string/campagne_informations"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Carte du formulaire -->
+
+            <LinearLayout
+                style="@style/BC.Carte"
+                android:paddingTop="4dp">
+
+                <TextView
+                    style="@style/BC.Texte.Label"
+                    android:text="@string/campagne_label_titre"/>
+
+                <EditText
+                    android:id="@+id/edtTitre"
+                    style="@style/BC.Champ"
+                    android:drawableStart="@drawable/ic_campagne"
+                    android:hint="@string/campagne_hint_titre"
+                    android:inputType="textCapSentences"/>
+
+                <TextView
+                    style="@style/BC.Texte.Label"
+                    android:text="@string/campagne_label_description"/>
+
+                <EditText
+                    android:id="@+id/edtDescription"
+                    style="@style/BC.Champ.Multiligne"
+                    android:hint="@string/campagne_hint_description"
+                    android:inputType="textMultiLine|textCapSentences"/>
+
+                <TextView
+                    style="@style/BC.Texte.Label"
+                    android:text="@string/campagne_label_date"/>
+
+                <EditText
+                    android:id="@+id/edtDate"
+                    style="@style/BC.Champ"
+                    android:clickable="true"
+                    android:cursorVisible="false"
+                    android:drawableStart="@drawable/ic_calendar"
+                    android:drawableEnd="@drawable/ic_chevron_bas"
+                    android:focusable="true"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/campagne_hint_date"
+                    android:inputType="date"/>
+
+                <TextView
+                    style="@style/BC.Texte.Label"
+                    android:text="@string/campagne_label_lieu"/>
+
+                <EditText
+                    android:id="@+id/edtLieu"
+                    style="@style/BC.Champ"
+                    android:drawableStart="@drawable/ic_location"
+                    android:hint="@string/campagne_hint_lieu"
+                    android:inputType="textPostalAddress"/>
+
+                <TextView
+                    style="@style/BC.Texte.Label"
+                    android:text="@string/campagne_label_statut"/>
+
+                <Spinner
+                    android:id="@+id/spinnerStatut"
+                    style="@style/BC.Spinner"
+                    android:layout_marginBottom="16dp"/>
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtErreur"
+                style="@style/BC.Texte.Erreur"
+                android:visibility="gone"/>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnEnregistrerCampagne"
+                style="@style/BC.Bouton.Principal"
+                android:layout_marginTop="20dp"
+                android:text="@string/campagne_bouton_ajouter"/>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnAnnuler"
+                style="@style/BC.Bouton.Contour"
+                android:layout_marginTop="12dp"
+                android:text="@string/campagne_bouton_annuler"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

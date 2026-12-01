@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écrans hauts (≥ 720 dp) : illustration d'accueil plus grande -->
+<resources>
+    <dimen name="bc_illustration_accueil">230dp</dimen>
+</resources>

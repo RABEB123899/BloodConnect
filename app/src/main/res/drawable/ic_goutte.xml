@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône « Donner » : goutte de sang -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#B5092B"
+        android:pathData="M12,2.2C9.6,6 5.5,9.8 5.5,14.2A6.5,6.5 0,0 0,18.5 14.2C18.5,9.8 14.4,6 12,2.2Z"/>
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M9,14.6A3,3 0,0 0,12 17.6"/>
+</vector>

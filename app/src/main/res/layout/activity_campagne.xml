@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Agent : gestion des campagnes (recherche, liste, ajout) -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bc_fond"
+    android:orientation="vertical"
+    tools:context=".activities.CampagneActivity">
+
+    <!-- Barre d'en-tête -->
+
+    <LinearLayout
+        android:id="@id/entete"
+        style="@style/BC.Barre">
+
+        <ImageView
+            android:id="@+id/btnRetourCampagnes"
+            style="@style/BC.Barre.Bouton"
+            android:src="@drawable/ic_back"
+            android:contentDescription="@string/campagne_retour"/>
+
+        <TextView
+            style="@style/BC.Barre.Titre"
+            android:text="@string/gestion_titre_ecran"/>
+
+        <ImageView
+            android:id="@+id/btnAjouterHaut"
+            style="@style/BC.Barre.Bouton"
+            android:src="@drawable/ic_add"
+            android:contentDescription="@string/campagne_titre_ecran"/>
+
+    </LinearLayout>
+
+    <!-- Recherche -->
+
+    <EditText
+        android:id="@+id/edtRecherche"
+        style="@style/BC.Recherche"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="16dp"
+        android:hint="@string/gestion_hint_recherche"/>
+
+    <TextView
+        android:id="@+id/txtNombreCampagnes"
+        style="@style/BC.Texte.TitreSection"
+        android:layout_width="match_parent"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginTop="18dp"
+        android:layout_marginBottom="10dp"
+        tools:text="Mes campagnes (0)"/>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/listCampagnes"
+            style="@style/BC.Liste"
+            tools:listitem="@layout/item_campagne"/>
+
+        <TextView
+            android:id="@+id/txtAucuneCampagne"
+            style="@style/BC.Vide"
+            android:text="@string/gestion_aucune_campagne"
+            android:visibility="gone"/>
+
+    </FrameLayout>
+
+    <!-- Ajouter une campagne -->
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnNouvelleCampagne"
+        style="@style/BC.Bouton.Principal"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/gestion_bouton_ajouter"/>
+
+</LinearLayout>

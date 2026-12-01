@@ -1,0 +1,92 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Thème de base : Material 3 clair aux couleurs BloodConnect.
+         Les composants Material (champs, boutons, Switch, Spinner, dialogues,
+         sélecteurs de date) héritent automatiquement de la charte. -->
+    <style name="Base.Theme.BloodConnect" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/bc_rouge</item>
+        <item name="colorOnPrimary">@color/bc_blanc</item>
+        <item name="colorPrimaryContainer">@color/bc_rouge_pale</item>
+        <item name="colorOnPrimaryContainer">@color/bc_bordeaux</item>
+        <item name="colorSecondary">@color/bc_bordeaux</item>
+        <item name="colorOnSecondary">@color/bc_blanc</item>
+        <item name="colorSecondaryContainer">@color/bc_rouge_pale_2</item>
+        <item name="colorOnSecondaryContainer">@color/bc_bordeaux_fonce</item>
+        <item name="colorTertiary">@color/bc_succes</item>
+        <item name="colorError">@color/bc_rouge</item>
+        <item name="android:colorBackground">@color/bc_fond</item>
+        <item name="colorSurface">@color/bc_surface</item>
+        <item name="colorOnSurface">@color/bc_texte</item>
+        <item name="colorOnSurfaceVariant">@color/bc_texte_secondaire</item>
+        <item name="colorSurfaceContainer">@color/bc_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/bc_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/bc_surface</item>
+        <item name="colorOutline">@color/bc_contour_fort</item>
+        <item name="colorOutlineVariant">@color/bc_contour</item>
+        <item name="colorControlActivated">@color/bc_rouge</item>
+        <item name="colorAccent">@color/bc_rouge</item>
+        <item name="android:textColorPrimary">@color/bc_texte</item>
+        <item name="android:textColorSecondary">@color/bc_texte_secondaire</item>
+        <item name="android:textColorHint">@color/bc_texte_indice</item>
+        <item name="android:textColorHighlight">@color/bc_rouge_pale_2</item>
+        <item name="android:windowAnimationStyle">@style/BC.Animation.Activite</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <item name="android:navigationBarColor">@color/bc_surface</item>
+        <item name="android:statusBarColor">@color/bc_bordeaux</item>
+        <item name="materialAlertDialogTheme">@style/BC.Dialogue</item>
+        <item name="alertDialogTheme">@style/BC.Dialogue.Compat</item>
+    </style>
+
+    <!-- Le fond de l'écran est peint par la fenêtre (évite l'overdraw dans les layouts) -->
+    <style name="Theme.BloodConnect" parent="Base.Theme.BloodConnect">
+        <item name="android:windowBackground">@color/bc_fond</item>
+    </style>
+
+    <!-- Écrans d'accueil et d'authentification : fond blanc -->
+    <style name="Theme.BloodConnect.Login">
+        <item name="android:windowBackground">@color/bc_blanc</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/bc_blanc</item>
+    </style>
+
+    <!-- Dialogues : coins arrondis, boutons rouges -->
+    <style name="BC.Dialogue" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/bc_rouge</item>
+        <item name="colorSurface">@color/bc_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/bc_surface</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/BC.Forme.Dialogue</item>
+        <item name="android:windowAnimationStyle">@style/BC.Animation.Dialogue</item>
+    </style>
+
+    <!-- Dialogues AppCompat (AlertDialog.Builder) -->
+    <style name="BC.Dialogue.Compat" parent="ThemeOverlay.Material3.Dialog.Alert">
+        <item name="colorPrimary">@color/bc_rouge</item>
+        <item name="colorSurface">@color/bc_surface</item>
+        <item name="android:windowBackground">@drawable/bg_dialogue</item>
+        <item name="android:windowAnimationStyle">@style/BC.Animation.Dialogue</item>
+    </style>
+
+    <style name="BC.Forme.Rond" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="BC.Forme.Dialogue" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <!-- Transitions fluides entre les écrans -->
+    <style name="BC.Animation.Activite" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/bc_entree_droite</item>
+        <item name="android:activityOpenExitAnimation">@anim/bc_sortie_gauche</item>
+        <item name="android:activityCloseEnterAnimation">@anim/bc_entree_gauche</item>
+        <item name="android:activityCloseExitAnimation">@anim/bc_sortie_droite</item>
+    </style>
+
+    <style name="BC.Animation.Dialogue" parent="@android:style/Animation.Dialog">
+        <item name="android:windowEnterAnimation">@anim/bc_dialogue_entree</item>
+        <item name="android:windowExitAnimation">@anim/bc_dialogue_sortie</item>
+    </style>
+</resources>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ===========================================================
+     Charte graphique BloodConnect : rouge, bordeaux et blanc.
+     Toutes les couleurs de l'application sont centralisées ici.
+     =========================================================== -->
+<resources>
+
+    <!-- Couleurs de marque -->
+    <color name="bc_rouge">#D3122F</color>
+    <color name="bc_rouge_vif">#E5253F</color>
+    <color name="bc_bordeaux">#8C0A22</color>
+    <color name="bc_bordeaux_fonce">#5E0616</color>
+    <color name="bc_rouge_pale">#FDEDF0</color>
+    <color name="bc_rouge_pale_2">#FAD9DF</color>
+    <color name="bc_blanc">#FFFFFF</color>
+    <color name="bc_blanc_70">#B3FFFFFF</color>
+    <color name="bc_blanc_20">#33FFFFFF</color>
+    <color name="bc_blanc_12">#1FFFFFFF</color>
+
+    <!-- Surfaces et textes -->
+    <color name="bc_fond">#F6F3F4</color>
+    <color name="bc_surface">#FFFFFF</color>
+    <color name="bc_contour">#ECE5E7</color>
+    <color name="bc_contour_fort">#DCD2D5</color>
+    <color name="bc_texte">#1D1719</color>
+    <color name="bc_texte_secondaire">#6E6468</color>
+    <color name="bc_texte_indice">#A79DA1</color>
+    <color name="bc_ombre">#1A5E0616</color>
+
+    <!-- Couleurs sémantiques (statuts) -->
+    <color name="bc_succes">#16935A</color>
+    <color name="bc_succes_pale">#E4F5EC</color>
+    <color name="bc_attente">#D97706</color>
+    <color name="bc_attente_texte">#8A4B04</color>
+    <color name="bc_attente_pale">#FDF1DF</color>
+    <color name="bc_info">#2563EB</color>
+    <color name="bc_info_pale">#E6EEFD</color>
+    <color name="bc_neutre">#6B7280</color>
+    <color name="bc_neutre_pale">#EEEFF2</color>
+    <color name="bc_violet">#7C3AED</color>
+    <color name="bc_violet_pale">#EFE7FD</color>
+
+    <!-- Anciennes couleurs (conservées pour compatibilité, alignées sur la charte) -->
+    <color name="blood_red">@color/bc_rouge</color>
+    <color name="blood_dark">@color/bc_bordeaux</color>
+    <color name="blood_white">@color/bc_blanc</color>
+    <color name="background">@color/bc_fond</color>
+    <color name="border">@color/bc_contour</color>
+    <color name="text_primary">@color/bc_texte</color>
+    <color name="text_secondary">@color/bc_texte_secondaire</color>
+    <color name="vert_confirmation">@color/bc_succes</color>
+    <color name="orange_attente">@color/bc_attente</color>
+</resources>

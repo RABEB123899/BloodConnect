@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- En-tête de la liste des campagnes (tableau de bord Donneur) :
+     statistiques personnelles, accès à la carte OpenStreetMap,
+     actions rapides et titre de la liste. Ajouté par DonneurActivity
+     avec ListView.addHeaderView(). -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layoutAnimation="@anim/bc_liste_cascade"
+    android:orientation="vertical"
+    android:paddingTop="16dp">
+
+    <!-- Statistiques personnelles -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="-6dp"
+        android:layout_marginEnd="-6dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/carteStatCampagnes"
+            style="@style/BC.CarteStat"
+            android:layout_height="match_parent"
+            android:clickable="false"
+            android:focusable="false">
+
+            <ImageView
+                style="@style/BC.Pastille"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:padding="9dp"
+                android:src="@drawable/ic_campagne"/>
+
+            <TextView
+                android:id="@+id/txtStatCampagnes"
+                style="@style/BC.CarteStat.Chiffre"
+                android:text="@string/agent_valeur_zero"
+                android:textSize="22sp"/>
+
+            <TextView
+                style="@style/BC.CarteStat.Libelle"
+                android:text="@string/bc_donneur_campagnes_ouvertes"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/carteStatInscriptions"
+            style="@style/BC.CarteStat"
+            android:layout_height="match_parent"
+            android:clickable="false"
+            android:focusable="false">
+
+            <ImageView
+                style="@style/BC.Pastille.Bleue"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:padding="9dp"
+                android:src="@drawable/ic_confirmed"/>
+
+            <TextView
+                android:id="@+id/txtStatInscriptions"
+                style="@style/BC.CarteStat.Chiffre"
+                android:text="@string/agent_valeur_zero"
+                android:textSize="22sp"/>
+
+            <TextView
+                style="@style/BC.CarteStat.Libelle"
+                android:text="@string/bc_donneur_mes_inscriptions"/>
+
+        </LinearLayout>
+
+        <!-- Disponibilité : carte cliquable -->
+
+        <LinearLayout
+            android:id="@+id/btnDisponibilite"
+            style="@style/BC.CarteStat"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/imgStatDispo"
+                style="@style/BC.Pastille.Verte"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:padding="9dp"
+                android:src="@drawable/ic_coeur"/>
+
+            <TextView
+                android:id="@+id/txtStatDispo"
+                style="@style/BC.CarteStat.Chiffre"
+                android:layout_marginTop="14dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/bc_donneur_disponible"
+                android:textColor="@color/bc_succes"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end"/>
+
+            <TextView
+                style="@style/BC.CarteStat.Libelle"
+                android:layout_marginTop="7dp"
+                android:text="@string/bc_donneur_dispo_court"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Centres de don à proximité (OpenStreetMap) : bannière mise en avant -->
+
+    <LinearLayout
+        android:id="@+id/btnCentresProximite"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_banniere"
+        android:clickable="true"
+        android:elevation="4dp"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="16dp">
+
+        <ImageView
+            style="@style/BC.Pastille.Blanche"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_location"/>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="14dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/BC.Texte.SousTitre"
+                android:text="@string/bc_donneur_carte_titre"
+                android:textColor="@color/bc_blanc"/>
+
+            <TextView
+                style="@style/BC.Texte.Legende"
+                android:layout_marginTop="2dp"
+                android:text="@string/bc_donneur_carte_detail"
+                android:textColor="@color/bc_blanc_70"/>
+
+        </LinearLayout>
+
+        <ImageView
+            style="@style/BC.Chevron"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            app:tint="@color/bc_blanc"/>
+
+    </LinearLayout>
+
+    <!-- Actions rapides -->
+
+    <TextView
+        style="@style/BC.Texte.TitreSection"
+        android:layout_marginTop="22dp"
+        android:text="@string/bc_actions_rapides"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="-6dp"
+        android:layout_marginEnd="-6dp"
+        android:layout_marginTop="6dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/btnPrendreRDV"
+            style="@style/BC.Tuile">
+
+            <ImageView
+                style="@style/BC.Pastille"
+                android:src="@drawable/ic_calendar"/>
+
+            <TextView
+                style="@style/BC.Tuile.Texte"
+                android:text="@string/bc_donneur_rdv"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnBesoinsSang"
+            style="@style/BC.Tuile">
+
+            <ImageView
+                style="@style/BC.Pastille.Orange"
+                android:src="@drawable/ic_goutte_pleine"/>
+
+            <TextView
+                style="@style/BC.Tuile.Texte"
+                android:text="@string/donneur_besoins"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnDisponibiliteTuile"
+            style="@style/BC.Tuile">
+
+            <ImageView
+                style="@style/BC.Pastille.Verte"
+                android:src="@drawable/ic_disponibilite"/>
+
+            <TextView
+                style="@style/BC.Tuile.Texte"
+                android:text="@string/bc_donneur_dispo_court"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Titre de la liste des campagnes -->
+
+    <TextView
+        android:id="@+id/txtNombreCampagnesOuvertes"
+        style="@style/BC.Texte.TitreSection"
+        android:layout_width="match_parent"
+        android:layout_marginTop="22dp"
+        android:layout_marginBottom="12dp"
+        tools:text="Campagnes disponibles (2)"/>
+
+    <!-- Message si aucune campagne disponible -->
+
+    <TextView
+        android:id="@+id/txtAucuneCampagneOuverte"
+        style="@style/BC.Vide"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_dashboard_card"
+        android:text="@string/donneur_aucune_campagne"
+        android:visibility="gone"
+        tools:visibility="visible"/>
+
+</LinearLayout>

@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sélection de la langue au premier lancement : logo, trois cartes (drapeau,
+     nom de la langue), bouton Continuer. -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/langueRacine"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bc_blanc"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    tools:context=".activities.LangueActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="32dp"
+        android:paddingBottom="24dp">
+
+        <!-- Logo original BloodConnect -->
+
+        <FrameLayout
+            android:layout_width="104dp"
+            android:layout_height="104dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/bg_pastille_rouge">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="16dp"
+                android:src="@drawable/logo_bloodconnect_accueil"
+                android:importantForAccessibility="no"/>
+
+        </FrameLayout>
+
+        <TextView
+            style="@style/BC.Texte.Titre"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="14dp"
+            android:text="@string/app_name"
+            android:textColor="@color/bc_bordeaux"
+            android:textSize="26sp"/>
+
+        <TextView
+            style="@style/BC.Texte.Legende"
+            android:layout_gravity="center_horizontal"
+            android:text="@string/accueil_slogan"
+            android:textColor="@color/bc_rouge"/>
+
+        <!-- Titre (dans la langue courante) -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="34dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                style="@style/BC.Pastille"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:padding="9dp"
+                android:src="@drawable/ic_langue"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/BC.Texte.Titre"
+                    android:text="@string/langue_titre"
+                    android:textSize="21sp"/>
+
+                <TextView
+                    style="@style/BC.Texte.Corps"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/langue_sous_titre"
+                    android:textSize="13sp"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Français -->
+
+        <LinearLayout
+            android:id="@+id/carteFrancais"
+            style="@style/BC.CarteLangue"
+            android:layout_marginTop="22dp">
+
+            <ImageView
+                style="@style/BC.Drapeau"
+                android:src="@drawable/drapeau_fr"/>
+
+            <LinearLayout style="@style/BC.CarteLangue.Textes">
+
+                <TextView
+                    style="@style/BC.Texte.SousTitre"
+                    android:text="@string/langue_nom_fr"/>
+
+                <TextView
+                    style="@style/BC.Texte.Legende"
+                    android:text="@string/langue_detail_fr"/>
+
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/cocheFrancais"
+                style="@style/BC.CarteLangue.Coche"/>
+
+        </LinearLayout>
+
+        <!-- English -->
+
+        <LinearLayout
+            android:id="@+id/carteAnglais"
+            style="@style/BC.CarteLangue">
+
+            <ImageView
+                style="@style/BC.Drapeau"
+                android:src="@drawable/drapeau_gb"/>
+
+            <LinearLayout style="@style/BC.CarteLangue.Textes">
+
+                <TextView
+                    style="@style/BC.Texte.SousTitre"
+                    android:text="@string/langue_nom_en"/>
+
+                <TextView
+                    style="@style/BC.Texte.Legende"
+                    android:text="@string/langue_detail_en"/>
+
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/cocheAnglais"
+                style="@style/BC.CarteLangue.Coche"/>
+
+        </LinearLayout>
+
+        <!-- العربية -->
+
+        <LinearLayout
+            android:id="@+id/carteArabe"
+            style="@style/BC.CarteLangue">
+
+            <ImageView
+                style="@style/BC.Drapeau"
+                android:src="@drawable/drapeau_tn"/>
+
+            <LinearLayout style="@style/BC.CarteLangue.Textes">
+
+                <TextView
+                    style="@style/BC.Texte.SousTitre"
+                    android:text="@string/langue_nom_ar"/>
+
+                <TextView
+                    style="@style/BC.Texte.Legende"
+                    android:text="@string/langue_detail_ar"/>
+
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/cocheArabe"
+                style="@style/BC.CarteLangue.Coche"/>
+
+        </LinearLayout>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="24dp"/>
+
+        <TextView
+            style="@style/BC.Texte.Legende"
+            android:layout_width="match_parent"
+            android:layout_marginBottom="12dp"
+            android:gravity="center"
+            android:text="@string/langue_modifiable"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnContinuerLangue"
+            style="@style/BC.Bouton.Principal"
+            android:layout_height="56dp"
+            android:drawableEnd="@drawable/ic_fleche_droite"
+            android:paddingStart="48dp"
+            android:paddingEnd="22dp"
+            android:text="@string/langue_continuer"
+            android:textSize="16sp"/>
+
+    </LinearLayout>
+
+</ScrollView>

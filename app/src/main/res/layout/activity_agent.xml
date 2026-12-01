@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tableau de bord Agent de don : en-tête, 4 indicateurs, actions, navigation -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bc_fond"
+    android:orientation="vertical"
+    tools:context=".activities.AgentActivity">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ===== En-tête ===== -->
+
+            <LinearLayout
+                android:id="@id/entete"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_dashboard"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="18dp"
+                android:paddingBottom="64dp">
+
+                <ImageView
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/bg_avatar"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_centre"
+                    app:tint="@color/bc_blanc"
+                    android:contentDescription="@string/agent_centre"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/BC.Texte"
+                        android:text="@string/agent_bonjour"
+                        android:textColor="@color/bc_blanc_70"
+                        android:textSize="13sp"/>
+
+                    <TextView
+                        android:id="@+id/txtNomCentre"
+                        style="@style/BC.Texte.Titre"
+                        android:maxLines="2"
+                        android:text="@string/agent_nom_centre_defaut"
+                        android:textColor="@color/bc_blanc"
+                        android:textSize="19sp"/>
+
+                    <TextView
+                        style="@style/BC.Badge"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/bg_badge_blanc"
+                        android:text="@string/bc_agent_espace"
+                        android:textColor="@color/bc_blanc"
+                        android:textSize="11sp"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- ===== Indicateurs (chevauchent l'en-tête) ===== -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-48dp"
+                android:layoutAnimation="@anim/bc_liste_cascade"
+                android:orientation="vertical"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/cardCampagnes"
+                        style="@style/BC.CarteStat">
+
+                        <ImageView
+                            style="@style/BC.Pastille"
+                            android:src="@drawable/ic_campagne"
+                            android:contentDescription="@string/agent_campagnes"/>
+
+                        <TextView
+                            android:id="@+id/txtNbCampagnes"
+                            style="@style/BC.CarteStat.Chiffre"
+                            android:text="@string/agent_valeur_zero"/>
+
+                        <TextView
+                            style="@style/BC.CarteStat.Libelle"
+                            android:text="@string/agent_campagnes"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cardInscriptions"
+                        style="@style/BC.CarteStat">
+
+                        <ImageView
+                            style="@style/BC.Pastille.Bleue"
+                            android:src="@drawable/ic_users"
+                            android:contentDescription="@string/agent_inscriptions"/>
+
+                        <TextView
+                            android:id="@+id/txtNbInscriptions"
+                            style="@style/BC.CarteStat.Chiffre"
+                            android:text="@string/agent_valeur_zero"/>
+
+                        <TextView
+                            style="@style/BC.CarteStat.Libelle"
+                            android:text="@string/agent_inscriptions"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/cardRendezVous"
+                        style="@style/BC.CarteStat">
+
+                        <ImageView
+                            style="@style/BC.Pastille.Orange"
+                            android:src="@drawable/ic_calendar"
+                            android:contentDescription="@string/agent_rendez_vous"/>
+
+                        <TextView
+                            android:id="@+id/txtNbRendezVous"
+                            style="@style/BC.CarteStat.Chiffre"
+                            android:text="@string/agent_valeur_zero"/>
+
+                        <TextView
+                            style="@style/BC.CarteStat.Libelle"
+                            android:text="@string/agent_rendez_vous"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cardConfirmes"
+                        style="@style/BC.CarteStat">
+
+                        <ImageView
+                            style="@style/BC.Pastille.Verte"
+                            android:src="@drawable/ic_confirmed"
+                            android:contentDescription="@string/agent_rdv_confirmes"/>
+
+                        <TextView
+                            android:id="@+id/txtNbConfirmes"
+                            style="@style/BC.CarteStat.Chiffre"
+                            android:text="@string/agent_valeur_zero"/>
+
+                        <TextView
+                            style="@style/BC.CarteStat.Libelle"
+                            android:text="@string/agent_rdv_confirmes"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- ===== Actions rapides ===== -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="20dp">
+
+                <TextView
+                    style="@style/BC.Texte.TitreSection"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginBottom="2dp"
+                    android:text="@string/agent_actions_rapides"/>
+
+                <LinearLayout
+                    android:id="@+id/btnRendezVous"
+                    style="@style/BC.LigneAction">
+
+                    <ImageView
+                        style="@style/BC.Pastille.Orange"
+                        android:src="@drawable/ic_calendar"
+                        android:contentDescription="@string/agent_calendrier"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="14dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/BC.Texte.SousTitre"
+                            android:text="@string/nav_rendez_vous"
+                            android:textSize="15sp"/>
+
+                        <TextView
+                            style="@style/BC.Texte.Legende"
+                            android:text="@string/bc_agent_rdv_detail"/>
+
+                    </LinearLayout>
+
+                    <ImageView style="@style/BC.Chevron"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/btnAjouterCampagne"
+                    style="@style/BC.LigneAction">
+
+                    <ImageView
+                        style="@style/BC.Pastille"
+                        android:src="@drawable/ic_add"
+                        android:contentDescription="@string/agent_ajouter"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="14dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/BC.Texte.SousTitre"
+                            android:text="@string/campagne_titre_ecran"
+                            android:textSize="15sp"/>
+
+                        <TextView
+                            style="@style/BC.Texte.Legende"
+                            android:text="@string/bc_agent_ajouter_detail"/>
+
+                    </LinearLayout>
+
+                    <ImageView style="@style/BC.Chevron"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/btnCampagnes"
+                    style="@style/BC.LigneAction">
+
+                    <ImageView
+                        style="@style/BC.Pastille.Violette"
+                        android:src="@drawable/ic_campagne"
+                        android:contentDescription="@string/agent_campagnes"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="14dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/BC.Texte.SousTitre"
+                            android:text="@string/gestion_titre_ecran"
+                            android:textSize="15sp"/>
+
+                        <TextView
+                            style="@style/BC.Texte.Legende"
+                            android:text="@string/bc_agent_campagnes_detail"/>
+
+                    </LinearLayout>
+
+                    <ImageView style="@style/BC.Chevron"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/btnInscriptions"
+                    style="@style/BC.LigneAction">
+
+                    <ImageView
+                        style="@style/BC.Pastille.Bleue"
+                        android:src="@drawable/ic_users"
+                        android:contentDescription="@string/agent_inscriptions"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="14dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/BC.Texte.SousTitre"
+                            android:text="@string/inscription_titre_ecran"
+                            android:textSize="15sp"/>
+
+                        <TextView
+                            style="@style/BC.Texte.Legende"
+                            android:text="@string/bc_agent_inscriptions_detail"/>
+
+                    </LinearLayout>
+
+                    <ImageView style="@style/BC.Chevron"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- ===== Navigation inférieure ===== -->
+
+    <LinearLayout
+        android:id="@id/barreNav"
+        style="@style/BC.Nav">
+
+        <LinearLayout
+            android:id="@+id/navAccueil"
+            style="@style/BC.Nav.Item">
+
+            <ImageView
+                style="@style/BC.Nav.Icone.Actif"
+                android:src="@drawable/ic_home"
+                android:contentDescription="@string/nav_accueil"/>
+
+            <TextView
+                style="@style/BC.Nav.Texte.Actif"
+                android:text="@string/nav_accueil"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navCampagnes"
+            style="@style/BC.Nav.Item">
+
+            <ImageView
+                style="@style/BC.Nav.Icone"
+                android:src="@drawable/ic_campagne"
+                android:contentDescription="@string/nav_campagnes"/>
+
+            <TextView
+                style="@style/BC.Nav.Texte"
+                android:text="@string/nav_campagnes"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navRendezVous"
+            style="@style/BC.Nav.Item">
+
+            <ImageView
+                style="@style/BC.Nav.Icone"
+                android:src="@drawable/ic_calendar"
+                android:contentDescription="@string/nav_rendez_vous"/>
+
+            <TextView
+                style="@style/BC.Nav.Texte"
+                android:text="@string/nav_rdv"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navInscriptions"
+            style="@style/BC.Nav.Item">
+
+            <ImageView
+                style="@style/BC.Nav.Icone"
+                android:src="@drawable/ic_users"
+                android:contentDescription="@string/nav_inscriptions"/>
+
+            <TextView
+                style="@style/BC.Nav.Texte"
+                android:text="@string/nav_inscrits"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navPlus"
+            style="@style/BC.Nav.Item">
+
+            <ImageView
+                style="@style/BC.Nav.Icone"
+                android:src="@drawable/ic_more"
+                android:contentDescription="@string/nav_plus"/>
+
+            <TextView
+                style="@style/BC.Nav.Texte"
+                android:text="@string/nav_plus"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

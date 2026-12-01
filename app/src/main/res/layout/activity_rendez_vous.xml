@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Agent : gestion des rendez-vous (4 indicateurs, recherche, filtre de statut) -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bc_fond"
+    android:orientation="vertical"
+    tools:context=".activities.RendezVousActivity">
+
+    <!-- Barre d'en-tête -->
+
+    <LinearLayout
+        android:id="@id/entete"
+        style="@style/BC.Barre">
+
+        <ImageView
+            android:id="@+id/btnRetourRDV"
+            style="@style/BC.Barre.Bouton"
+            android:src="@drawable/ic_back"
+            android:contentDescription="@string/campagne_retour"/>
+
+        <TextView
+            style="@style/BC.Barre.Titre"
+            android:text="@string/rdv_titre_ecran"/>
+
+        <ImageView
+            style="@style/BC.Barre.Bouton"
+            android:clickable="false"
+            android:src="@drawable/ic_calendar"
+            android:importantForAccessibility="no"/>
+
+    </LinearLayout>
+
+    <!-- Indicateurs -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="10dp">
+
+        <LinearLayout
+            style="@style/BC.CarteStat"
+            android:layout_margin="4dp"
+            android:clickable="false"
+            android:focusable="false"
+            android:gravity="center_horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
+
+            <ImageView
+                style="@style/BC.Pastille"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:padding="8dp"
+                android:src="@drawable/ic_calendar"/>
+
+            <TextView
+                android:id="@+id/txtTotalRDV"
+                style="@style/BC.CarteStat.Chiffre"
+                android:layout_marginTop="8dp"
+                android:text="@string/agent_valeur_zero"
+                android:textSize="20sp"/>
+
+            <TextView
+                style="@style/BC.CarteStat.Libelle"
+                android:text="@string/rdv_total_icone"
+                android:textSize="11sp"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/BC.CarteStat"
+            android:layout_margin="4dp"
+            android:clickable="false"
+            android:focusable="false"
+            android:gravity="center_horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
+
+            <ImageView
+                style="@style/BC.Pastille.Verte"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:padding="8dp"
+                android:src="@drawable/ic_confirmed"/>
+
+            <TextView
+                android:id="@+id/txtRDVConfirmes"
+                style="@style/BC.CarteStat.Chiffre"
+                android:layout_marginTop="8dp"
+                android:text="@string/agent_valeur_zero"
+                android:textSize="20sp"/>
+
+            <TextView
+                style="@style/BC.CarteStat.Libelle"
+                android:text="@string/stat_confirmes"
+                android:textSize="11sp"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/BC.CarteStat"
+            android:layout_margin="4dp"
+            android:clickable="false"
+            android:focusable="false"
+            android:gravity="center_horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
+
+            <ImageView
+                style="@style/BC.Pastille.Orange"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:padding="8dp"
+                android:src="@drawable/ic_clock"/>
+
+            <TextView
+                android:id="@+id/txtRDVAttente"
+                style="@style/BC.CarteStat.Chiffre"
+                android:layout_marginTop="8dp"
+                android:text="@string/agent_valeur_zero"
+                android:textSize="20sp"/>
+
+            <TextView
+                style="@style/BC.CarteStat.Libelle"
+                android:text="@string/rdv_en_attente"
+                android:textSize="11sp"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/BC.CarteStat"
+            android:layout_margin="4dp"
+            android:clickable="false"
+            android:focusable="false"
+            android:gravity="center_horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
+
+            <ImageView
+                style="@style/BC.Pastille.Grise"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:padding="8dp"
+                android:src="@drawable/ic_cancel"/>
+
+            <TextView
+                android:id="@+id/txtRDVAnnules"
+                style="@style/BC.CarteStat.Chiffre"
+                android:layout_marginTop="8dp"
+                android:text="@string/agent_valeur_zero"
+                android:textSize="20sp"/>
+
+            <TextView
+                style="@style/BC.CarteStat.Libelle"
+                android:text="@string/rdv_annules"
+                android:textSize="11sp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Recherche + filtre -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <EditText
+            android:id="@+id/edtRechercheRDV"
+            style="@style/BC.Recherche"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:hint="@string/recherche_donneur_hint"/>
+
+        <Spinner
+            android:id="@+id/spinnerStatutRDV"
+            style="@style/BC.Spinner"
+            android:layout_width="165dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_spinner_pilule"/>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtNombreRDV"
+        style="@style/BC.Texte.TitreSection"
+        android:layout_width="match_parent"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginTop="18dp"
+        android:layout_marginBottom="10dp"
+        tools:text="Liste des rendez-vous (2)"/>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/listRDV"
+            style="@style/BC.Liste"
+            tools:listitem="@layout/item_rendez_vous"/>
+
+        <TextView
+            android:id="@+id/txtAucunRDV"
+            style="@style/BC.Vide"
+            android:text="@string/rdv_aucun"
+            android:visibility="gone"/>
+
+    </FrameLayout>
+
+</LinearLayout>

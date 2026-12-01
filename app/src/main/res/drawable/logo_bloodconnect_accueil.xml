@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo BloodConnect (page de bienvenue) : goutte de sang + cœur -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Goutte (dégradé rouge -> bordeaux) -->
+    <path android:pathData="M24,3C19,11 9,19 9,29A15,15 0,0 0,39 29C39,19 29,11 24,3Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="12"
+                android:startY="8"
+                android:endX="36"
+                android:endY="44"
+                android:startColor="#D0153C"
+                android:endColor="#800020"/>
+        </aapt:attr>
+    </path>
+
+    <!-- Reflet -->
+    <path
+        android:strokeColor="#66FFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M14.5,26C15.2,22.4 17.2,19 19.6,16.2"/>
+
+    <!-- Cœur blanc -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,37.5C17.5,33 15.2,30 15.2,27C15.2,24.4 17.1,22.6 19.4,22.6C21.2,22.6 22.8,23.6 24,25.2C25.2,23.6 26.8,22.6 28.6,22.6C30.9,22.6 32.8,24.4 32.8,27C32.8,30 30.5,33 24,37.5Z"/>
+
+</vector>

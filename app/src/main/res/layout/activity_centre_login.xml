@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Connexion : logo, champs Material avec icônes, affichage / masquage du
+     mot de passe, encadré d'erreur, connexion Google et accès aux 4 espaces. -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bc_blanc"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    tools:context=".activities.CentreLoginActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="28dp"
+        android:paddingBottom="24dp">
+
+        <!-- Logo -->
+
+        <FrameLayout
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/bg_pastille_rouge">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="12dp"
+                android:src="@drawable/logo_bloodconnect_90"
+                android:importantForAccessibility="no"/>
+
+        </FrameLayout>
+
+        <TextView
+            style="@style/BC.Texte.Titre"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:text="@string/app_name"
+            android:textColor="@color/bc_bordeaux"
+            android:textSize="24sp"/>
+
+        <TextView
+            style="@style/BC.Texte.Legende"
+            android:layout_gravity="center_horizontal"
+            android:text="@string/accueil_slogan"
+            android:textColor="@color/bc_rouge"/>
+
+        <!-- Titre -->
+
+        <TextView
+            style="@style/BC.Texte.Affiche"
+            android:layout_marginTop="30dp"
+            android:text="@string/login_titre"/>
+
+        <TextView
+            style="@style/BC.Texte.Corps"
+            android:layout_marginTop="4dp"
+            android:text="@string/bc_login_sous_titre"/>
+
+        <!-- Email -->
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/BC.ChampMaterial"
+            android:layout_marginTop="24dp"
+            android:hint="@string/login_email"
+            app:startIconDrawable="@drawable/ic_email">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="emailAddress"
+                android:inputType="textEmailAddress"
+                android:textColor="@color/bc_texte"
+                android:textSize="15sp"/>
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Mot de passe (œil : afficher / masquer) -->
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/BC.ChampMaterial"
+            android:layout_marginTop="14dp"
+            android:hint="@string/login_mot_de_passe"
+            app:endIconMode="password_toggle"
+            app:startIconDrawable="@drawable/ic_lock">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/password"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="password"
+                android:inputType="textPassword"
+                android:textColor="@color/bc_texte"
+                android:textSize="15sp"/>
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            style="@style/BC.Texte"
+            android:layout_gravity="end"
+            android:layout_marginTop="10dp"
+            android:fontFamily="sans-serif-medium"
+            android:padding="4dp"
+            android:text="@string/login_mot_de_passe_oublie"
+            android:textColor="@color/bc_rouge"
+            android:textSize="13sp"/>
+
+        <!-- Message d'erreur (masqué lorsqu'il est vide) -->
+
+        <TextView
+            android:id="@+id/error"
+            style="@style/BC.Texte.Erreur"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            tools:text="@string/login_identifiants_incorrects"
+            tools:visibility="visible"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/login"
+            style="@style/BC.Bouton.Principal"
+            android:layout_marginTop="20dp"
+            android:drawableEnd="@drawable/ic_fleche_droite"
+            android:paddingStart="48dp"
+            android:text="@string/login_se_connecter"/>
+
+        <!-- Séparateur « ou » -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="@color/bc_contour"/>
+
+            <TextView
+                style="@style/BC.Texte.Legende"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:text="@string/login_ou"/>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="@color/bc_contour"/>
+
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/loginGoogle"
+            style="@style/BC.Bouton"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_bouton_neutre"
+            android:drawableStart="@drawable/ic_google"
+            android:paddingStart="24dp"
+            android:paddingEnd="48dp"
+            android:text="@string/login_google"
+            android:textColor="@color/bc_texte"/>
+
+        <TextView
+            android:id="@+id/lienCreerCompte"
+            style="@style/BC.Texte"
+            android:layout_width="match_parent"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_ripple_arrondi"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:padding="10dp"
+            android:text="@string/login_creer_compte"
+            android:textColor="@color/bc_rouge"
+            android:textStyle="bold"/>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="16dp"/>
+
+        <!-- Les quatre espaces de l'application -->
+
+        <TextView
+            style="@style/BC.Texte.Legende"
+            android:layout_gravity="center_horizontal"
+            android:text="@string/bc_login_espaces"/>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/BC.Badge"
+                android:background="@drawable/bg_pastille_rouge"
+                android:text="@string/bc_role_donneur"
+                android:textColor="@color/bc_rouge"
+                android:textSize="11sp"/>
+
+            <TextView
+                style="@style/BC.Badge"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_pastille_bleue"
+                android:text="@string/bc_role_demandeur"
+                android:textColor="@color/bc_info"
+                android:textSize="11sp"/>
+
+            <TextView
+                style="@style/BC.Badge"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_pastille_verte"
+                android:text="@string/bc_role_agent"
+                android:textColor="@color/bc_succes"
+                android:textSize="11sp"/>
+
+            <TextView
+                style="@style/BC.Badge"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_pastille_violette"
+                android:text="@string/bc_role_admin"
+                android:textColor="@color/bc_violet"
+                android:textSize="11sp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

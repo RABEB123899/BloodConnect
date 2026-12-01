@@ -1,0 +1,205 @@
+package com.example.bloodconnect.database;
+
+import android.content.ContentValues;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+
+import com.example.bloodconnect.Inscription;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+
+public class InscriptionDB {
+
+    public static final String STATUT_EN_ATTENTE = "En attente";
+    public static final String STATUT_CONFIRME = "Confirmé";
+    public static final String STATUT_ANNULE = "Annulé";
+
+    // Code retourné par inscrire() pour une campagne non ouverte
+    public static final long CAMPAGNE_FERMEE = -2;
+
+    private final MyBaseSQLite helper;
+
+    public InscriptionDB(MyBaseSQLite helper) {
+
+        this.helper = helper;
+    }
+
+    // Consulter les inscriptions aux campagnes du centre
+    // campagneId = -1 : toutes les campagnes du centre
+
+    public ArrayList<Inscription> consulterInscriptions(
+            int agentId,
+            int campagneId) {
+
+        ArrayList<Inscription> liste = new ArrayList<>();
+
+        SQLiteDatabase db = helper.getReadableDatabase();
+
+        String sql = "SELECT i.id, i.donneur_id, i.campagne_id, " +
+                "i.date_inscription, i.statut, " +
+                "u.nom, u.email, u.telephone, c.titre " +
+                "FROM inscription i " +
+                "INNER JOIN campagne c ON i.campagne_id = c.id " +
+                "INNER JOIN user u ON i.donneur_id = u.id " +
+                "WHERE c.agent_id = ?";
+
+        String[] args;
+
+        if (campagneId == -1) {
+
+            args = new String[]{String.valueOf(agentId)};
+
+        } else {
+
+            sql += " AND c.id = ?";
+
+            args = new String[]{
+                    String.valueOf(agentId),
+                    String.valueOf(campagneId)
+            };
+        }
+
+        sql += " ORDER BY i.date_inscription DESC";
+
+        Cursor cursor = db.rawQuery(sql, args);
+
+        try {
+
+            while (cursor.moveToNext()) {
+
+                Inscription inscription = new Inscription();
+
+                inscription.setId(cursor.getInt(0));
+                inscription.setDonneurId(cursor.getInt(1));
+                inscription.setCampagneId(cursor.getInt(2));
+                inscription.setDateInscription(cursor.getString(3));
+                inscription.setStatut(cursor.getString(4));
+                inscription.setNomDonneur(cursor.getString(5));
+                inscription.setEmailDonneur(cursor.getString(6));
+                inscription.setTelephoneDonneur(cursor.getString(7));
+                inscription.setTitreCampagne(cursor.getString(8));
+
+                liste.add(inscription);
+            }
+
+        } finally {
+
+            cursor.close();
+        }
+
+        return liste;
+    }
+
+    // Inscrire un donneur à une campagne
+
+    // Retourne l'id créé, -1 si déjà inscrit,
+    // ou CAMPAGNE_FERMEE si la campagne est annulée, terminée ou passée.
+    public long inscrire(int donneurId, int campagneId) {
+
+        SQLiteDatabase db = helper.getWritableDatabase();
+
+        // Règle de gestion : inscription seulement aux campagnes ouvertes
+        long ouverte = android.database.DatabaseUtils.longForQuery(
+                db,
+                "SELECT COUNT(*) FROM campagne WHERE id = ? " +
+                        "AND statut IN ('Active', 'Planifiée') " +
+                        "AND date >= date('now', 'localtime')",
+                new String[]{String.valueOf(campagneId)});
+
+        if (ouverte == 0) {
+            return CAMPAGNE_FERMEE;
+        }
+
+        ContentValues values = new ContentValues();
+
+        values.put("donneur_id", donneurId);
+        values.put("campagne_id", campagneId);
+        values.put("date_inscription",
+                new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT)
+                        .format(new Date()));
+        values.put("statut", STATUT_EN_ATTENTE);
+
+        // -1 si le donneur est déjà inscrit (contrainte UNIQUE)
+        return db.insert("inscription", null, values);
+    }
+
+    // Se désinscrire d'une campagne
+
+    public boolean desinscrire(int donneurId, int campagneId) {
+
+        SQLiteDatabase db = helper.getWritableDatabase();
+
+        int resultat = db.delete(
+                "inscription",
+                "donneur_id = ? AND campagne_id = ?",
+                new String[]{
+                        String.valueOf(donneurId),
+                        String.valueOf(campagneId)
+                }
+        );
+
+        return resultat > 0;
+    }
+
+    // Statut des inscriptions d'un donneur : campagne_id -> statut
+
+    public Map<Integer, String> statutsDonneur(int donneurId) {
+
+        Map<Integer, String> statuts = new HashMap<>();
+
+        SQLiteDatabase db = helper.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT campagne_id, statut FROM inscription " +
+                        "WHERE donneur_id = ?",
+                new String[]{String.valueOf(donneurId)}
+        );
+
+        try {
+
+            while (cursor.moveToNext()) {
+
+                statuts.put(cursor.getInt(0), cursor.getString(1));
+            }
+
+        } finally {
+
+            cursor.close();
+        }
+
+        return statuts;
+    }
+
+    // Modifier le statut d'une inscription (seulement pour
+    // une campagne appartenant au centre connecté)
+
+    public boolean modifierStatut(
+            int inscriptionId,
+            int agentId,
+            String statut) {
+
+        SQLiteDatabase db = helper.getWritableDatabase();
+
+        ContentValues values = new ContentValues();
+
+        values.put("statut", statut);
+
+        int resultat = db.update(
+                "inscription",
+                values,
+                "id = ? AND campagne_id IN " +
+                        "(SELECT id FROM campagne WHERE agent_id = ?)",
+                new String[]{
+                        String.valueOf(inscriptionId),
+                        String.valueOf(agentId)
+                }
+        );
+
+        return resultat > 0;
+    }
+}

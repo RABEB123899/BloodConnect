@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Apparition en cascade des cartes d'une liste ou d'un tableau de bord -->
+<layoutAnimation xmlns:android="http://schemas.android.com/apk/res/android"
+    android:animation="@anim/bc_element_apparition"
+    android:animationOrder="normal"
+    android:delay="12%"/>

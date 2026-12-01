@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône de l'application : logo BloodConnect (goutte + cœur) centré
+     dans la zone de sécurité de l'icône adaptative -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/logo_bloodconnect_accueil"
+    android:inset="25%"/>

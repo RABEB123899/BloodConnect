@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anciens styles des tableaux de bord : conservés (noms inchangés)
+     et alignés sur la nouvelle charte définie dans styles_bc.xml -->
+<resources>
+
+    <style name="DashboardCard" parent="BC.CarteStat">
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="DashboardIcon" parent="BC.Pastille"/>
+
+    <style name="DashboardNumber" parent="BC.CarteStat.Chiffre"/>
+
+    <style name="DashboardLabel" parent="BC.CarteStat.Libelle">
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">2</item>
+    </style>
+
+    <style name="DashboardNav" parent="BC.Nav.Item"/>
+
+    <style name="DashboardNavIcon" parent="BC.Nav.Icone"/>
+
+    <style name="DashboardNavText" parent="BC.Nav.Texte"/>
+
+</resources>
