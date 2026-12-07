@@ -26,69 +26,74 @@ import com.example.bloodconnect.database.UserDB;
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 
-public class CentreLoginActivity extends BaseActivity {
+// Écran de connexion : vérifie l'email et le mot de passe puis ouvre l'écran du bon rôle
+// Utilisé par les 4 acteurs (Donneur, Demandeur, Agent, Administrateur) ; connexion classique ou Google.
+public class CentreLoginActivity extends BaseActivity {   // héritage : récupère les méthodes communes de BaseActivity (msg, go, allow...)
 
-    private EditText email, password;
-    private Button login;
-    private TextView error;
+    private EditText email, password;  // champs de saisie
+    private Button login;              // bouton Se connecter
+    private TextView error;            // zone du message d'erreur
 
+    // Appelée à l'ouverture de l'écran : relie le XML au code et prépare les boutons
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
-        super.onCreate(savedInstanceState);
+        super.onCreate(savedInstanceState);                // exécute le onCreate de BaseActivity
 
-        setContentView(R.layout.activity_centre_login);
+        setContentView(R.layout.activity_centre_login);// affiche le fichier XML
 
-        email = findViewById(R.id.email);
-        password = findViewById(R.id.password);
-        login = findViewById(R.id.login);
-        error = findViewById(R.id.error);
+        email = findViewById(R.id.email); // récupère le champ email
+        password = findViewById(R.id.password);            // récupère le champ mot de passe
+        login = findViewById(R.id.login);                  // récupère le bouton de connexion
+        error = findViewById(R.id.error);                  // récupère la zone d'erreur
 
         // Message d'erreur affiché dans un encadré, masqué lorsqu'il est vide
         masquerSiVide(error);
 
-        login.setOnClickListener(new View.OnClickListener() {
+        login.setOnClickListener(new View.OnClickListener() {   // action quand on clique sur le bouton
 
+            // Appelée au clic sur le bouton
             @Override
             public void onClick(View v) {
 
-                connexion();
+                connexion();                               // lance la vérification de connexion
             }
         });
 
         // Connexion avec Google
 
         findViewById(R.id.loginGoogle)
-                .setOnClickListener(v -> connexionGoogle());
+                .setOnClickListener(v -> connexionGoogle());   // clic : connexion Google
 
         // Créer un compte
 
         findViewById(R.id.lienCreerCompte)
                 .setOnClickListener(v ->
-                        go(CreerCompteActivity.class));
+                        go(CreerCompteActivity.class));    // clic : ouvre l'écran de création de compte
     }
 
+    // Vérifie les champs puis cherche l'utilisateur dans SQLite
     private void connexion() {
 
         String emailStr = email.getText()
-                .toString().trim();
+                .toString().trim();                        // texte saisi dans le champ email
 
         String pwdStr = password.getText()
-                .toString();
+                .toString();                               // texte saisi dans le champ mot de passe
 
-        error.setText("");
+        error.setText("");                                 // efface l'ancienne erreur
 
         // Vérification de l'email
 
         if (emailStr.isEmpty()) {
 
-            email.setError(getString(R.string.msg_email_obligatoire));
+            email.setError(getString(R.string.msg_email_obligatoire));   // affiche l'erreur sous le champ
 
-            return;
+            return;                                        // on arrête ici
         }
 
         if (!Patterns.EMAIL_ADDRESS
-                .matcher(emailStr).matches()) {
+                .matcher(emailStr).matches()) {            // vérifie le format de l'email
 
             email.setError(getString(R.string.msg_email_invalide));
 
@@ -106,25 +111,25 @@ public class CentreLoginActivity extends BaseActivity {
 
         // Connexion à SQLite
 
-        UserDB userDB = new UserDB(this);
+        UserDB userDB = new UserDB(this);                  // objet DAO qui gère la table des utilisateurs
 
-        userDB.open();
+        userDB.open();                                     // ouvre la base
 
         User user;
 
         try {
 
-            user = userDB.checkUser(emailStr, pwdStr);
+            user = userDB.checkUser(emailStr, pwdStr);     // cherche un utilisateur avec cet email et ce mot de passe
 
         } finally {
 
-            userDB.close();
+            userDB.close();                                // ferme la base dans tous les cas
         }
 
-        if (!ouvrirSession(user)) {
+        if (!ouvrirSession(user)) {                        // si la connexion échoue
 
             error.setText(
-                    R.string.login_identifiants_incorrects);
+                    R.string.login_identifiants_incorrects);   // affiche Identifiants incorrects
         }
     }
 
@@ -133,9 +138,9 @@ public class CentreLoginActivity extends BaseActivity {
 
         error.setText("");
 
-        String clientId = getString(R.string.google_web_client_id);
+        String clientId = getString(R.string.google_web_client_id);   // identifiant Google du projet
 
-        if (clientId.startsWith("REMPLACER")) {
+        if (clientId.startsWith("REMPLACER")) {            // identifiant pas encore configuré
 
             error.setText(R.string.login_google_non_configure);
 
@@ -144,14 +149,14 @@ public class CentreLoginActivity extends BaseActivity {
 
         GetSignInWithGoogleOption option =
                 new GetSignInWithGoogleOption.Builder(clientId)
-                        .build();
+                        .build();                          // option Se connecter avec Google
 
         GetCredentialRequest request =
                 new GetCredentialRequest.Builder()
                         .addCredentialOption(option)
-                        .build();
+                        .build();                          // demande d'identification
 
-        CredentialManager.create(this).getCredentialAsync(
+        CredentialManager.create(this).getCredentialAsync( // affiche la fenêtre Google
                 this,
                 request,
                 null,
@@ -160,12 +165,14 @@ public class CentreLoginActivity extends BaseActivity {
                         GetCredentialResponse,
                         GetCredentialException>() {
 
+                    // Appelée si l'utilisateur a choisi un compte Google
                     @Override
                     public void onResult(GetCredentialResponse result) {
 
                         traiterCredentialGoogle(result.getCredential());
                     }
 
+                    // Appelée en cas d'erreur ou d'annulation
                     @Override
                     public void onError(GetCredentialException e) {
 
@@ -173,18 +180,19 @@ public class CentreLoginActivity extends BaseActivity {
                             return; // l'utilisateur a annulé
                         }
 
-                        Log.e("CentreLogin", "Connexion Google", e);
+                        Log.e("CentreLogin", "Connexion Google", e);   // écrit l'erreur dans Logcat
 
                         error.setText(R.string.login_google_echec);
                     }
                 });
     }
 
+    // Lit le compte Google reçu puis trouve ou crée l'utilisateur dans SQLite
     private void traiterCredentialGoogle(Credential credential) {
 
         if (!(credential instanceof CustomCredential)
                 || !GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
-                .equals(credential.getType())) {
+                .equals(credential.getType())) {           // ce n'est pas un compte Google valide
 
             error.setText(R.string.login_google_echec);
 
@@ -193,7 +201,7 @@ public class CentreLoginActivity extends BaseActivity {
 
         GoogleIdTokenCredential google =
                 GoogleIdTokenCredential.createFrom(
-                        credential.getData());
+                        credential.getData());             // informations du compte Google
 
         UserDB userDB = new UserDB(this);
 
@@ -205,7 +213,7 @@ public class CentreLoginActivity extends BaseActivity {
 
             user = userDB.findOrCreateGoogleUser(
                     google.getId(),
-                    google.getDisplayName());
+                    google.getDisplayName());              // trouve l'utilisateur ou le crée
 
         } finally {
 
@@ -251,34 +259,34 @@ public class CentreLoginActivity extends BaseActivity {
 
         if (estAgent || estDonneur || estDemandeur || estAdmin) {
 
-            uid = user.getId();
+            uid = user.getId();                            // garde l'id dans la session
 
-            nom = user.getNom();
+            nom = user.getNom();                           // garde le nom dans la session
 
-            role = user.getRole();
+            role = user.getRole();                         // garde le rôle dans la session
 
-            msg(getString(R.string.msg_connexion_reussie));
+            msg(getString(R.string.msg_connexion_reussie));   // Toast Connexion réussie
 
             // Redirection selon le rôle
 
             if (estAgent) {
 
-                go(AgentActivity.class);
+                go(AgentActivity.class);                   // écran de l'agent
 
             } else if (estDonneur) {
 
-                go(DonneurActivity.class);
+                go(DonneurActivity.class);                 // écran du donneur
 
             } else if (estDemandeur) {
 
-                go(DemandeurActivity.class);
+                go(DemandeurActivity.class);               // écran du demandeur
 
             } else {
 
-                go(AdministrateurActivity.class);
+                go(AdministrateurActivity.class);          // écran de l'administrateur
             }
 
-            finish();
+            finish();                                      // ferme l'écran de connexion
 
             return true;
         }

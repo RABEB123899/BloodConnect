@@ -25,42 +25,45 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Locale;
 
-public class CampagneActivity extends BaseActivity {
+// Écran de gestion des campagnes du centre : liste, recherche, modification et suppression.
+// Acteur : Agent (centre). Il ne voit et ne modifie que ses propres campagnes.
+public class CampagneActivity extends BaseActivity {    // héritage : session, msg, go viennent de BaseActivity
 
     private EditText edtRecherche;
     private TextView txtNombreCampagnes;
     private TextView txtAucuneCampagne;
-    private ListView listCampagnes;
+    private ListView listCampagnes;                     // liste des campagnes
 
-    private CampagneDB campagneDB;
-    private CampagneAdapter adapter;
+    private CampagneDB campagneDB;                      // DAO de la table campagne
+    private CampagneAdapter adapter;                    // adapter qui dessine chaque campagne
 
-    private final ArrayList<Campagne> listeComplete =
+    private final ArrayList<Campagne> listeComplete =   // toutes les campagnes du centre
             new ArrayList<>();
 
-    private final ArrayList<Campagne> listeAffichee =
+    private final ArrayList<Campagne> listeAffichee =   // campagnes après la recherche
             new ArrayList<>();
 
     private boolean interfacePrete = false;
 
+    // Appelée à l'ouverture : contrôle du rôle, liste, boutons et recherche
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
-        super.onCreate(savedInstanceState);
+        super.onCreate(savedInstanceState);             // exécute le onCreate de BaseActivity
 
         // Vérifier le rôle de l'utilisateur
-        if (!allow("Agent")) {
+        if (!allow("Agent")) {                          // contrôle du rôle : réservé à l'Agent
             return;
         }
 
-        setContentView(R.layout.activity_campagne);
+        setContentView(R.layout.activity_campagne);     // affiche le fichier XML de l'écran
 
         // Initialisation de la base de données
-        campagneDB = new CampagneDB(helper);
+        campagneDB = new CampagneDB(helper);            // crée le DAO avec le helper de BaseActivity
 
         // Récupération des composants XML
 
-        edtRecherche = findViewById(R.id.edtRecherche);
+        edtRecherche = findViewById(R.id.edtRecherche);   // récupère le champ de recherche
 
         txtNombreCampagnes =
                 findViewById(R.id.txtNombreCampagnes);
@@ -68,42 +71,42 @@ public class CampagneActivity extends BaseActivity {
         txtAucuneCampagne =
                 findViewById(R.id.txtAucuneCampagne);
 
-        listCampagnes = findViewById(R.id.listCampagnes);
+        listCampagnes = findViewById(R.id.listCampagnes);   // récupère la ListView
 
         // Initialisation de l'adaptateur
 
-        adapter = new CampagneAdapter(
+        adapter = new CampagneAdapter(                  // crée l'adapter avec un listener pour les boutons
                 this,
                 listeAffichee,
 
                 new CampagneAdapter.OnCampagneAction() {
 
                     @Override
-                    public void onModifier(Campagne campagne) {
+                    public void onModifier(Campagne campagne) {   // clic sur Modifier dans une ligne
 
                         modifierCampagne(campagne);
                     }
 
                     @Override
-                    public void onSupprimer(Campagne campagne) {
+                    public void onSupprimer(Campagne campagne) {   // clic sur Supprimer dans une ligne
 
                         confirmerSuppression(campagne);
                     }
                 }
         );
 
-        listCampagnes.setAdapter(adapter);
+        listCampagnes.setAdapter(adapter);              // relie l'adapter à la ListView
 
-        listCampagnes.setEmptyView(txtAucuneCampagne);
+        listCampagnes.setEmptyView(txtAucuneCampagne);   // message si la liste est vide
 
         // Bouton Retour
 
-        findViewById(R.id.btnRetourCampagnes)
+        findViewById(R.id.btnRetourCampagnes)           // bouton Retour
                 .setOnClickListener(v -> finish());
 
         // Bouton Ajouter en haut
 
-        findViewById(R.id.btnAjouterHaut)
+        findViewById(R.id.btnAjouterHaut)               // ouvre le formulaire d'ajout
                 .setOnClickListener(v ->
                         go(AjouterCampagneActivity.class));
 
@@ -115,9 +118,10 @@ public class CampagneActivity extends BaseActivity {
 
         // Recherche dynamique
 
-        edtRecherche.addTextChangedListener(
+        edtRecherche.addTextChangedListener(            // écoute la saisie dans la recherche
                 new TextWatcher() {
 
+                    // Appelée avant la modification du texte (inutile ici)
                     @Override
                     public void beforeTextChanged(
                             CharSequence s,
@@ -126,6 +130,7 @@ public class CampagneActivity extends BaseActivity {
                             int after) {
                     }
 
+                    // Appelée à chaque lettre tapée
                     @Override
                     public void onTextChanged(
                             CharSequence s,
@@ -133,9 +138,10 @@ public class CampagneActivity extends BaseActivity {
                             int before,
                             int count) {
 
-                        rechercherCampagnes(s.toString());
+                        rechercherCampagnes(s.toString());   // filtre à chaque lettre
                     }
 
+                    // Appelée après la modification du texte
                     @Override
                     public void afterTextChanged(
                             Editable s) {
@@ -152,11 +158,11 @@ public class CampagneActivity extends BaseActivity {
 
         listeComplete.clear();
 
-        listeComplete.addAll(
+        listeComplete.addAll(                           // appel DAO : SELECT des campagnes du centre
                 campagneDB.consulterCampagnes(uid)
         );
 
-        rechercherCampagnes(
+        rechercherCampagnes(                            // applique la recherche en cours
                 edtRecherche.getText().toString()
         );
     }
@@ -172,17 +178,17 @@ public class CampagneActivity extends BaseActivity {
 
         for (Campagne campagne : listeComplete) {
 
-            if (contient(campagne.getTitre(), mot)
+            if (contient(campagne.getTitre(), mot)      // titre, lieu, statut, description ou date contient le mot
                     || contient(campagne.getLieu(), mot)
                     || contient(campagne.getStatut(), mot)
                     || contient(campagne.getDescription(), mot)
                     || contient(campagne.getDate(), mot)) {
 
-                listeAffichee.add(campagne);
+                listeAffichee.add(campagne);            // on garde la campagne
             }
         }
 
-        txtNombreCampagnes.setText(
+        txtNombreCampagnes.setText(                     // nombre de résultats
                 getString(
                         R.string.gestion_nombre_campagnes,
                         listeAffichee.size())
@@ -199,9 +205,10 @@ public class CampagneActivity extends BaseActivity {
                     R.string.gestion_aucun_resultat);
         }
 
-        adapter.notifyDataSetChanged();
+        adapter.notifyDataSetChanged();                 // redessine la liste
     }
 
+    // Vérifie si une valeur contient le mot recherché
     private boolean contient(String valeur, String mot) {
 
         return valeur != null &&
@@ -213,18 +220,18 @@ public class CampagneActivity extends BaseActivity {
 
     private void confirmerSuppression(Campagne campagne) {
 
-        new AlertDialog.Builder(this)
+        new AlertDialog.Builder(this)                   // boîte de confirmation
 
                 .setTitle(R.string.msg_supprimer_la_campagne)
 
                 .setMessage(getString(R.string.msg_supprimer_q, campagne.getTitre()))
 
-                .setPositiveButton(R.string.msg_supprimer,
+                .setPositiveButton(R.string.msg_supprimer,   // bouton Supprimer
                         (dialog, which) ->
                                 supprimerCampagne(campagne)
                 )
 
-                .setNegativeButton(R.string.msg_annuler, null)
+                .setNegativeButton(R.string.msg_annuler, null)   // bouton Annuler
 
                 .show();
     }
@@ -235,28 +242,28 @@ public class CampagneActivity extends BaseActivity {
 
         try {
 
-            boolean resultat =
+            boolean resultat =                          // appel DAO : DELETE de la campagne
                     campagneDB.supprimerCampagne(
                             campagne.getId(),
                             uid
                     );
 
-            if (resultat) {
+            if (resultat) {                             // suppression réussie
 
-                msg(getString(R.string.msg_campagne_supprimee_avec_succes));
+                msg(getString(R.string.msg_campagne_supprimee_avec_succes));   // Toast de succès
 
-                chargerCampagnes();
+                chargerCampagnes();                     // recharge la liste
 
             } else {
 
                 msg(getString(R.string.msg_impossible_de_supprimer_la_campagne));
             }
 
-        } catch (SQLiteConstraintException e) {
+        } catch (SQLiteConstraintException e) {         // refus de la clé étrangère : des inscriptions utilisent cette campagne
 
             msg(getString(R.string.msg_cette_campagne_possede_des_inscriptions));
 
-        } catch (SQLiteException e) {
+        } catch (SQLiteException e) {                   // autre erreur de la base
 
             msg(getString(R.string.msg_erreur_lors_de_la_suppression));
         }
@@ -264,11 +271,11 @@ public class CampagneActivity extends BaseActivity {
 
     // Modifier une campagne
 
-    private void modifierCampagne(Campagne campagne) {
+    private void modifierCampagne(Campagne campagne) {   // formulaire construit en Java (sans fichier XML)
 
-        ScrollView scrollView = new ScrollView(this);
+        ScrollView scrollView = new ScrollView(this);   // zone qui défile
 
-        LinearLayout layout = new LinearLayout(this);
+        LinearLayout layout = new LinearLayout(this);   // conteneur vertical des champs
 
         layout.setOrientation(LinearLayout.VERTICAL);
 
@@ -279,7 +286,7 @@ public class CampagneActivity extends BaseActivity {
 
         // Champ Titre
 
-        EditText titre = ajouterChamp(
+        EditText titre = ajouterChamp(                  // champ titre pré-rempli
                 layout,
                 getString(R.string.champ_titre),
                 campagne.getTitre()
@@ -297,17 +304,17 @@ public class CampagneActivity extends BaseActivity {
 
         // Champ Date
 
-        EditText date = ajouterChamp(
+        EditText date = ajouterChamp(                   // champ date pré-rempli (JJ/MM/AAAA)
                 layout,
                 getString(R.string.champ_date),
                 dateAffichage(campagne.getDate())
         );
 
-        date.setFocusable(false);
+        date.setFocusable(false);                       // pas de clavier : on choisit dans le calendrier
 
         date.setClickable(true);
 
-        date.setOnClickListener(v ->
+        date.setOnClickListener(v ->                    // clic : ouvre le DatePicker
                 choisirDate(date));
 
         // Champ Lieu
@@ -326,7 +333,7 @@ public class CampagneActivity extends BaseActivity {
 
         layout.addView(labelStatut);
 
-        Spinner spinner = new Spinner(this);
+        Spinner spinner = new Spinner(this);            // liste déroulante des statuts
 
         String[] statuts = {
                 "Active",
@@ -335,29 +342,29 @@ public class CampagneActivity extends BaseActivity {
                 "Annulée"
         };
 
-        ArrayAdapter<String> statutAdapter =
+        ArrayAdapter<String> statutAdapter =            // adapter du Spinner
                 new com.example.bloodconnect.ui.AdaptateurTraduit(this, statuts);
 
         statutAdapter.setDropDownViewResource(
                 com.example.bloodconnect.R.layout.bc_spinner_dropdown_item
         );
 
-        spinner.setAdapter(statutAdapter);
+        spinner.setAdapter(statutAdapter);              // remplit le Spinner
 
         // Présentation : même liste déroulante arrondie que dans les formulaires
         spinner.setBackgroundResource(R.drawable.bg_spinner);
         spinner.setMinimumHeight(Math.round(52 * getResources().getDisplayMetrics().density));
         spinner.setPopupBackgroundResource(R.drawable.bg_popup);
 
-        layout.addView(spinner);
+        layout.addView(spinner);                        // ajoute le Spinner au formulaire
 
         // Sélectionner le statut actuel
 
         for (int i = 0; i < statuts.length; i++) {
 
-            if (statuts[i].equals(campagne.getStatut())) {
+            if (statuts[i].equals(campagne.getStatut())) {   // statut actuel de la campagne
 
-                spinner.setSelection(i);
+                spinner.setSelection(i);                // le sélectionne
 
                 break;
             }
@@ -365,28 +372,28 @@ public class CampagneActivity extends BaseActivity {
 
         // Boîte de dialogue de modification
 
-        AlertDialog dialog =
+        AlertDialog dialog =                            // boîte de dialogue qui contient le formulaire
                 new AlertDialog.Builder(this)
 
                         .setTitle(R.string.msg_modifier_la_campagne)
 
-                        .setView(scrollView)
+                        .setView(scrollView)            // contenu : notre formulaire
 
-                        .setPositiveButton(R.string.msg_enregistrer, null)
+                        .setPositiveButton(R.string.msg_enregistrer, null)   // null : on gère le clic nous-mêmes pour garder la boîte ouverte en cas d'erreur
 
                         .setNegativeButton(R.string.msg_annuler, null)
 
-                        .create();
+                        .create();                      // crée la boîte sans l'afficher
 
-        dialog.show();
+        dialog.show();                                  // affiche la boîte
 
         dialog.getButton(AlertDialog.BUTTON_POSITIVE)
                 .setTextColor(0xFFD3122F);
 
         // Enregistrer les modifications
 
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                .setOnClickListener(v -> {
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)   // bouton Enregistrer
+                .setOnClickListener(v -> {              // clic sur Enregistrer
 
                     String nouveauTitre =
                             titre.getText()
@@ -403,9 +410,9 @@ public class CampagneActivity extends BaseActivity {
 
                     // Validation du titre
 
-                    if (nouveauTitre.isEmpty()) {
+                    if (nouveauTitre.isEmpty()) {       // titre obligatoire
 
-                        titre.setError(getString(R.string.msg_titre_obligatoire));
+                        titre.setError(getString(R.string.msg_titre_obligatoire));   // message sous le champ
 
                         return;
                     }
@@ -430,7 +437,7 @@ public class CampagneActivity extends BaseActivity {
 
                     // Créer un objet Campagne modifié
 
-                    Campagne modifiee = new Campagne(
+                    Campagne modifiee = new Campagne(   // objet avec les nouvelles valeurs
                             nouveauTitre,
                             description.getText()
                                     .toString().trim(),
@@ -438,26 +445,26 @@ public class CampagneActivity extends BaseActivity {
                             nouveauLieu,
                             spinner.getSelectedItem()
                                     .toString(),
-                            uid
+                            uid                         // id du centre connecté
                     );
 
-                    modifiee.setId(campagne.getId());
+                    modifiee.setId(campagne.getId());   // même id que la campagne d'origine
 
                     // Modifier dans SQLite
 
                     try {
 
-                        boolean resultat =
+                        boolean resultat =              // appel DAO : UPDATE de la campagne
                                 campagneDB.modifierCampagne(
                                         modifiee);
 
                         if (resultat) {
 
-                            msg(getString(R.string.msg_campagne_modifiee_avec_succes));
+                            msg(getString(R.string.msg_campagne_modifiee_avec_succes));   // Toast de succès
 
-                            dialog.dismiss();
+                            dialog.dismiss();           // ferme la boîte
 
-                            chargerCampagnes();
+                            chargerCampagnes();         // recharge la liste
 
                         } else {
 
@@ -478,7 +485,7 @@ public class CampagneActivity extends BaseActivity {
             String label,
             String valeur) {
 
-        TextView textView = new TextView(this);
+        TextView textView = new TextView(this);         // libellé du champ
 
         textView.setText(label);
 
@@ -486,9 +493,9 @@ public class CampagneActivity extends BaseActivity {
 
         layout.addView(textView);
 
-        EditText editText = new EditText(this);
+        EditText editText = new EditText(this);         // champ de saisie
 
-        editText.setText(valeur);
+        editText.setText(valeur);                       // valeur actuelle
 
         editText.setTextSize(14);
 
@@ -500,7 +507,7 @@ public class CampagneActivity extends BaseActivity {
         editText.setPadding(
                 dp(12), dp(10), dp(12), dp(10));
 
-        LinearLayout.LayoutParams params =
+        LinearLayout.LayoutParams params =              // largeur totale, hauteur selon le contenu
                 new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT
@@ -509,16 +516,16 @@ public class CampagneActivity extends BaseActivity {
         params.setMargins(
                 0, dp(5), 0, dp(12));
 
-        layout.addView(editText, params);
+        layout.addView(editText, params);               // ajoute le champ au formulaire
 
-        return editText;
+        return editText;                                // renvoie le champ pour lire sa valeur plus tard
     }
 
     // Convertir dp en pixels
 
     private int dp(int valeur) {
 
-        return Math.round(
+        return Math.round(                              // arrondi de valeur x densité de l écran
                 valeur * getResources()
                         .getDisplayMetrics().density
         );
@@ -528,13 +535,13 @@ public class CampagneActivity extends BaseActivity {
 
     private void choisirDate(EditText champDate) {
 
-        Calendar calendar = Calendar.getInstance();
+        Calendar calendar = Calendar.getInstance();     // date d'aujourd'hui par défaut
 
         // Le champ contient JJ/MM/AAAA
         String[] parties = champDate.getText()
                 .toString().split("/");
 
-        if (parties.length == 3) {
+        if (parties.length == 3) {                      // si le champ contient déjà une date, on la reprend
 
             try {
 
@@ -550,11 +557,11 @@ public class CampagneActivity extends BaseActivity {
             }
         }
 
-        DatePickerDialog dialog =
+        DatePickerDialog dialog =                       // boîte calendrier
                 new DatePickerDialog(
                         this,
 
-                        (view, year, month, day) -> {
+                        (view, year, month, day) -> {   // appelée quand la date est choisie
 
                             String nouvelleDate =
                                     String.format(
@@ -565,7 +572,7 @@ public class CampagneActivity extends BaseActivity {
                                             year
                                     );
 
-                            champDate.setText(nouvelleDate);
+                            champDate.setText(nouvelleDate);   // écrit la date JJ/MM/AAAA
 
                             champDate.setError(null);
                         },
@@ -575,7 +582,7 @@ public class CampagneActivity extends BaseActivity {
                         calendar.get(Calendar.DAY_OF_MONTH)
                 );
 
-        dialog.show();
+        dialog.show();                                  // affiche le calendrier
     }
 
     // Convertir AAAA-MM-JJ (SQLite) en JJ/MM/AAAA (affichage)
@@ -587,7 +594,7 @@ public class CampagneActivity extends BaseActivity {
             return "";
         }
 
-        String[] parties = date.split("-");
+        String[] parties = date.split("-");             // découpe année, mois, jour
 
         if (parties.length == 3) {
 
@@ -603,7 +610,7 @@ public class CampagneActivity extends BaseActivity {
 
     private String dateSQLite(String date) {
 
-        String[] parties = date.split("/");
+        String[] parties = date.split("/");             // découpe jour, mois, année
 
         if (parties.length == 3) {
 
@@ -618,13 +625,13 @@ public class CampagneActivity extends BaseActivity {
     // Actualiser automatiquement les campagnes
 
     @Override
-    protected void onResume() {
+    protected void onResume() {                         // appelée à chaque retour sur l'écran
 
         super.onResume();
 
         if (interfacePrete) {
 
-            chargerCampagnes();
+            chargerCampagnes();                         // recharge les données à jour
         }
     }
 }

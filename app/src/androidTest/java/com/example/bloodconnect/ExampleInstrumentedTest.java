@@ -16,7 +16,9 @@ import static org.junit.Assert.*;
  * @see <a href="http://d.android.com/tools/testing">Testing documentation</a>
  */
 @RunWith(AndroidJUnit4.class)
+// Test d'exemple créé par Android Studio, lancé sur le téléphone.
 public class ExampleInstrumentedTest {
+    // Vérifie que le nom du paquet de l'application est correct
     @Test
     public void useAppContext() {
         // Context of the app under test.

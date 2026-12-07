@@ -23,9 +23,11 @@ import com.example.bloodconnect.database.RendezVousDB;
 import java.util.ArrayList;
 import java.util.Locale;
 
-public class RendezVousActivity extends BaseActivity {
+// Écran de gestion des rendez-vous du centre : compteurs, filtre, recherche, confirmation, annulation.
+// Acteur : Agent (centre). Il ne voit que les rendez-vous pris dans son centre.
+public class RendezVousActivity extends BaseActivity {   // héritage : session et méthodes communes
 
-    private TextView txtTotalRDV;
+    private TextView txtTotalRDV;                       // compteurs en haut
     private TextView txtRDVConfirmes;
     private TextView txtRDVAttente;
     private TextView txtRDVAnnules;
@@ -33,38 +35,39 @@ public class RendezVousActivity extends BaseActivity {
     private TextView txtAucunRDV;
 
     private EditText edtRechercheRDV;
-    private Spinner spinnerStatutRDV;
-    private ListView listRDV;
+    private Spinner spinnerStatutRDV;                   // filtre par statut
+    private ListView listRDV;                           // liste des rendez-vous
 
-    private RendezVousDB rendezVousDB;
-    private RendezVousAdapter adapter;
+    private RendezVousDB rendezVousDB;                  // DAO de la table rendez_vous
+    private RendezVousAdapter adapter;                  // adapter de la liste
 
-    private final ArrayList<RendezVous> listeComplete =
+    private final ArrayList<RendezVous> listeComplete =   // rendez-vous lus dans la base
             new ArrayList<>();
 
-    private final ArrayList<RendezVous> listeAffichee =
+    private final ArrayList<RendezVous> listeAffichee =   // rendez-vous après filtre et recherche
             new ArrayList<>();
 
     private boolean interfacePrete = false;
 
+    // Appelée à l'ouverture : contrôle du rôle, liste, filtre et recherche
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
-        super.onCreate(savedInstanceState);
+        super.onCreate(savedInstanceState);             // exécute le onCreate de BaseActivity
 
         // Vérifier le rôle
 
-        if (!allow("Agent")) {
+        if (!allow("Agent")) {                          // contrôle du rôle : réservé à l'Agent
             return;
         }
 
-        setContentView(R.layout.activity_rendez_vous);
+        setContentView(R.layout.activity_rendez_vous);   // affiche le fichier XML de l'écran
 
-        rendezVousDB = new RendezVousDB(helper);
+        rendezVousDB = new RendezVousDB(helper);        // crée le DAO
 
         // Récupérer les composants XML
 
-        txtTotalRDV =
+        txtTotalRDV =                                   // récupère les composants du XML avec findViewById
                 findViewById(R.id.txtTotalRDV);
 
         txtRDVConfirmes =
@@ -92,51 +95,52 @@ public class RendezVousActivity extends BaseActivity {
 
         // Initialiser l'adaptateur
 
-        adapter = new RendezVousAdapter(
+        adapter = new RendezVousAdapter(                // crée l'adapter avec un listener pour les boutons
                 this,
                 listeAffichee,
 
                 new RendezVousAdapter.OnRDVAction() {
 
                     @Override
-                    public void onConfirmer(RendezVous rdv) {
+                    public void onConfirmer(RendezVous rdv) {   // clic sur Confirmer dans une ligne
 
                         confirmerRendezVous(rdv);
                     }
 
                     @Override
-                    public void onAnnuler(RendezVous rdv) {
+                    public void onAnnuler(RendezVous rdv) {   // clic sur Annuler dans une ligne
 
                         annulerRendezVous(rdv);
                     }
                 }
         );
 
-        listRDV.setAdapter(adapter);
+        listRDV.setAdapter(adapter);                    // relie l'adapter à la ListView
 
-        listRDV.setEmptyView(txtAucunRDV);
+        listRDV.setEmptyView(txtAucunRDV);              // message si la liste est vide
 
         // Initialiser le filtre
 
-        String[] statuts = {
+        String[] statuts = {                            // choix du filtre
                 "Tous les rendez-vous",
                 "En attente",
                 "Confirmé",
                 "Annulé"
         };
 
-        ArrayAdapter<String> spinnerAdapter =
+        ArrayAdapter<String> spinnerAdapter =           // adapter du Spinner (textes traduits)
                 new com.example.bloodconnect.ui.AdaptateurTraduit(this, statuts);
 
         spinnerAdapter.setDropDownViewResource(
                 com.example.bloodconnect.R.layout.bc_spinner_dropdown_item
         );
 
-        spinnerStatutRDV.setAdapter(spinnerAdapter);
+        spinnerStatutRDV.setAdapter(spinnerAdapter);    // remplit le Spinner
 
-        spinnerStatutRDV.setOnItemSelectedListener(
+        spinnerStatutRDV.setOnItemSelectedListener(     // réagit au choix d'un statut
                 new AdapterView.OnItemSelectedListener() {
 
+                    // Appelée quand on choisit un élément du Spinner
                     @Override
                     public void onItemSelected(
                             AdapterView<?> parent,
@@ -144,9 +148,10 @@ public class RendezVousActivity extends BaseActivity {
                             int position,
                             long id) {
 
-                        filtrerRDV();
+                        filtrerRDV();                   // applique le filtre
                     }
 
+                    // Appelée si rien n'est sélectionné (inutile ici)
                     @Override
                     public void onNothingSelected(
                             AdapterView<?> parent) {
@@ -156,9 +161,10 @@ public class RendezVousActivity extends BaseActivity {
 
         // Recherche dynamique
 
-        edtRechercheRDV.addTextChangedListener(
+        edtRechercheRDV.addTextChangedListener(         // écoute la saisie dans la recherche
                 new TextWatcher() {
 
+                    // Appelée avant la modification du texte (inutile ici)
                     @Override
                     public void beforeTextChanged(
                             CharSequence s,
@@ -167,6 +173,7 @@ public class RendezVousActivity extends BaseActivity {
                             int after) {
                     }
 
+                    // Appelée à chaque lettre tapée
                     @Override
                     public void onTextChanged(
                             CharSequence s,
@@ -174,9 +181,10 @@ public class RendezVousActivity extends BaseActivity {
                             int before,
                             int count) {
 
-                        filtrerRDV();
+                        filtrerRDV();                   // filtre à chaque lettre
                     }
 
+                    // Appelée après la modification du texte
                     @Override
                     public void afterTextChanged(
                             Editable s) {
@@ -186,7 +194,7 @@ public class RendezVousActivity extends BaseActivity {
 
         // Bouton Retour
 
-        findViewById(R.id.btnRetourRDV)
+        findViewById(R.id.btnRetourRDV)                 // bouton Retour
                 .setOnClickListener(v -> finish());
 
         interfacePrete = true;
@@ -198,18 +206,18 @@ public class RendezVousActivity extends BaseActivity {
 
         try {
 
-            ArrayList<RendezVous> resultat =
+            ArrayList<RendezVous> resultat =            // appel DAO : SELECT avec jointure sur user
                     rendezVousDB.consulterRendezVous(uid);
 
             listeComplete.clear();
 
             listeComplete.addAll(resultat);
 
-            afficherStatistiques();
+            afficherStatistiques();                     // met à jour les compteurs
 
-            filtrerRDV();
+            filtrerRDV();                               // met à jour la liste
 
-        } catch (SQLiteException e) {
+        } catch (SQLiteException e) {                   // erreur de la base
 
             msg(getString(R.string.msg_erreur_de_chargement_des_rendez_vous));
         }
@@ -223,7 +231,7 @@ public class RendezVousActivity extends BaseActivity {
         int attente = 0;
         int annules = 0;
 
-        for (RendezVous rdv : listeComplete) {
+        for (RendezVous rdv : listeComplete) {          // compte chaque statut
 
             if ("Confirmé".equals(rdv.getStatut())) {
 
@@ -239,7 +247,7 @@ public class RendezVousActivity extends BaseActivity {
             }
         }
 
-        txtTotalRDV.setText(
+        txtTotalRDV.setText(                            // nombre total
                 String.valueOf(listeComplete.size()));
 
         txtRDVConfirmes.setText(
@@ -273,24 +281,24 @@ public class RendezVousActivity extends BaseActivity {
 
         for (RendezVous rdv : listeComplete) {
 
-            boolean bonStatut =
+            boolean bonStatut =                         // Tous ou même statut
                     statutSelectionne.equals(
                             "Tous les rendez-vous")
                             || statutSelectionne.equals(
                             rdv.getStatut());
 
-            boolean bonneRecherche =
+            boolean bonneRecherche =                    // nom, email ou téléphone contient le mot
                     contient(rdv.getNomDonneur(), recherche)
                             || contient(rdv.getEmail(), recherche)
                             || contient(rdv.getTelephone(), recherche);
 
-            if (bonStatut && bonneRecherche) {
+            if (bonStatut && bonneRecherche) {          // les deux conditions
 
-                listeAffichee.add(rdv);
+                listeAffichee.add(rdv);                 // on garde le rendez-vous
             }
         }
 
-        txtNombreRDV.setText(
+        txtNombreRDV.setText(                           // nombre de résultats
                 getString(R.string.rdv_nombre,
                         listeAffichee.size())
         );
@@ -306,9 +314,10 @@ public class RendezVousActivity extends BaseActivity {
             txtAucunRDV.setText(R.string.rdv_aucun_resultat);
         }
 
-        adapter.notifyDataSetChanged();
+        adapter.notifyDataSetChanged();                 // redessine la liste
     }
 
+    // Vérifie si une valeur contient le mot recherché
     private boolean contient(String valeur, String recherche) {
 
         return valeur != null &&
@@ -320,17 +329,17 @@ public class RendezVousActivity extends BaseActivity {
 
     private void confirmerRendezVous(RendezVous rdv) {
 
-        new AlertDialog.Builder(this)
+        new AlertDialog.Builder(this)                   // boîte de confirmation
 
                 .setTitle(R.string.msg_confirmer_le_rendez_vous)
 
                 .setMessage(getString(R.string.msg_confirmer_rdv_de, rdv.getNomDonneur()))
 
-                .setPositiveButton(R.string.msg_confirmer,
+                .setPositiveButton(R.string.msg_confirmer,   // bouton Confirmer
                         (dialog, which) ->
                                 modifierStatut(rdv, true))
 
-                .setNegativeButton(R.string.msg_retour, null)
+                .setNegativeButton(R.string.msg_retour, null)   // bouton Retour
 
                 .show();
     }
@@ -339,13 +348,13 @@ public class RendezVousActivity extends BaseActivity {
 
     private void annulerRendezVous(RendezVous rdv) {
 
-        new AlertDialog.Builder(this)
+        new AlertDialog.Builder(this)                   // boîte de confirmation
 
                 .setTitle(R.string.msg_annuler_le_rendez_vous)
 
                 .setMessage(getString(R.string.msg_annuler_rdv_de, rdv.getNomDonneur()))
 
-                .setPositiveButton(R.string.msg_oui,
+                .setPositiveButton(R.string.msg_oui,    // Oui : annulation
                         (dialog, which) ->
                                 modifierStatut(rdv, false))
 
@@ -364,20 +373,20 @@ public class RendezVousActivity extends BaseActivity {
 
             boolean resultat;
 
-            if (confirmer) {
+            if (confirmer) {                            // true = confirmer, false = annuler
 
-                resultat = rendezVousDB.confirmerRDV(
+                resultat = rendezVousDB.confirmerRDV(   // appel DAO : UPDATE statut en Confirmé
                         rdv.getId(), uid);
 
             } else {
 
-                resultat = rendezVousDB.annulerRDV(
+                resultat = rendezVousDB.annulerRDV(     // appel DAO : UPDATE statut en Annulé
                         rdv.getId(), uid);
             }
 
-            if (resultat) {
+            if (resultat) {                             // une ligne modifiée
 
-                msg(confirmer
+                msg(confirmer                           // Toast selon l'action
                         ? getString(R.string.msg_rdv_confirme)
                         : getString(R.string.msg_rdv_annule));
 
@@ -386,9 +395,9 @@ public class RendezVousActivity extends BaseActivity {
                 msg(getString(R.string.msg_modification_impossible));
             }
 
-            chargerRDV();
+            chargerRDV();                               // recharge la liste
 
-        } catch (SQLiteException e) {
+        } catch (SQLiteException e) {                   // erreur de la base
 
             msg(getString(R.string.msg_erreur_lors_de_la_modification));
         }
@@ -397,13 +406,13 @@ public class RendezVousActivity extends BaseActivity {
     // Actualisation automatique
 
     @Override
-    protected void onResume() {
+    protected void onResume() {                         // appelée à chaque retour sur l'écran
 
         super.onResume();
 
         if (interfacePrete) {
 
-            chargerRDV();
+            chargerRDV();                               // recharge les données à jour
         }
     }
 }

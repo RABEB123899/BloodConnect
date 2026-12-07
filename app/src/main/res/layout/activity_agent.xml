@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tableau de bord Agent de don : en-tête, 4 indicateurs, actions, navigation -->
+<!-- Écran : AgentActivity (setContentView). Acteur : Agent (centre de transfusion) -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

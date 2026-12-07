@@ -12,13 +12,16 @@ import com.example.bloodconnect.User;
 
 import java.util.ArrayList;
 
+// DAO de la table rendez_vous : prise, confirmation et annulation des rendez-vous
+// Utilisé par le Donneur (prendre un rendez-vous) et par l'Agent (consulter, confirmer, annuler).
 public class RendezVousDB {
 
     public static final String STATUT_EN_ATTENTE = "En attente";
     public static final String STATUT_CONFIRME = "Confirmé";
 
-    private final MyBaseSQLite helper;
+    private final MyBaseSQLite helper;         // accès à la base SQLite
 
+    // Constructeur : reçoit le helper de l'activité
     public RendezVousDB(MyBaseSQLite helper) {
 
         this.helper = helper;
@@ -32,8 +35,10 @@ public class RendezVousDB {
         ArrayList<RendezVous> liste = new ArrayList<>();
 
         SQLiteDatabase db =
-                helper.getReadableDatabase();
+                helper.getReadableDatabase();              // ouvre la base en lecture
 
+        // INNER JOIN avec user pour avoir le nom, l'email et le téléphone du donneur ;
+        // seulement les rendez-vous du centre (agent_id = ?), triés par date puis par heure
         String sql =
                 "SELECT r.id, r.donneur_id, " +
                         "u.nom, u.email, u.telephone, " +
@@ -46,17 +51,17 @@ public class RendezVousDB {
 
         Cursor cursor = db.rawQuery(
                 sql,
-                new String[]{String.valueOf(agentId)}
+                new String[]{String.valueOf(agentId)}      // remplace le ?
         );
 
         try {
 
-            while (cursor.moveToNext()) {
+            while (cursor.moveToNext()) {                  // pour chaque ligne
 
-                RendezVous rdv = new RendezVous(
+                RendezVous rdv = new RendezVous(           // crée un objet à partir des colonnes
 
                         cursor.getInt(
-                                cursor.getColumnIndexOrThrow("id")),
+                                cursor.getColumnIndexOrThrow("id")),   // lit la colonne par son nom
 
                         cursor.getInt(
                                 cursor.getColumnIndexOrThrow("donneur_id")),
@@ -85,7 +90,7 @@ public class RendezVousDB {
 
         } finally {
 
-            cursor.close();
+            cursor.close();                                // ferme le Cursor
         }
 
         return liste;
@@ -103,7 +108,7 @@ public class RendezVousDB {
                 // Seuls les centres actifs peuvent recevoir un rendez-vous
                 "SELECT id, nom FROM user WHERE role = ? AND statut = ? " +
                         "ORDER BY nom ASC",
-                new String[]{"Agent", "Actif"}
+                new String[]{"Agent", "Actif"}             // valeurs des deux ?
         );
 
         try {
@@ -112,8 +117,8 @@ public class RendezVousDB {
 
                 User centre = new User();
 
-                centre.setId(cursor.getInt(0));
-                centre.setNom(cursor.getString(1));
+                centre.setId(cursor.getInt(0));            // colonne 0 : id
+                centre.setNom(cursor.getString(1));        // colonne 1 : nom
                 centre.setRole("Agent");
 
                 centres.add(centre);
@@ -133,19 +138,19 @@ public class RendezVousDB {
 
         SQLiteDatabase db = helper.getReadableDatabase();
 
-        return DatabaseUtils.longForQuery(
+        return DatabaseUtils.longForQuery(                 // renvoie le résultat du COUNT
                 db,
                 "SELECT COUNT(*) FROM rendez_vous " +
                         "WHERE donneur_id = ? AND date = ? AND heure = ? " +
                         "AND statut IN (?, ?)",
-                new String[]{
+                new String[]{                              // 5 valeurs pour les 5 ?
                         String.valueOf(donneurId),
                         date,
                         heure,
                         STATUT_EN_ATTENTE,
                         STATUT_CONFIRME
                 }
-        ) > 0;
+        ) > 0;                                             // vrai si au moins un RDV existe
     }
 
     // Prendre un rendez-vous (donneur) : statut « En attente »
@@ -160,12 +165,12 @@ public class RendezVousDB {
 
         if (creneauDejaPris(donneurId, date, heure)) {
 
-            return -1;
+            return -1;                                     // créneau déjà pris
         }
 
-        SQLiteDatabase db = helper.getWritableDatabase();
+        SQLiteDatabase db = helper.getWritableDatabase();  // ouvre la base en écriture
 
-        ContentValues values = new ContentValues();
+        ContentValues values = new ContentValues();        // colonnes de la nouvelle ligne
 
         values.put("donneur_id", donneurId);
         values.put("agent_id", agentId);
@@ -173,7 +178,7 @@ public class RendezVousDB {
         values.put("heure", heure);
         values.put("statut", STATUT_EN_ATTENTE);
 
-        return db.insert("rendez_vous", null, values);
+        return db.insert("rendez_vous", null, values);     // INSERT : renvoie le nouvel id ou -1
     }
 
     // Confirmer un rendez-vous en attente
@@ -185,12 +190,12 @@ public class RendezVousDB {
 
         ContentValues values = new ContentValues();
 
-        values.put("statut", "Confirmé");
+        values.put("statut", "Confirmé");                  // nouveau statut
 
-        int resultat = db.update(
+        int resultat = db.update(                          // UPDATE du rendez-vous
                 "rendez_vous",
                 values,
-                "id = ? AND agent_id = ? AND statut = ?",
+                "id = ? AND agent_id = ? AND statut = ?",  // seulement s'il appartient au centre et est en attente
                 new String[]{
                         String.valueOf(id),
                         String.valueOf(agentId),
@@ -198,7 +203,7 @@ public class RendezVousDB {
                 }
         );
 
-        return resultat > 0;
+        return resultat > 0;                               // vrai si une ligne a été modifiée
     }
 
     // Annuler un rendez-vous
@@ -210,8 +215,9 @@ public class RendezVousDB {
 
         ContentValues values = new ContentValues();
 
-        values.put("statut", "Annulé");
+        values.put("statut", "Annulé");                    // nouveau statut
 
+        // Annulation possible seulement si le rendez-vous est En attente ou Confirmé (statut IN (?, ?))
         int resultat = db.update(
                 "rendez_vous",
                 values,
@@ -227,6 +233,7 @@ public class RendezVousDB {
 
         return resultat > 0;
     }
+    // Renvoie un Cursor avec tous les centres (id, nom)
     public Cursor consulterCentres() {
 
         SQLiteDatabase db = helper.getReadableDatabase();
@@ -237,6 +244,7 @@ public class RendezVousDB {
                 new String[]{"Agent"}
         );
     }
+    // Ajoute un rendez-vous en attente (sans vérifier le créneau)
     public long ajouterRendezVous(
             int donneurId,
             int agentId,
@@ -253,7 +261,7 @@ public class RendezVousDB {
         values.put("heure", heure);
         values.put("statut", "En attente");
 
-        return db.insert("rendez_vous", null, values);
+        return db.insert("rendez_vous", null, values);     // INSERT dans rendez_vous
     }
 }
 

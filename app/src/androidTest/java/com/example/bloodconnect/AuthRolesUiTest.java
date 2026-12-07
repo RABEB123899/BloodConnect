@@ -31,11 +31,13 @@ import org.junit.runner.RunWith;
  * Aucun compte n'est créé (tous les cas testés sont refusés).
  */
 @RunWith(AndroidJUnit4.class)
+// Tests d'interface (Espresso) lancés sur le téléphone : création de compte et contrôle des rôles par allow().
 public class AuthRolesUiTest {
 
+    // Remplit le formulaire de création de compte puis clique sur le bouton
     private void remplir(String nom, String email, String tel, String pwd, String conf) {
 
-        onView(withId(R.id.edtNom)).perform(replaceText(nom));
+        onView(withId(R.id.edtNom)).perform(replaceText(nom));   // Espresso : trouve la vue par son id et tape le texte
         onView(withId(R.id.edtEmail)).perform(replaceText(email));
         onView(withId(R.id.edtTelephone)).perform(replaceText(tel));
         onView(withId(R.id.edtPassword)).perform(replaceText(pwd));
@@ -43,6 +45,7 @@ public class AuthRolesUiTest {
         onView(withId(R.id.btnCreerCompte)).perform(scrollTo(), click());
     }
 
+    // Vérifie les messages d'erreur du formulaire de création de compte (champs invalides, email déjà utilisé)
     @Test
     public void creerCompte_validations() {
 
@@ -79,11 +82,12 @@ public class AuthRolesUiTest {
         i.putExtra("nom", "Test");
         i.putExtra("role", role);
 
-        try (ActivityScenario<?> s = ActivityScenario.launch(i)) {
-            return s.getState();
+        try (ActivityScenario<?> s = ActivityScenario.launch(i)) {   // ouvre l'écran comme le ferait un Intent
+            return s.getState();                        // DESTROYED = l'écran a été fermé par allow()
         }
     }
 
+    // Vérifie que les écrans Administrateur sont refusés aux autres rôles
     @Test
     public void ecransAdmin_refusesAuxAutresRoles() {
 
@@ -92,6 +96,7 @@ public class AuthRolesUiTest {
         assertEquals(Lifecycle.State.DESTROYED, lancer(AdministrateurActivity.class, "Demandeur"));
     }
 
+    // Vérifie que les écrans Demandeur sont refusés aux autres rôles
     @Test
     public void ecransDemandeur_refusesAuxAutresRoles() {
 
@@ -99,6 +104,7 @@ public class AuthRolesUiTest {
         assertEquals(Lifecycle.State.DESTROYED, lancer(AjouterDemandeActivity.class, "Administrateur"));
     }
 
+    // Vérifie qu'un écran ouvert sans session (pas d'id ni de rôle) est refusé
     @Test
     public void sansSession_accesRefuse() {
 

@@ -18,11 +18,12 @@ import java.util.ArrayList;
 
 // Adaptateur des demandes de sang.
 // listener == null : affichage en lecture seule (besoins en sang des donneurs)
-public class DemandeAdapter extends BaseAdapter {
+// Utilisé par le Demandeur (DemandeActivity) et par le Donneur (BesoinsSangActivity, lecture seule).
+public class DemandeAdapter extends BaseAdapter {       // hérite de BaseAdapter : classe Android de base pour les adapters de ListView
 
-    private final Context context;
-    private final ArrayList<Demande> demandes;
-    private final OnDemandeAction listener;
+    private final Context context;                      // écran qui utilise l'adapter
+    private final ArrayList<Demande> demandes;          // données à afficher
+    private final OnDemandeAction listener;             // reçoit les clics (null = lecture seule)
 
     // Actions possibles sur une demande
     public interface OnDemandeAction {
@@ -32,6 +33,7 @@ public class DemandeAdapter extends BaseAdapter {
         void onAnnuler(Demande demande);
     }
 
+    // Constructeur : reçoit les données et le listener
     public DemandeAdapter(Context context,
                           ArrayList<Demande> demandes,
                           OnDemandeAction listener) {
@@ -41,35 +43,39 @@ public class DemandeAdapter extends BaseAdapter {
         this.listener = listener;
     }
 
+    // Nombre de lignes de la liste
     @Override
     public int getCount() {
         return demandes.size();
     }
 
+    // Demande à une position
     @Override
     public Object getItem(int position) {
         return demandes.get(position);
     }
 
+    // Identifiant d'une ligne
     @Override
     public long getItemId(int position) {
         return demandes.get(position).getId();
     }
 
+    // Construit l'affichage d'une ligne (appelée pour chaque demande visible)
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
 
-        if (convertView == null) {
-            convertView = LayoutInflater.from(context)
+        if (convertView == null) {                      // pas de vue à réutiliser : on en crée une
+            convertView = LayoutInflater.from(context)   // LayoutInflater transforme le XML item_demande en vue
                     .inflate(R.layout.item_demande, parent, false);
         }
 
-        Demande d = demandes.get(position);
+        Demande d = demandes.get(position);             // demande de cette ligne
 
-        ((TextView) convertView.findViewById(R.id.itemGroupe))
+        ((TextView) convertView.findViewById(R.id.itemGroupe))   // groupe sanguin
                 .setText(d.getGroupeSanguin());
 
-        ((TextView) convertView.findViewById(R.id.itemQuantite))
+        ((TextView) convertView.findViewById(R.id.itemQuantite))   // quantité et urgence
                 .setText(context.getString(R.string.demande_quantite_urgence,
                         d.getQuantite(), com.example.bloodconnect.ui.Traduction.libelle(context, d.getUrgence())));
 
@@ -84,7 +90,7 @@ public class DemandeAdapter extends BaseAdapter {
         // Nom du demandeur : seulement en lecture seule
         TextView demandeur = convertView.findViewById(R.id.itemDemandeur);
 
-        if (listener == null && d.getNomDemandeur() != null) {
+        if (listener == null && d.getNomDemandeur() != null) {   // nom visible seulement pour le donneur
             demandeur.setVisibility(View.VISIBLE);
             demandeur.setText(d.getNomDemandeur());
         } else {
@@ -95,12 +101,12 @@ public class DemandeAdapter extends BaseAdapter {
         TextView statut = convertView.findViewById(R.id.itemStatutDemande);
 
         statut.setText(context.getString(R.string.gestion_statut, com.example.bloodconnect.ui.Traduction.libelle(context, d.getStatut())));
-        Badge.appliquer(statut, couleurStatut(d.getStatut()));
+        Badge.appliquer(statut, couleurStatut(d.getStatut()));   // badge coloré selon le statut
 
         // Niveau d'urgence : badge coloré (Normale / Urgente / Critique)
         TextView urgence = convertView.findViewById(R.id.itemUrgenceDemande);
         urgence.setText(com.example.bloodconnect.ui.Traduction.libelle(context, d.getUrgence()));
-        Badge.appliquer(urgence, couleurUrgence(d.getUrgence()));
+        Badge.appliquer(urgence, couleurUrgence(d.getUrgence()));   // badge coloré selon l'urgence
 
         // Description
         TextView description =
@@ -109,20 +115,20 @@ public class DemandeAdapter extends BaseAdapter {
         String desc = d.getDescription();
 
         description.setText(desc);
-        description.setVisibility(desc == null || desc.isEmpty()
+        description.setVisibility(desc == null || desc.isEmpty()   // cache la description si elle est vide
                 ? View.GONE : View.VISIBLE);
 
         // Boutons Modifier / Annuler : demandes en attente uniquement
         View actions = convertView.findViewById(R.id.zoneActionsDemande);
 
-        if (listener != null && d.estModifiable()) {
+        if (listener != null && d.estModifiable()) {    // boutons seulement si En attente et pas en lecture seule
 
             actions.setVisibility(View.VISIBLE);
 
-            convertView.findViewById(R.id.btnModifierItemDemande)
+            convertView.findViewById(R.id.btnModifierItemDemande)   // clic Modifier : prévient l'écran
                     .setOnClickListener(v -> listener.onModifier(d));
 
-            convertView.findViewById(R.id.btnAnnulerItemDemande)
+            convertView.findViewById(R.id.btnAnnulerItemDemande)   // clic Annuler : prévient l'écran
                     .setOnClickListener(v -> listener.onAnnuler(d));
 
         } else {
@@ -130,38 +136,38 @@ public class DemandeAdapter extends BaseAdapter {
             actions.setVisibility(View.GONE);
         }
 
-        return convertView;
+        return convertView;                             // renvoie la ligne prête à afficher
     }
 
     // Couleur associée à chaque niveau d'urgence (présentation)
     public static int couleurUrgence(String urgence) {
 
         if ("Critique".equals(urgence)) {
-            return Color.parseColor("#B00020");
+            return Color.parseColor("#B00020");         // rouge foncé
         }
 
         if ("Urgente".equals(urgence)) {
-            return Color.parseColor("#D97706");
+            return Color.parseColor("#D97706");         // orange
         }
 
-        return Color.parseColor("#2563EB");
+        return Color.parseColor("#2563EB");             // bleu : Normale
     }
 
     // Couleur associée à chaque statut (charte BloodConnect)
     public static int couleurStatut(String statut) {
 
         if (Demande.STATUT_ACCEPTEE.equals(statut)) {
-            return Color.parseColor("#16935A");
+            return Color.parseColor("#16935A");         // vert : Acceptée
         }
 
         if (Demande.STATUT_EN_ATTENTE.equals(statut)) {
-            return Color.parseColor("#D97706");
+            return Color.parseColor("#D97706");         // orange : En attente
         }
 
         if (Demande.STATUT_REFUSEE.equals(statut)) {
-            return Color.parseColor("#D3122F");
+            return Color.parseColor("#D3122F");         // rouge : Refusée
         }
 
-        return Color.parseColor("#6B7280");
+        return Color.parseColor("#6B7280");             // gris : Annulée
     }
 }

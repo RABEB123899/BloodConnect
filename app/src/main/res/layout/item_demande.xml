@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Carte d'une demande de sang : groupe sanguin, quantité, urgence, statut -->
+<!-- Une ligne de la liste : chargée par LayoutInflater dans DemandeAdapter.getView. Acteurs : Demandeur, Donneur -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -110,6 +111,7 @@
 
     </LinearLayout>
 
+    <!-- Description -->
     <TextView
         android:id="@+id/itemDescriptionDemande"
         style="@style/BC.Texte.Corps"

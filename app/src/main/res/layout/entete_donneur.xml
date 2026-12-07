@@ -3,6 +3,7 @@
      statistiques personnelles, accès à la carte OpenStreetMap,
      actions rapides et titre de la liste. Ajouté par DonneurActivity
      avec ListView.addHeaderView(). -->
+<!-- Chargé par LayoutInflater dans DonneurActivity puis ajouté en haut de la ListView. Acteur : Donneur -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

@@ -27,20 +27,23 @@ import org.junit.runner.RunWith;
  * (aucun rendez-vous n'est enregistré par ces tests).
  */
 @RunWith(AndroidJUnit4.class)
+// Tests d'interface (Espresso) de la prise de rendez-vous du Donneur, lancés sur le téléphone.
 public class PrendreRendezVousUiTest {
 
+    // Intent de test avec une session (id, nom, rôle) comme après une connexion
     private static Intent intent(String role) {
 
         Context ctx = InstrumentationRegistry.getInstrumentation().getTargetContext();
 
         Intent i = new Intent(ctx, PrendreRendezVousActivity.class);
-        i.putExtra("id", 999);
+        i.putExtra("id", 999);                          // session simulée
         i.putExtra("nom", "Donneur test");
         i.putExtra("role", role);
 
         return i;
     }
 
+    // Vérifie que l'écran s'affiche avec la liste des centres
     @Test
     public void ecranAffiche_avecListeDesCentres() {
 
@@ -64,6 +67,7 @@ public class PrendreRendezVousUiTest {
         }
     }
 
+    // Vérifie l'erreur quand on réserve sans choisir de date
     @Test
     public void reserverSansDate_afficheErreur() {
 
@@ -77,6 +81,7 @@ public class PrendreRendezVousUiTest {
         }
     }
 
+    // Vérifie que l'écran est refusé si le rôle n'est pas Donneur
     @Test
     public void accesRefuse_siPasDonneur() {
 

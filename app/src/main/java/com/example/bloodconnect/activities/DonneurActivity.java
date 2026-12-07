@@ -24,54 +24,57 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-public class DonneurActivity extends BaseActivity {
+// Écran d'accueil du donneur : liste des campagnes ouvertes, inscription et raccourcis
+// Acteur : Donneur (ouvert après la connexion). Les autres rôles sont refusés par allow().
+public class DonneurActivity extends BaseActivity {     // héritage : session, menu, profil, déconnexion viennent de BaseActivity
 
-    private EditText edtRecherche;
-    private TextView txtNombre;
-    private TextView txtAucune;
-    private TextView txtStatCampagnes;
-    private TextView txtStatInscriptions;
-    private TextView txtStatDispo;
-    private ListView liste;
+    private EditText edtRecherche;             // champ de recherche
+    private TextView txtNombre;                // nombre de campagnes affichées
+    private TextView txtAucune;                // message Aucune campagne
+    private TextView txtStatCampagnes;         // statistique : campagnes ouvertes
+    private TextView txtStatInscriptions;      // statistique : mes inscriptions
+    private TextView txtStatDispo;             // statistique : ma disponibilité
+    private ListView liste;                    // liste des campagnes
 
-    private CampagneDB campagneDB;
-    private InscriptionDB inscriptionDB;
-    private CampagneDonneurAdapter adapter;
+    private CampagneDB campagneDB;             // DAO de la table des campagnes
+    private InscriptionDB inscriptionDB;       // DAO de la table des inscriptions
+    private CampagneDonneurAdapter adapter;    // adapter qui dessine chaque campagne dans la liste
 
-    private final ArrayList<Campagne> listeComplete = new ArrayList<>();
-    private final ArrayList<Campagne> listeAffichee = new ArrayList<>();
-    private final Map<Integer, String> mesStatuts = new HashMap<>();
+    private final ArrayList<Campagne> listeComplete = new ArrayList<>();   // toutes les campagnes lues dans la base
+    private final ArrayList<Campagne> listeAffichee = new ArrayList<>();   // campagnes après la recherche
+    private final Map<Integer, String> mesStatuts = new HashMap<>();       // id campagne -> statut de mon inscription
 
-    private boolean interfacePrete = false;
+    private boolean interfacePrete = false;    // vrai quand l'écran est prêt
 
+    // Appelée à l'ouverture de l'écran : contrôle du rôle, liaison du XML et des boutons
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
-        super.onCreate(savedInstanceState);
+        super.onCreate(savedInstanceState);                // exécute le onCreate de BaseActivity
 
         // Vérifier le rôle de l'utilisateur
 
-        if (!allow("Donneur")) {
-            return;
+        if (!allow("Donneur")) {                           // seul un Donneur peut ouvrir cet écran
+            return;                                        // sinon l'écran est fermé
         }
 
-        setContentView(R.layout.activity_donneur);
+        setContentView(R.layout.activity_donneur);         // affiche le fichier XML de l'écran
 
-        campagneDB = new CampagneDB(helper);
+        campagneDB = new CampagneDB(helper);               // crée le DAO des campagnes
 
-        inscriptionDB = new InscriptionDB(helper);
+        inscriptionDB = new InscriptionDB(helper);         // crée le DAO des inscriptions
 
-        edtRecherche = findViewById(R.id.edtRechercheCampagne);
+        edtRecherche = findViewById(R.id.edtRechercheCampagne);   // récupère le champ de recherche
 
-        liste = findViewById(R.id.listCampagnesDonneur);
+        liste = findViewById(R.id.listCampagnesDonneur);   // récupère la ListView
 
         // En-tête défilant de la liste : statistiques, carte OSM, actions rapides
         View entete = getLayoutInflater()
-                .inflate(R.layout.entete_donneur, liste, false);
+                .inflate(R.layout.entete_donneur, liste, false);   // LayoutInflater : transforme le XML en vue
 
-        liste.addHeaderView(entete, null, false);
+        liste.addHeaderView(entete, null, false);          // place l'en-tête en haut de la liste
 
-        txtNombre = entete.findViewById(R.id.txtNombreCampagnesOuvertes);
+        txtNombre = entete.findViewById(R.id.txtNombreCampagnesOuvertes);   // champs de l'en-tête
 
         txtAucune = entete.findViewById(R.id.txtAucuneCampagneOuverte);
 
@@ -84,22 +87,24 @@ public class DonneurActivity extends BaseActivity {
         if (nom != null) {
 
             ((TextView) findViewById(R.id.txtNomDonneur))
-                    .setText(nom);
+                    .setText(nom);                         // affiche le nom du donneur connecté
         }
 
-        adapter = new CampagneDonneurAdapter(
+        adapter = new CampagneDonneurAdapter(              // crée l'adapter de la liste
                 this,
-                listeAffichee,
-                mesStatuts,
+                listeAffichee,                             // données à afficher
+                mesStatuts,                                // statuts de mes inscriptions
 
-                new CampagneDonneurAdapter.OnCampagneDonneurAction() {
+                new CampagneDonneurAdapter.OnCampagneDonneurAction() {   // actions des boutons de chaque ligne
 
+                    // Clic sur S'inscrire dans une ligne
                     @Override
                     public void onInscrire(Campagne campagne) {
 
                         confirmerInscription(campagne);
                     }
 
+                    // Clic sur Se désinscrire dans une ligne
                     @Override
                     public void onDesinscrire(Campagne campagne) {
 
@@ -108,38 +113,38 @@ public class DonneurActivity extends BaseActivity {
                 }
         );
 
-        liste.setAdapter(adapter);
+        liste.setAdapter(adapter);                         // relie l'adapter à la ListView
 
         // Déconnexion
 
         // Menu : profil ou déconnexion
 
         findViewById(R.id.btnDeconnexion)
-                .setOnClickListener(v -> afficherMenu());
+                .setOnClickListener(v -> afficherMenu());  // clic : ouvre le menu
 
         // Consulter les besoins en sang
 
         entete.findViewById(R.id.btnBesoinsSang)
                 .setOnClickListener(v ->
-                        go(BesoinsSangActivity.class));
+                        go(BesoinsSangActivity.class));    // ouvre l'écran des besoins en sang
 
         // Centres de don à proximité (carte OpenStreetMap)
 
         entete.findViewById(R.id.btnCentresProximite)
                 .setOnClickListener(v ->
-                        go(MapsActivity.class));
+                        go(MapsActivity.class));           // ouvre la carte
 
         // Prendre un rendez-vous
 
         entete.findViewById(R.id.btnPrendreRDV)
                 .setOnClickListener(v ->
-                        go(PrendreRendezVousActivity.class));
+                        go(PrendreRendezVousActivity.class));   // ouvre la prise de rendez-vous
 
         // NOUVEAU : Gérer ma disponibilité
 
         entete.findViewById(R.id.btnDisponibilite)
                 .setOnClickListener(v ->
-                        go(DisponibiliteActivity.class));
+                        go(DisponibiliteActivity.class));  // ouvre l'écran de disponibilité
 
         entete.findViewById(R.id.btnDisponibiliteTuile)
                 .setOnClickListener(v ->
@@ -148,7 +153,7 @@ public class DonneurActivity extends BaseActivity {
         // Barre de navigation inférieure
 
         findViewById(R.id.navAccueilDonneur)
-                .setOnClickListener(v -> liste.smoothScrollToPosition(0));
+                .setOnClickListener(v -> liste.smoothScrollToPosition(0));   // remonte en haut de la liste
 
         findViewById(R.id.navCarteDonneur)
                 .setOnClickListener(v -> go(MapsActivity.class));
@@ -164,56 +169,59 @@ public class DonneurActivity extends BaseActivity {
 
         // Recherche des campagnes
 
-        edtRecherche.addTextChangedListener(new TextWatcher() {
+        edtRecherche.addTextChangedListener(new TextWatcher() {   // écoute la saisie dans la recherche
 
+            // Appelée avant la modification du texte (inutile ici)
             @Override
             public void beforeTextChanged(
                     CharSequence s, int start, int count, int after) {
             }
 
+            // Appelée à chaque lettre tapée
             @Override
             public void onTextChanged(
                     CharSequence s, int start, int before, int count) {
 
-                rechercher(s.toString());
+                rechercher(s.toString());                  // filtre la liste à chaque lettre
             }
 
+            // Appelée après la modification du texte
             @Override
             public void afterTextChanged(Editable s) {
             }
         });
 
-        interfacePrete = true;
+        interfacePrete = true;                             // l'écran est prêt
     }
 
     // Charger les campagnes ouvertes et mes inscriptions
 
     private void chargerCampagnes() {
 
-        listeComplete.clear();
+        listeComplete.clear();                             // vide l'ancienne liste
 
         listeComplete.addAll(
-                campagneDB.consulterCampagnesOuvertes());
+                campagneDB.consulterCampagnesOuvertes());  // appel DAO : lit les campagnes ouvertes dans SQLite
 
         mesStatuts.clear();
 
         mesStatuts.putAll(
-                inscriptionDB.statutsDonneur(uid));
+                inscriptionDB.statutsDonneur(uid));        // appel DAO : lit mes inscriptions
 
-        rechercher(edtRecherche.getText().toString());
+        rechercher(edtRecherche.getText().toString());     // applique la recherche en cours
 
-        afficherStatistiques();
+        afficherStatistiques();                            // met à jour les chiffres
     }
 
     // Cartes de statistiques personnelles (affichage uniquement)
 
     private void afficherStatistiques() {
 
-        txtStatCampagnes.setText(String.valueOf(listeComplete.size()));
+        txtStatCampagnes.setText(String.valueOf(listeComplete.size()));   // nombre de campagnes ouvertes
 
         int actives = 0;
 
-        for (String statut : mesStatuts.values()) {
+        for (String statut : mesStatuts.values()) {        // compte les inscriptions non annulées
 
             if (!InscriptionDB.STATUT_ANNULE.equals(statut)) {
                 actives++;
@@ -226,7 +234,7 @@ public class DonneurActivity extends BaseActivity {
 
         try {
 
-            disponible = new UserDB(helper).consulterDisponibilite(uid);
+            disponible = new UserDB(helper).consulterDisponibilite(uid);   // appel DAO : suis-je disponible ?
 
         } catch (RuntimeException e) {
 
@@ -235,11 +243,11 @@ public class DonneurActivity extends BaseActivity {
 
         txtStatDispo.setText(disponible
                 ? R.string.bc_donneur_disponible
-                : R.string.bc_donneur_indisponible);
+                : R.string.bc_donneur_indisponible);       // texte Disponible ou Indisponible
 
         txtStatDispo.setTextColor(getColor(disponible
                 ? R.color.bc_succes
-                : R.color.bc_neutre));
+                : R.color.bc_neutre));                     // vert ou gris
     }
 
     // Rechercher une campagne
@@ -248,32 +256,33 @@ public class DonneurActivity extends BaseActivity {
 
         listeAffichee.clear();
 
-        String mot = recherche.trim().toLowerCase(Locale.ROOT);
+        String mot = recherche.trim().toLowerCase(Locale.ROOT);   // mot recherché en minuscules
 
         for (Campagne campagne : listeComplete) {
 
             if (contient(campagne.getTitre(), mot)
                     || contient(campagne.getLieu(), mot)
                     || contient(campagne.getNomCentre(), mot)
-                    || contient(campagne.getDescription(), mot)) {
+                    || contient(campagne.getDescription(), mot)) {   // le mot est dans titre, lieu, centre ou description
 
-                listeAffichee.add(campagne);
+                listeAffichee.add(campagne);               // on garde la campagne
             }
         }
 
         txtNombre.setText(
                 getString(R.string.donneur_nombre_campagnes,
-                        listeAffichee.size()));
+                        listeAffichee.size()));            // affiche le nombre de résultats
 
         txtAucune.setText(mot.isEmpty()
                 ? R.string.donneur_aucune_campagne
                 : R.string.gestion_aucun_resultat);
 
-        txtAucune.setVisibility(listeAffichee.isEmpty() ? View.VISIBLE : View.GONE);
+        txtAucune.setVisibility(listeAffichee.isEmpty() ? View.VISIBLE : View.GONE);   // message visible si liste vide
 
-        adapter.notifyDataSetChanged();
+        adapter.notifyDataSetChanged();                    // demande à l'adapter de redessiner la liste
     }
 
+    // Vérifie si une valeur contient le mot recherché
     private boolean contient(String valeur, String mot) {
 
         return valeur != null &&
@@ -284,28 +293,28 @@ public class DonneurActivity extends BaseActivity {
 
     private void confirmerInscription(Campagne campagne) {
 
-        new AlertDialog.Builder(this)
+        new AlertDialog.Builder(this)                      // boîte de confirmation
                 .setTitle(R.string.msg_inscription)
                 .setMessage(getString(R.string.msg_inscrire_a, campagne.getTitre()))
 
-                .setPositiveButton(R.string.msg_s_inscrire, (d, w) -> {
+                .setPositiveButton(R.string.msg_s_inscrire, (d, w) -> {   // bouton S'inscrire
 
                     try {
 
                         long resultat = inscriptionDB.inscrire(
-                                uid, campagne.getId());
+                                uid, campagne.getId());    // appel DAO : insère l'inscription
 
                         if (resultat == InscriptionDB.CAMPAGNE_FERMEE) {
 
-                            msg(getString(R.string.msg_cette_campagne_n_est_plus_ouverte));
+                            msg(getString(R.string.msg_cette_campagne_n_est_plus_ouverte));   // campagne fermée
 
                         } else if (resultat != -1) {
 
-                            msg(getString(R.string.msg_inscription_envoyee_au_centre));
+                            msg(getString(R.string.msg_inscription_envoyee_au_centre));      // succès
 
                         } else {
 
-                            msg(getString(R.string.msg_vous_etes_deja_inscrit));
+                            msg(getString(R.string.msg_vous_etes_deja_inscrit));             // déjà inscrit
                         }
 
                     } catch (SQLiteException e) {
@@ -313,10 +322,10 @@ public class DonneurActivity extends BaseActivity {
                         msg(getString(R.string.msg_erreur_lors_de_l_inscription));
                     }
 
-                    chargerCampagnes();
+                    chargerCampagnes();                    // recharge la liste
                 })
 
-                .setNegativeButton(R.string.msg_annuler, null)
+                .setNegativeButton(R.string.msg_annuler, null)   // bouton Annuler
                 .show();
     }
 
@@ -333,7 +342,7 @@ public class DonneurActivity extends BaseActivity {
                     try {
 
                         if (inscriptionDB.desinscrire(
-                                uid, campagne.getId())) {
+                                uid, campagne.getId())) {  // appel DAO : annule l'inscription
 
                             msg(getString(R.string.msg_desinscription_effectuee));
 
@@ -347,7 +356,7 @@ public class DonneurActivity extends BaseActivity {
                         msg(getString(R.string.msg_erreur_lors_de_la_desinscription));
                     }
 
-                    chargerCampagnes();
+                    chargerCampagnes();                    // recharge la liste
                 })
 
                 .setNegativeButton(R.string.msg_non, null)
@@ -358,7 +367,7 @@ public class DonneurActivity extends BaseActivity {
 
     private void afficherMenu() {
 
-        String[] options = {
+        String[] options = {                               // choix du menu
                 getString(R.string.menu_mon_profil),
                 getString(R.string.menu_langue),
                 getString(R.string.menu_deconnexion)
@@ -366,24 +375,25 @@ public class DonneurActivity extends BaseActivity {
 
         new AlertDialog.Builder(this)
                 .setTitle(R.string.msg_bloodconnect)
-                .setItems(options, (d, choix) -> {
+                .setItems(options, (d, choix) -> {         // choix = position cliquée
                     if (choix == 0) {
-                        afficherProfil();
+                        afficherProfil();                  // Mon profil
                     } else if (choix == 1) {
-                        choisirLangue();
+                        choisirLangue();                   // Langue
                     } else {
-                        confirmerDeconnexion();
+                        confirmerDeconnexion();            // Déconnexion
                     }
                 })
                 .show();
     }
 
+    // Demande confirmation avant de se déconnecter
     private void confirmerDeconnexion() {
 
         new AlertDialog.Builder(this)
                 .setTitle(R.string.msg_deconnexion)
                 .setMessage(R.string.msg_voulez_vous_vous_deconnecter)
-                .setPositiveButton(R.string.msg_oui, (d, w) -> logout())
+                .setPositiveButton(R.string.msg_oui, (d, w) -> logout())   // Oui : déconnexion
                 .setNegativeButton(R.string.msg_non, null)
                 .show();
     }
@@ -391,13 +401,13 @@ public class DonneurActivity extends BaseActivity {
     // Actualisation des campagnes
 
     @Override
-    protected void onResume() {
+    protected void onResume() {                            // appelée à chaque retour sur l'écran
 
         super.onResume();
 
         if (interfacePrete) {
 
-            chargerCampagnes();
+            chargerCampagnes();                            // recharge les données à jour
         }
     }
 }

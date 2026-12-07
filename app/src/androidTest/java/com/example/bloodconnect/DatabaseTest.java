@@ -37,6 +37,8 @@ import java.util.Map;
  * (les données réelles de l'application ne sont pas touchées).
  */
 @RunWith(AndroidJUnit4.class)
+// Tests instrumentés (sur le téléphone) des DAO : utilisateurs, campagnes, inscriptions, rendez-vous, tableau de bord.
+// Ils utilisent une base en mémoire (nom null) : la vraie base de l'application n'est pas touchée.
 public class DatabaseTest {
 
     private static final String DATE_PASSEE = "2000-01-01";
@@ -52,13 +54,14 @@ public class DatabaseTest {
     private int autreAgentId;
     private int donneurId;
 
+    // @Before : exécutée avant CHAQUE test, crée une base neuve et des comptes de test
     @Before
     public void setUp() {
 
         Context context = InstrumentationRegistry
                 .getInstrumentation().getTargetContext();
 
-        helper = new MyBaseSQLite(context, null);
+        helper = new MyBaseSQLite(context, null);       // null = base en mémoire, effacée à la fin
 
         userDB = new UserDB(helper);
         userDB.open();
@@ -80,12 +83,14 @@ public class DatabaseTest {
                 "ali@mail.tn", "secret", "22222222", "Donneur"));
     }
 
+    // @After : exécutée après chaque test, ferme la base
     @After
     public void tearDown() {
 
         userDB.close();
     }
 
+    // Date dans 10 jours au format AAAA-MM-JJ
     private static String dateFuture() {
 
         Calendar c = Calendar.getInstance();
@@ -95,6 +100,7 @@ public class DatabaseTest {
                 .format(c.getTime());
     }
 
+    // Ajoute une campagne de test et renvoie son id
     private int creerCampagne(String titre, String date,
                               String statut, int agent) {
 
@@ -106,6 +112,7 @@ public class DatabaseTest {
         return (int) id;
     }
 
+    // Ajoute un rendez-vous de test et renvoie son id
     private int creerRendezVous(int agent, String statut) {
 
         SQLiteDatabase db = helper.getWritableDatabase();
@@ -122,6 +129,7 @@ public class DatabaseTest {
 
     // ---------- Utilisateurs ----------
 
+    // Vérifie que le compte Agent de démonstration est créé par onCreate
     @Test
     public void compteDemo_existeAvecRoleAgent() {
 
@@ -131,6 +139,7 @@ public class DatabaseTest {
         assertEquals("Centre de Transfusion de Tunis", agent.getNom());
     }
 
+    // Vérifie que la connexion échoue avec un mauvais mot de passe ou un email inconnu
     @Test
     public void checkUser_mauvaisMotDePasse_retourneNull() {
 
@@ -138,6 +147,7 @@ public class DatabaseTest {
         assertNull(userDB.checkUser("inconnu@demo.tn", "Demo1234"));
     }
 
+    // Vérifie qu'un utilisateur ajouté peut ensuite se connecter
     @Test
     public void insertUser_puisConnexion() {
 
@@ -149,6 +159,7 @@ public class DatabaseTest {
         assertEquals("22222222", u.getTelephone());
     }
 
+    // Vérifie emailExiste et le refus d'un email en double (contrainte UNIQUE)
     @Test
     public void emailExiste_etDoublonRefuse() {
 
@@ -163,6 +174,7 @@ public class DatabaseTest {
 
     // ---------- Campagnes ----------
 
+    // Vérifie que chaque centre ne voit que ses campagnes, triées par date
     @Test
     public void ajouterEtConsulterCampagnes_parCentre() {
 
@@ -178,6 +190,7 @@ public class DatabaseTest {
         assertEquals("B", liste.get(1).getTitre());
     }
 
+    // Vérifie que seules les campagnes Active / Planifiée et non passées sont ouvertes aux donneurs
     @Test
     public void campagnesOuvertes_filtreStatutEtDate() {
 
@@ -196,6 +209,7 @@ public class DatabaseTest {
         }
     }
 
+    // Vérifie qu'un centre ne peut modifier que ses propres campagnes
     @Test
     public void modifierCampagne_seulementParSonCentre() {
 
@@ -216,6 +230,7 @@ public class DatabaseTest {
         assertEquals("Nouveau titre", apres.getTitre());
     }
 
+    // Vérifie qu'un centre ne peut supprimer que ses propres campagnes
     @Test
     public void supprimerCampagne_seulementParSonCentre() {
 
@@ -230,6 +245,7 @@ public class DatabaseTest {
 
     // ---------- Inscriptions ----------
 
+    // Vérifie qu'un donneur ne peut pas s'inscrire deux fois à la même campagne
     @Test
     public void inscrire_puisDoublonRefuse() {
 
@@ -242,6 +258,7 @@ public class DatabaseTest {
         assertEquals(InscriptionDB.STATUT_EN_ATTENTE, statuts.get(campagne));
     }
 
+    // Vérifie le filtre des inscriptions par campagne et par centre
     @Test
     public void consulterInscriptions_filtreParCampagne() {
 
@@ -262,6 +279,7 @@ public class DatabaseTest {
         assertTrue(inscriptionDB.consulterInscriptions(autreAgentId, -1).isEmpty());
     }
 
+    // Vérifie qu'un centre ne peut confirmer que les inscriptions à ses campagnes
     @Test
     public void modifierStatutInscription_seulementParSonCentre() {
 
@@ -281,6 +299,7 @@ public class DatabaseTest {
                 inscriptionDB.statutsDonneur(donneurId).get(c));
     }
 
+    // Vérifie la désinscription d'un donneur
     @Test
     public void desinscrire() {
 
@@ -294,6 +313,7 @@ public class DatabaseTest {
 
     // ---------- Rendez-vous ----------
 
+    // Vérifie que chaque centre ne voit que ses rendez-vous
     @Test
     public void consulterRendezVous_parCentre() {
 
@@ -307,6 +327,7 @@ public class DatabaseTest {
         assertEquals("10:00", l.get(0).getHeure());
     }
 
+    // Vérifie qu'on ne confirme qu'un rendez-vous en attente et de son propre centre
     @Test
     public void confirmerRDV_uniquementEnAttente() {
 
@@ -321,6 +342,7 @@ public class DatabaseTest {
                 rendezVousDB.consulterRendezVous(agentId).get(0).getStatut());
     }
 
+    // Vérifie qu'un rendez-vous annulé ne peut plus être modifié
     @Test
     public void annulerRDV_puisPlusModifiable() {
 
@@ -336,6 +358,7 @@ public class DatabaseTest {
 
     // ---------- Prendre un rendez-vous (donneur) ----------
 
+    // Vérifie que la liste des centres ne contient que des Agents
     @Test
     public void listerCentres_seulementLesAgents() {
 
@@ -348,6 +371,7 @@ public class DatabaseTest {
         }
     }
 
+    // Vérifie qu'un rendez-vous pris est En attente et visible seulement par son centre
     @Test
     public void prendreRendezVous_enAttenteEtVisibleParLeCentre() {
 
@@ -372,6 +396,7 @@ public class DatabaseTest {
         assertEquals(1, dashboardDB.countConfirmes(agentId));
     }
 
+    // Vérifie qu'un donneur ne peut pas avoir deux rendez-vous au même créneau
     @Test
     public void prendreRendezVous_creneauDejaPrisRefuse() {
 
@@ -396,6 +421,7 @@ public class DatabaseTest {
 
     // ---------- Tableau de bord ----------
 
+    // Vérifie les compteurs du tableau de bord de l'Agent
     @Test
     public void dashboard_compteurs() {
 

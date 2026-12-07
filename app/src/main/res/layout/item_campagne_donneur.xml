@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Carte d'une campagne côté Donneur (et lecture seule côté Demandeur) -->
+<!-- Une ligne de la liste : chargée par LayoutInflater dans CampagneDonneurAdapter.getView. Acteurs : Donneur, Demandeur -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -10,6 +11,7 @@
     android:orientation="vertical"
     android:padding="16dp">
 
+    <!-- En-tête de la carte : icône, titre, nom du centre -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -86,6 +88,7 @@
 
     </LinearLayout>
 
+    <!-- Description -->
     <TextView
         android:id="@+id/itemDescriptionDonneur"
         style="@style/BC.Texte.Corps"

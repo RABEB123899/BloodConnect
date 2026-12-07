@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Demandeur : ajout / modification d'une demande de sang -->
+<!-- Écran : AjouterDemandeActivity (setContentView). Acteur : Demandeur -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -231,11 +232,13 @@
                 android:layout_marginTop="16dp"
                 android:text="@string/demande_statut_initial"/>
 
+            <!-- Message d'erreur (caché tant qu'il n'y a pas d'erreur) -->
             <TextView
                 android:id="@+id/txtErreurDemande"
                 style="@style/BC.Texte.Erreur"
                 android:visibility="gone"/>
 
+            <!-- Boutons Enregistrer et Annuler -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnEnregistrerDemande"
                 style="@style/BC.Bouton.Principal"

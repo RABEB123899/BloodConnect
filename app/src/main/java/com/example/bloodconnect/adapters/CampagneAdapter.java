@@ -16,15 +16,17 @@ import com.example.bloodconnect.R;
 
 import java.util.ArrayList;
 
-public class CampagneAdapter extends BaseAdapter {
+// Adapter de la liste des campagnes du centre : une ligne par campagne avec boutons Modifier et Supprimer.
+// Utilisé par l'Agent dans CampagneActivity.
+public class CampagneAdapter extends BaseAdapter {      // hérite de BaseAdapter : classe Android de base pour les adapters de ListView
 
-    private final Context context;
-    private final ArrayList<Campagne> campagnes;
-    private final OnCampagneAction listener;
+    private final Context context;                      // écran qui utilise l'adapter
+    private final ArrayList<Campagne> campagnes;        // données à afficher
+    private final OnCampagneAction listener;            // reçoit les clics (implémenté par CampagneActivity)
 
     // Interface pour les boutons Modifier et Supprimer
 
-    public interface OnCampagneAction {
+    public interface OnCampagneAction {                 // interface : l'écran doit écrire ces deux méthodes
 
         void onModifier(Campagne campagne);
 
@@ -33,7 +35,7 @@ public class CampagneAdapter extends BaseAdapter {
 
     // Constructeur
 
-    public CampagneAdapter(
+    public CampagneAdapter(                             // reçoit les données et le listener
             Context context,
             ArrayList<Campagne> campagnes,
             OnCampagneAction listener) {
@@ -75,22 +77,22 @@ public class CampagneAdapter extends BaseAdapter {
             View convertView,
             ViewGroup parent) {
 
-        if (convertView == null) {
+        if (convertView == null) {                      // pas de vue à réutiliser : on en crée une
 
-            convertView = LayoutInflater
+            convertView = LayoutInflater                // LayoutInflater transforme un fichier XML en vue
                     .from(context)
                     .inflate(
-                            R.layout.item_campagne,
+                            R.layout.item_campagne,     // XML d'une ligne
                             parent,
                             false
                     );
         }
 
-        Campagne campagne = campagnes.get(position);
+        Campagne campagne = campagnes.get(position);    // campagne de cette ligne
 
         // Récupérer les composants XML
 
-        TextView titre = convertView.findViewById(
+        TextView titre = convertView.findViewById(      // récupère les textes de la ligne
                 R.id.itemTitre);
 
         TextView date = convertView.findViewById(
@@ -107,7 +109,7 @@ public class CampagneAdapter extends BaseAdapter {
 
         // Afficher les informations de SQLite
 
-        titre.setText(campagne.getTitre());
+        titre.setText(campagne.getTitre());             // affiche les données lues dans SQLite
 
         date.setText(
                 formaterDate(campagne.getDate())
@@ -117,7 +119,7 @@ public class CampagneAdapter extends BaseAdapter {
 
         description.setText(campagne.getDescription());
 
-        statut.setText(
+        statut.setText(                                 // statut traduit
                 context.getString(
                         R.string.gestion_statut,
                         com.example.bloodconnect.ui.Traduction.libelle(context, campagne.getStatut()))
@@ -125,42 +127,42 @@ public class CampagneAdapter extends BaseAdapter {
 
         // Modifier la couleur selon le statut
 
-        if ("Active".equals(campagne.getStatut())) {
+        if ("Active".equals(campagne.getStatut())) {    // badge vert
 
             Badge.succes(statut);
 
         } else if ("Planifiée".equals(
                 campagne.getStatut())) {
 
-            Badge.attente(statut);
+            Badge.attente(statut);                      // badge orange : Planifiée
 
         } else if ("Annulée".equals(
                 campagne.getStatut())) {
 
-            Badge.danger(statut);
+            Badge.danger(statut);                       // badge rouge : Annulée
 
         } else {
 
-            Badge.neutre(statut);
+            Badge.neutre(statut);                       // badge gris : Terminée
         }
 
         // Bouton Modifier
 
-        convertView.findViewById(
+        convertView.findViewById(                       // bouton Modifier de la ligne
                         R.id.btnModifierCampagne)
-                .setOnClickListener(v ->
+                .setOnClickListener(v ->                // clic : prévient CampagneActivity via le listener
                         listener.onModifier(campagne)
                 );
 
         // Bouton Supprimer
 
-        convertView.findViewById(
+        convertView.findViewById(                       // bouton Supprimer de la ligne
                         R.id.btnSupprimerCampagne)
                 .setOnClickListener(v ->
                         listener.onSupprimer(campagne)
                 );
 
-        return convertView;
+        return convertView;                             // renvoie la ligne prête à afficher
     }
 
     // Transformer yyyy-MM-dd en dd/MM/yyyy
@@ -172,7 +174,7 @@ public class CampagneAdapter extends BaseAdapter {
             return "";
         }
 
-        String[] parties = date.split("-");
+        String[] parties = date.split("-");             // découpe année, mois, jour
 
         if (parties.length == 3) {
 

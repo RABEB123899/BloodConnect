@@ -2,6 +2,7 @@
 <!-- Carte OpenStreetMap des centres de don (MapLibre, sans clé API Google) :
      barre de recherche flottante, filtre de distance, légende des marqueurs,
      bouton de géolocalisation, fiche du lieu avec Itinéraire et Rendez-vous. -->
+<!-- Écran : MapsActivity (setContentView). Acteur : Donneur -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

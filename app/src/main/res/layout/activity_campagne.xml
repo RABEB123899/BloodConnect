@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Agent : gestion des campagnes (recherche, liste, ajout) -->
+<!-- Écran : CampagneActivity (setContentView). Acteur : Agent -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -43,6 +44,7 @@
         android:layout_marginTop="16dp"
         android:hint="@string/gestion_hint_recherche"/>
 
+    <!-- Nombre de campagnes affichées -->
     <TextView
         android:id="@+id/txtNombreCampagnes"
         style="@style/BC.Texte.TitreSection"
@@ -53,6 +55,7 @@
         android:layout_marginBottom="10dp"
         tools:text="Mes campagnes (0)"/>
 
+    <!-- ===== Liste des campagnes (remplie par CampagneAdapter) + message si vide ===== -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"

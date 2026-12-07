@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Formulaire commun Ajouter / Modifier un utilisateur (Administrateur) -->
+<!-- Inclus (include) dans activity_ajouter_utilisateur.xml et activity_modifier_utilisateur.xml. Acteur : Administrateur -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

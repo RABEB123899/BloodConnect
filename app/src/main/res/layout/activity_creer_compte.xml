@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Inscription publique : champs Material avec icônes, mot de passe
      affichable / masquable, choix du type de compte sous forme de cartes. -->
+<!-- Écran : CreerCompteActivity (setContentView). Acteurs : futur Donneur ou Demandeur -->
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Donneur : prise de rendez-vous (centre, date, heure) -->
+<!-- Écran : PrendreRendezVousActivity (setContentView). Acteur : Donneur -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -133,11 +134,13 @@
                 android:textColor="@color/bc_attente_texte"
                 app:drawableTint="@color/bc_attente"/>
 
+            <!-- Message d'erreur (caché tant qu'il n'y a pas d'erreur) -->
             <TextView
                 android:id="@+id/txtErreurRDV"
                 style="@style/BC.Texte.Erreur"
                 android:visibility="gone"/>
 
+            <!-- Boutons Réserver et Annuler -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnReserverRDV"
                 style="@style/BC.Bouton.Principal"

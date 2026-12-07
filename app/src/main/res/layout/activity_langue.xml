@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Sélection de la langue au premier lancement : logo, trois cartes (drapeau,
      nom de la langue), bouton Continuer. -->
+<!-- Écran : LangueActivity (setContentView). Acteur : tout utilisateur, au premier lancement -->
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -188,6 +189,7 @@
             android:gravity="center"
             android:text="@string/langue_modifiable"/>
 
+        <!-- Bouton Continuer -->
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnContinuerLangue"
             style="@style/BC.Bouton.Principal"
