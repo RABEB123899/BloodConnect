@@ -11,19 +11,23 @@ import org.junit.Test;
 import java.util.Arrays;
 
 // Vérification des résultats Nominatim (réponses réelles d'OSM, novembre 2026)
+// Tests unitaires (sur l'ordinateur, sans réseau) de la vérification des résultats de géocodage.
 public class OsmNominatimTest {
 
+    // Vérifie que normaliser enlève les accents, la ponctuation et met en minuscules
     @Test
     public void normaliser_supprimeAccentsEtPonctuation() {
         assertEquals("palais des congres sousse", OsmNominatim.normaliser("Palais des Congrès, Sousse"));
     }
 
+    // Vérifie que les petits mots (de, des, la...) sont ignorés
     @Test
     public void motsSignificatifs_ignoreMotsVides() {
         assertEquals(Arrays.asList("centre", "transfusion", "tunis"),
                 OsmNominatim.motsSignificatifs("Centre de Transfusion de Tunis"));
     }
 
+    // Vérifie qu'un bon résultat est accepté (et que les nombres ne sont pas exigés)
     @Test
     public void correspond_accepteResultatCoherent() {
         assertTrue(OsmNominatim.correspond("ESPRIT Ariana",
@@ -42,6 +46,7 @@ public class OsmNominatimTest {
             + "Gouvernorat Tunis, 1017, Tunisie";
     private static final String AUTOROUTE = "Autoroute Tunis - Sousse - Sfax";
 
+    // Vérifie qu'un résultat dans une autre ville (Tunis au lieu de Sousse) est refusé
     @Test
     public void correspond_rejetteMauvaiseVille() {
         String demande = "Sousse Palais des Congres";
@@ -49,12 +54,14 @@ public class OsmNominatimTest {
                 OsmNominatim.sansVoie(demande, PALAIS_TUNIS, AUTOROUTE)));
     }
 
+    // Vérifie que le nom de la voie est gardé quand la demande cite elle-même une voie
     @Test
     public void sansVoie_gardeLaVoieSiLaDemandeEnCiteUne() {
         String demande = "Autoroute Tunis Sousse";
         assertEquals(PALAIS_TUNIS, OsmNominatim.sansVoie(demande, PALAIS_TUNIS, AUTOROUTE));
     }
 
+    // Vérifie qu'une demande sans mot significatif ne correspond à rien
     @Test
     public void correspond_rejetteTexteVide() {
         assertFalse(OsmNominatim.correspond("de la", "Tunis"));

@@ -20,15 +20,18 @@ import org.junit.runner.RunWith;
 
 /** Tests de l'écran de connexion (compte démo agent@demo.tn). */
 @RunWith(AndroidJUnit4.class)
+// Tests d'interface (Espresso) de l'écran de connexion, lancés sur le téléphone.
 public class LoginUiTest {
 
+    // Tape l'email et le mot de passe puis clique sur Se connecter
     private void saisir(String email, String pwd) {
 
-        onView(withId(R.id.email)).perform(replaceText(email));
+        onView(withId(R.id.email)).perform(replaceText(email));   // Espresso : trouve le champ par son id et remplace son texte
         onView(withId(R.id.password)).perform(replaceText(pwd), closeSoftKeyboard());
-        onView(withId(R.id.login)).perform(click());
+        onView(withId(R.id.login)).perform(click());    // clic sur le bouton
     }
 
+    // Vérifie l'erreur quand l'email est vide
     @Test
     public void emailVide_afficheErreur() {
 
@@ -41,6 +44,7 @@ public class LoginUiTest {
         }
     }
 
+    // Vérifie l'erreur quand l'email est mal écrit
     @Test
     public void emailInvalide_afficheErreur() {
 
@@ -53,6 +57,7 @@ public class LoginUiTest {
         }
     }
 
+    // Vérifie l'erreur quand le mot de passe est vide
     @Test
     public void motDePasseVide_afficheErreur() {
 
@@ -66,6 +71,7 @@ public class LoginUiTest {
         }
     }
 
+    // Vérifie le message Identifiants incorrects
     @Test
     public void mauvaisIdentifiants_afficheMessage() {
 
@@ -79,6 +85,7 @@ public class LoginUiTest {
         }
     }
 
+    // Vérifie que le compte Agent de démonstration ouvre son tableau de bord
     @Test
     public void connexionAgent_ouvreTableauDeBord() {
 

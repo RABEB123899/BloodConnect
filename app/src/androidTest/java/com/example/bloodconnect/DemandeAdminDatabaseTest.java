@@ -37,6 +37,8 @@ import java.util.Map;
  * (la base réelle bloodconnect.db n'est pas modifiée).
  */
 @RunWith(AndroidJUnit4.class)
+// Tests instrumentés (sur le téléphone) des demandes de sang, de l'administration et des règles du Donneur.
+// Ils utilisent une base en mémoire (nom null) : la vraie base de l'application n'est pas touchée.
 public class DemandeAdminDatabaseTest {
 
     private MyBaseSQLite helper;
@@ -51,13 +53,14 @@ public class DemandeAdminDatabaseTest {
     private int donneurId;
     private int agentId;
 
+    // @Before : exécutée avant CHAQUE test, crée une base neuve et des comptes de test
     @Before
     public void setUp() {
 
         Context context = InstrumentationRegistry
                 .getInstrumentation().getTargetContext();
 
-        helper = new MyBaseSQLite(context, null);
+        helper = new MyBaseSQLite(context, null);       // null = base en mémoire, effacée à la fin
 
         userDB = new UserDB(helper);
         userDB.open();
@@ -79,11 +82,13 @@ public class DemandeAdminDatabaseTest {
                 "don1@test.tn", "secret3", "44444444", User.ROLE_DONNEUR));
     }
 
+    // @After : exécutée après chaque test, ferme la base
     @After
     public void tearDown() {
         userDB.close();
     }
 
+    // Date d'aujourd'hui décalée de quelques jours (AAAA-MM-JJ)
     private static String jour(int decalage) {
 
         Calendar c = Calendar.getInstance();
@@ -92,6 +97,7 @@ public class DemandeAdminDatabaseTest {
         return new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(c.getTime());
     }
 
+    // Ajoute une demande de test et renvoie son id
     private int creerDemande(int demandeur, String groupe, int quantite) {
 
         Demande d = new Demande();
@@ -112,6 +118,7 @@ public class DemandeAdminDatabaseTest {
 
     // ---------- Demandes ----------
 
+    // Vérifie qu'une nouvelle demande est En attente
     @Test
     public void ajouterDemande_statutInitialEnAttente() {
 
@@ -125,6 +132,7 @@ public class DemandeAdminDatabaseTest {
         assertEquals(3, d.getQuantite());
     }
 
+    // Vérifie que chaque demandeur ne voit que ses demandes
     @Test
     public void consulterDemandes_seulementCellesDuDemandeur() {
 
@@ -136,6 +144,7 @@ public class DemandeAdminDatabaseTest {
         assertEquals(1, demandeDB.consulterDemandes(autreDemandeurId).size());
     }
 
+    // Vérifie qu'un demandeur ne peut ni lire ni modifier la demande d'un autre
     @Test
     public void modifierDemande_interditPourUnAutreDemandeur() {
 
@@ -157,6 +166,7 @@ public class DemandeAdminDatabaseTest {
         assertNull(demandeDB.trouverDemande(id, autreDemandeurId));
     }
 
+    // Vérifie que l'annulation garde la ligne (historique) et ne peut pas être faite deux fois
     @Test
     public void annulerDemande_conserveHistoriqueEtInterditDoubleAnnulation() {
 
@@ -175,6 +185,7 @@ public class DemandeAdminDatabaseTest {
         assertFalse(demandeDB.modifierDemande(d));
     }
 
+    // Vérifie les compteurs par statut du tableau de bord Demandeur
     @Test
     public void compteurs_demandeur() {
 
@@ -196,6 +207,7 @@ public class DemandeAdminDatabaseTest {
         assertEquals(1, demandeDB.compterParStatut(demandeurId, Demande.STATUT_ANNULEE));
     }
 
+    // Vérifie que les besoins en sang excluent les demandes annulées ou dont la date est passée
     @Test
     public void besoins_exclutAnnuleesEtPerimees() {
 
@@ -217,6 +229,7 @@ public class DemandeAdminDatabaseTest {
         assertEquals("Dem Un", besoins.get(0).getNomDemandeur());
     }
 
+    // Vérifie que la contrainte CHECK refuse une quantité nulle (exception attendue)
     @Test(expected = android.database.sqlite.SQLiteConstraintException.class)
     public void demande_quantiteNulleRefuseeParSQLite() {
 
@@ -227,6 +240,7 @@ public class DemandeAdminDatabaseTest {
                 new Object[]{demandeurId});
     }
 
+    // Vérifie que la FOREIGN KEY refuse un demandeur inexistant (exception attendue)
     @Test(expected = android.database.sqlite.SQLiteConstraintException.class)
     public void demande_demandeurInexistantRefuse() {
 
@@ -238,6 +252,7 @@ public class DemandeAdminDatabaseTest {
 
     // ---------- Administration ----------
 
+    // Vérifie que le compte administrateur est créé par onCreate
     @Test
     public void compteAdmin_creeParOnCreate() {
 
@@ -249,6 +264,7 @@ public class DemandeAdminDatabaseTest {
         assertEquals(1, userDB.compterAdministrateursActifs());
     }
 
+    // Vérifie qu'un compte désactivé ne peut plus se connecter mais garde son historique
     @Test
     public void desactiver_bloqueLaConnexionEtConserveHistorique() {
 
@@ -269,6 +285,7 @@ public class DemandeAdminDatabaseTest {
         assertTrue(userDB.checkUser("dem1@test.tn", "secret1").estActif());
     }
 
+    // Vérifie l'unicité de l'email et que le mot de passe vide ne change pas
     @Test
     public void modifierUtilisateur_emailUniqueEtMotDePasseInchange() {
 
@@ -288,6 +305,7 @@ public class DemandeAdminDatabaseTest {
         assertEquals("55555555", relu.getTelephone());
     }
 
+    // Vérifie les statistiques globales de l'Administrateur
     @Test
     public void statistiquesGlobales() {
 
@@ -313,6 +331,7 @@ public class DemandeAdminDatabaseTest {
         assertEquals(Long.valueOf(5), poches.get("A+"));
     }
 
+    // Vérifie que la liste blanche refuse une table inconnue (exception attendue)
     @Test(expected = IllegalArgumentException.class)
     public void statistiques_tableInconnueRefusee() {
         adminDB.compter("user; DROP TABLE user");
@@ -320,6 +339,7 @@ public class DemandeAdminDatabaseTest {
 
     // ---------- Règles Donneur ----------
 
+    // Vérifie qu'on ne peut pas s'inscrire à une campagne annulée, terminée ou passée
     @Test
     public void inscription_campagneAnnuleeOuTermineeRefusee() {
 
@@ -336,6 +356,7 @@ public class DemandeAdminDatabaseTest {
         assertTrue(inscriptionDB.statutsDonneur(donneurId).isEmpty());
     }
 
+    // Vérifie qu'un centre désactivé n'apparaît plus pour les rendez-vous
     @Test
     public void centreDesactive_nePeutPlusRecevoirDeRendezVous() {
 
@@ -346,6 +367,7 @@ public class DemandeAdminDatabaseTest {
         assertTrue(new RendezVousDB(helper).listerCentres().isEmpty());
     }
 
+    // Vérifie que la disponibilité est enregistrée en 1 / 0 dans SQLite
     @Test
     public void disponibilite_enregistreeEn0Et1() {
 
