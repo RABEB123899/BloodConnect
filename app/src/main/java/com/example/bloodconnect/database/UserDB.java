@@ -7,11 +7,14 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
 import com.example.bloodconnect.User;
+// DAO de la table user : toutes les requêtes SQL sur les utilisateurs sont ici
+// DAO = Data Access Object. Utilisé par la connexion, l'inscription (Donneur, Demandeur),
+// le profil, la disponibilité du Donneur et la gestion des comptes par l'Administrateur.
 public class UserDB {
 
-    private SQLiteDatabase db;
+    private SQLiteDatabase db;                 // la base ouverte
 
-    private MyBaseSQLite helper;
+    private MyBaseSQLite helper;               // objet qui crée et ouvre la base
 
     // Constructeur
     public UserDB(Context context) {
@@ -28,7 +31,7 @@ public class UserDB {
     // Ouvrir la connexion
     public void open() {
 
-        db = helper.getWritableDatabase();
+        db = helper.getWritableDatabase();     // ouvre la base en lecture/écriture
     }
 
     // Fermer la connexion
@@ -42,14 +45,14 @@ public class UserDB {
     // Vérifier si un email est déjà utilisé
     public boolean emailExiste(String email) {
 
-        Cursor cursor = base().rawQuery(
-                "SELECT 1 FROM user WHERE email = ?",
-                new String[]{email}
+        Cursor cursor = base().rawQuery(       // rawQuery exécute un SELECT et renvoie un Cursor
+                "SELECT 1 FROM user WHERE email = ?",   // ? sera remplacé par l'email (protège des injections SQL)
+                new String[]{email}            // valeur qui remplace le ?
         );
 
-        boolean existe = cursor.moveToFirst();
+        boolean existe = cursor.moveToFirst(); // vrai s'il y a au moins une ligne
 
-        cursor.close();
+        cursor.close();                        // on ferme toujours le Cursor
 
         return existe;
     }
@@ -57,17 +60,17 @@ public class UserDB {
     // Ajouter un utilisateur
     public long insertUser(User user) {
 
-        ContentValues values = new ContentValues();
+        ContentValues values = new ContentValues();   // ContentValues = couples colonne / valeur
 
-        values.put("nom", user.getNom());
-        values.put("email", user.getEmail());
-        values.put("password", user.getPassword());
-        values.put("telephone", user.getTelephone());
-        values.put("role", user.getRole());
+        values.put("nom", user.getNom());              // colonne nom
+        values.put("email", user.getEmail());          // colonne email
+        values.put("password", user.getPassword());    // colonne password
+        values.put("telephone", user.getTelephone());  // colonne telephone
+        values.put("role", user.getRole());            // colonne role
         values.put("statut", user.getStatut() == null
-                ? User.STATUT_ACTIF : user.getStatut());
+                ? User.STATUT_ACTIF : user.getStatut());   // Actif par défaut
 
-        return base().insert("user", null, values);
+        return base().insert("user", null, values);    // INSERT : renvoie le nouvel id, ou -1 si erreur
     }
 
     // Base ouverte par open(), ou base du helper partagé de l'activité
@@ -85,11 +88,11 @@ public class UserDB {
 
         Cursor cursor = base().rawQuery(
                 "SELECT * FROM user ORDER BY role ASC, nom ASC",
-                null);
+                null);                         // pas de ? donc pas de paramètres
 
         try {
-            while (cursor.moveToNext()) {
-                liste.add(lireLigne(cursor));
+            while (cursor.moveToNext()) {      // parcourt les lignes une par une
+                liste.add(lireLigne(cursor));  // transforme la ligne en objet User
             }
         } finally {
             cursor.close();
@@ -103,7 +106,7 @@ public class UserDB {
 
         Cursor cursor = base().rawQuery(
                 "SELECT * FROM user WHERE id = ?",
-                new String[]{String.valueOf(id)});
+                new String[]{String.valueOf(id)});   // l'id remplace le ?
 
         return lireUser(cursor);
     }
@@ -112,8 +115,8 @@ public class UserDB {
     public boolean emailExistePourAutre(String email, int id) {
 
         Cursor cursor = base().rawQuery(
-                "SELECT 1 FROM user WHERE email = ? AND id <> ?",
-                new String[]{email, String.valueOf(id)});
+                "SELECT 1 FROM user WHERE email = ? AND id <> ?",   // <> veut dire différent
+                new String[]{email, String.valueOf(id)});           // un paramètre par ?, dans l'ordre
 
         try {
             return cursor.moveToFirst();
@@ -126,7 +129,7 @@ public class UserDB {
     // Le mot de passe n'est modifié que s'il est renseigné.
     public boolean modifierUtilisateur(User user) {
 
-        ContentValues values = new ContentValues();
+        ContentValues values = new ContentValues();   // nouvelles valeurs des colonnes
 
         values.put("nom", user.getNom());
         values.put("email", user.getEmail());
@@ -140,7 +143,7 @@ public class UserDB {
         }
 
         return base().update("user", values, "id = ?",
-                new String[]{String.valueOf(user.getId())}) > 0;
+                new String[]{String.valueOf(user.getId())}) > 0;   // UPDATE : vrai si au moins une ligne modifiée
     }
 
     // Activer ou désactiver un compte (l'historique est conservé)
@@ -148,16 +151,16 @@ public class UserDB {
 
         ContentValues values = new ContentValues();
 
-        values.put("statut", statut);
+        values.put("statut", statut);                  // seule la colonne statut change
 
         return base().update("user", values, "id = ?",
-                new String[]{String.valueOf(id)}) > 0;
+                new String[]{String.valueOf(id)}) > 0; // UPDATE de la ligne avec cet id
     }
 
     // Nombre d'administrateurs actifs
     public long compterAdministrateursActifs() {
 
-        return android.database.DatabaseUtils.longForQuery(
+        return android.database.DatabaseUtils.longForQuery(   // exécute la requête et renvoie un nombre
                 base(),
                 "SELECT COUNT(*) FROM user " +
                         "WHERE role = ? AND statut = ?",
@@ -170,6 +173,7 @@ public class UserDB {
 
         String uid = String.valueOf(id);
 
+        // Additionne le nombre de campagnes, inscriptions, rendez-vous et demandes liés à cet id ; chaque ? reçoit l'id
         return android.database.DatabaseUtils.longForQuery(
                 base(),
                 "SELECT (SELECT COUNT(*) FROM campagne WHERE agent_id = ?)" +
@@ -177,19 +181,20 @@ public class UserDB {
                         " + (SELECT COUNT(*) FROM rendez_vous " +
                         "WHERE donneur_id = ? OR agent_id = ?)" +
                         " + (SELECT COUNT(*) FROM demande WHERE demandeur_id = ?)",
-                new String[]{uid, uid, uid, uid, uid}) > 0;
+                new String[]{uid, uid, uid, uid, uid}) > 0;   // 5 fois l'id pour les 5 ?
     }
 
     // Vérifier les identifiants
     public User checkUser(String email, String password) {
 
+        // Cherche le compte qui a cet email ET ce mot de passe ; les deux ? reçoivent email et password
         Cursor cursor = base().rawQuery(
                 "SELECT * FROM user " +
                         "WHERE email = ? AND password = ?",
-                new String[]{email, password}
+                new String[]{email, password}  // remplacent les deux ?
         );
 
-        return lireUser(cursor);
+        return lireUser(cursor);               // null si aucun compte trouvé
     }
 
     // Connexion Google : retrouver l'utilisateur par email,
@@ -199,10 +204,10 @@ public class UserDB {
         User user = findByEmail(email);
 
         if (user != null) {
-            return user;
+            return user;                       // déjà inscrit : on le renvoie
         }
 
-        User nouveau = new User();
+        User nouveau = new User();             // sinon on crée un nouveau Donneur
         nouveau.setNom(nom != null && !nom.isEmpty() ? nom : email);
         nouveau.setEmail(email);
         // Mot de passe aléatoire : ce compte se connecte via Google
@@ -210,7 +215,7 @@ public class UserDB {
         nouveau.setTelephone("");
         nouveau.setRole("Donneur");
 
-        if (insertUser(nouveau) == -1) {
+        if (insertUser(nouveau) == -1) {       // insertion échouée
             return null;
         }
 
@@ -233,7 +238,7 @@ public class UserDB {
 
         User user = null;
 
-        if (cursor.moveToFirst()) {
+        if (cursor.moveToFirst()) {            // va sur la première ligne si elle existe
 
             user = lireLigne(cursor);
         }
@@ -249,10 +254,10 @@ public class UserDB {
         User user = new User();
 
         user.setId(cursor.getInt(
-                cursor.getColumnIndexOrThrow("id")));
+                cursor.getColumnIndexOrThrow("id")));          // lit la colonne id
 
         user.setNom(cursor.getString(
-                cursor.getColumnIndexOrThrow("nom")));
+                cursor.getColumnIndexOrThrow("nom")));         // lit la colonne nom
 
         user.setEmail(cursor.getString(
                 cursor.getColumnIndexOrThrow("email")));
@@ -263,7 +268,7 @@ public class UserDB {
         user.setRole(cursor.getString(
                 cursor.getColumnIndexOrThrow("role")));
 
-        int colStatut = cursor.getColumnIndex("statut");
+        int colStatut = cursor.getColumnIndex("statut");       // -1 si la colonne n'existe pas
 
         if (colStatut >= 0 && !cursor.isNull(colStatut)) {
             user.setStatut(cursor.getString(colStatut));
@@ -271,6 +276,7 @@ public class UserDB {
 
         return user;
     }
+    // Indique si le donneur est disponible pour donner son sang
     public boolean consulterDisponibilite(int userId) {
 
 
@@ -286,7 +292,7 @@ public class UserDB {
         try {
 
             if (cursor.moveToFirst()) {
-                return cursor.getInt(0) == 1;
+                return cursor.getInt(0) == 1;  // colonne 0 = disponibilite ; 1 veut dire disponible
             }
 
             throw new IllegalStateException(
@@ -297,6 +303,7 @@ public class UserDB {
             cursor.close();
         }
     }
+    // Change la disponibilité du donneur (1 = disponible, 0 = indisponible)
     public boolean modifierDisponibilite(
             int userId,
             boolean disponible) {
@@ -307,10 +314,10 @@ public class UserDB {
 
         values.put("disponibilite", disponible ? 1 : 0);
 
-        int resultat = db.update(
-                "user",
-                values,
-                "id = ? AND role = ?",
+        int resultat = db.update(              // UPDATE : renvoie le nombre de lignes modifiées
+                "user",                        // table
+                values,                        // nouvelles valeurs
+                "id = ? AND role = ?",          // condition WHERE
                 new String[]{
                         String.valueOf(userId),
                         "Donneur"

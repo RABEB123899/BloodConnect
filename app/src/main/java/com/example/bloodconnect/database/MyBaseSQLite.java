@@ -4,14 +4,17 @@ import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
-public class MyBaseSQLite extends SQLiteOpenHelper {
+// Classe qui crée la base SQLite, ses tables, et la met à jour quand la version change
+// Utilisée par tous les écrans (via BaseActivity) et par tous les DAO pour accéder à bloodconnect.db.
+public class MyBaseSQLite extends SQLiteOpenHelper {    // hérite de SQLiteOpenHelper : classe Android qui gère la création et les versions
 
-    private static final String DB_NAME = "bloodconnect.db";
+    private static final String DB_NAME = "bloodconnect.db";   // nom du fichier de la base
 
     // Version 3 : statut des comptes, table demande, compte administrateur
     // Version 4 : table localisation (cache du géocodage pour la carte)
-    private static final int DB_VERSION = 4;
+    private static final int DB_VERSION = 4;                   // si on augmente ce nombre, onUpgrade est appelée
 
+    // Constructeur : ouvre la base bloodconnect.db
     public MyBaseSQLite(Context context) {
         super(context, DB_NAME, null, DB_VERSION);
     }
@@ -21,17 +24,21 @@ public class MyBaseSQLite extends SQLiteOpenHelper {
         super(context, name, null, DB_VERSION);
     }
 
+    // Appelée à chaque ouverture : active les clés étrangères
     @Override
     public void onConfigure(SQLiteDatabase db) {
         super.onConfigure(db);
-        db.setForeignKeyConstraintsEnabled(true);
+        db.setForeignKeyConstraintsEnabled(true);              // SQLite vérifie les FOREIGN KEY
     }
 
+    // Appelée une seule fois, à la première création de la base : crée les tables
     @Override
     public void onCreate(SQLiteDatabase db) {
 
         // 1. Table user
 
+        // Table user : comptes des 4 acteurs. Contraintes : PRIMARY KEY AUTOINCREMENT (id automatique),
+        // NOT NULL (champ obligatoire), UNIQUE (email unique), DEFAULT (valeur par défaut : disponible, Actif)
         db.execSQL("CREATE TABLE user (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT," +
                 "nom TEXT NOT NULL," +
@@ -44,6 +51,7 @@ public class MyBaseSQLite extends SQLiteOpenHelper {
 
         // Compte de test du centre
 
+        // Ajoute un compte Agent de démonstration (agent@demo.tn)
         db.execSQL("INSERT INTO user " +
                 "(nom, email, password, telephone, role) " +
                 "VALUES (" +
@@ -55,13 +63,13 @@ public class MyBaseSQLite extends SQLiteOpenHelper {
 
         // Création des nouvelles tables
 
-        creerTablesAgent(db);
+        creerTablesAgent(db);                                  // campagne, inscription, rendez_vous
 
-        creerTableDemande(db);
+        creerTableDemande(db);                                 // demande
 
-        ajouterCompteAdministrateur(db);
+        ajouterCompteAdministrateur(db);                       // compte admin de démo
 
-        creerTableLocalisation(db);
+        creerTableLocalisation(db);                            // localisation
     }
 
     // 6. Table localisation : cache des coordonnées obtenues par géocodage
@@ -69,6 +77,7 @@ public class MyBaseSQLite extends SQLiteOpenHelper {
     // Aucune coordonnée n'est saisie à la main : elles viennent du Geocoder.
     private void creerTableLocalisation(SQLiteDatabase db) {
 
+        // Table localisation : requete est la clé primaire, latitude et longitude obligatoires
         db.execSQL("CREATE TABLE IF NOT EXISTS localisation (" +
                 "requete TEXT PRIMARY KEY," +
                 "latitude REAL NOT NULL," +
@@ -80,6 +89,8 @@ public class MyBaseSQLite extends SQLiteOpenHelper {
     // 5. Table demande (demandes de sang des demandeurs)
     private void creerTableDemande(SQLiteDatabase db) {
 
+        // Table demande : CHECK refuse une quantité nulle ou négative,
+        // FOREIGN KEY relie demandeur_id à un utilisateur existant de la table user
         db.execSQL("CREATE TABLE IF NOT EXISTS demande (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT," +
                 "demandeur_id INTEGER NOT NULL," +
@@ -97,6 +108,7 @@ public class MyBaseSQLite extends SQLiteOpenHelper {
     // Compte administrateur de démonstration (créé une seule fois)
     private void ajouterCompteAdministrateur(SQLiteDatabase db) {
 
+        // INSERT ... SELECT ... WHERE NOT EXISTS : n'ajoute l'admin que s'il n'existe pas encore
         db.execSQL("INSERT INTO user " +
                 "(nom, email, password, telephone, role, statut) " +
                 "SELECT 'Administrateur BloodConnect', " +
@@ -106,10 +118,12 @@ public class MyBaseSQLite extends SQLiteOpenHelper {
                 "WHERE email = 'admin@demo.tn')");
     }
 
+    // Crée les tables utilisées par l'agent : campagne, inscription et rendez_vous
     private void creerTablesAgent(SQLiteDatabase db) {
 
         // 2. Table campagne
 
+        // Table campagne : agent_id = centre organisateur (FOREIGN KEY vers user)
         db.execSQL("CREATE TABLE IF NOT EXISTS campagne (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT," +
                 "titre TEXT NOT NULL," +
@@ -123,6 +137,7 @@ public class MyBaseSQLite extends SQLiteOpenHelper {
 
         // 3. Table inscription
 
+        // Table inscription : UNIQUE(donneur_id, campagne_id) empêche de s'inscrire deux fois à la même campagne
         db.execSQL("CREATE TABLE IF NOT EXISTS inscription (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT," +
                 "donneur_id INTEGER NOT NULL," +
@@ -136,6 +151,7 @@ public class MyBaseSQLite extends SQLiteOpenHelper {
 
         // 4. Table rendez_vous
 
+        // Table rendez_vous : relie un donneur et un centre (deux FOREIGN KEY vers user)
         db.execSQL("CREATE TABLE IF NOT EXISTS rendez_vous (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT," +
                 "donneur_id INTEGER NOT NULL," +
@@ -147,6 +163,7 @@ public class MyBaseSQLite extends SQLiteOpenHelper {
                 "FOREIGN KEY(agent_id) REFERENCES user(id))");
     }
 
+    // Appelée quand DB_VERSION augmente : met à jour la base sans perdre les données
     @Override
     public void onUpgrade(SQLiteDatabase db,
                           int oldVersion,
@@ -161,6 +178,7 @@ public class MyBaseSQLite extends SQLiteOpenHelper {
         // aucune table supprimée, les données existantes sont conservées
         if (oldVersion < 3) {
 
+            // ALTER TABLE ajoute la colonne statut sans effacer les comptes existants
             db.execSQL("ALTER TABLE user ADD COLUMN " +
                     "statut TEXT NOT NULL DEFAULT 'Actif'");
 
