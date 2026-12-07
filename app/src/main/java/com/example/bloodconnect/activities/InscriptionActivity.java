@@ -24,51 +24,54 @@ import com.example.bloodconnect.database.InscriptionDB;
 import java.util.ArrayList;
 import java.util.Locale;
 
-public class InscriptionActivity extends BaseActivity {
+// Écran des inscriptions des donneurs aux campagnes du centre : filtre, recherche, confirmation, annulation.
+// Acteur : Agent (centre). Il ne voit que les inscriptions à ses propres campagnes.
+public class InscriptionActivity extends BaseActivity {   // héritage : session et méthodes communes
 
-    private TextView txtTotalInscrits;
+    private TextView txtTotalInscrits;                  // compteurs en haut
     private TextView txtTotalConfirmes;
     private TextView txtNombreInscriptions;
     private TextView txtAucuneInscription;
-    private Spinner spinnerCampagnes;
+    private Spinner spinnerCampagnes;                   // filtre par campagne
     private EditText edtRechercheDonneur;
 
-    private CampagneDB campagneDB;
-    private InscriptionDB inscriptionDB;
-    private InscriptionAdapter adapter;
+    private CampagneDB campagneDB;                      // DAO des campagnes
+    private InscriptionDB inscriptionDB;                // DAO des inscriptions
+    private InscriptionAdapter adapter;                 // adapter de la liste
 
     // Identifiants des campagnes du spinner (-1 = toutes)
     private final ArrayList<Integer> idsCampagnes = new ArrayList<>();
 
-    private final ArrayList<Inscription> listeComplete =
+    private final ArrayList<Inscription> listeComplete =   // inscriptions lues dans la base
             new ArrayList<>();
 
-    private final ArrayList<Inscription> listeAffichee =
+    private final ArrayList<Inscription> listeAffichee =   // inscriptions après la recherche
             new ArrayList<>();
 
-    private int campagneSelectionnee = -1;
+    private int campagneSelectionnee = -1;              // -1 = toutes les campagnes
 
     private boolean interfacePrete = false;
 
+    // Appelée à l'ouverture : contrôle du rôle, liste, filtre et recherche
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
-        super.onCreate(savedInstanceState);
+        super.onCreate(savedInstanceState);             // exécute le onCreate de BaseActivity
 
         // Vérifier le rôle de l'utilisateur
-        if (!allow("Agent")) {
+        if (!allow("Agent")) {                          // contrôle du rôle : réservé à l'Agent
             return;
         }
 
-        setContentView(R.layout.activity_inscription);
+        setContentView(R.layout.activity_inscription);   // affiche le fichier XML de l'écran
 
-        campagneDB = new CampagneDB(helper);
+        campagneDB = new CampagneDB(helper);            // crée les DAO
 
         inscriptionDB = new InscriptionDB(helper);
 
         // Récupération des composants XML
 
-        txtTotalInscrits = findViewById(R.id.txtTotalInscrits);
+        txtTotalInscrits = findViewById(R.id.txtTotalInscrits);   // récupère les composants du XML
 
         txtTotalConfirmes = findViewById(R.id.txtTotalConfirmes);
 
@@ -88,14 +91,14 @@ public class InscriptionActivity extends BaseActivity {
 
         // Adaptateur de la liste
 
-        adapter = new InscriptionAdapter(
+        adapter = new InscriptionAdapter(               // crée l'adapter avec un listener pour les boutons
                 this,
                 listeAffichee,
 
                 new InscriptionAdapter.OnInscriptionAction() {
 
                     @Override
-                    public void onConfirmer(Inscription inscription) {
+                    public void onConfirmer(Inscription inscription) {   // clic sur Confirmer dans une ligne
 
                         changerStatut(
                                 inscription,
@@ -104,27 +107,28 @@ public class InscriptionActivity extends BaseActivity {
                     }
 
                     @Override
-                    public void onAnnuler(Inscription inscription) {
+                    public void onAnnuler(Inscription inscription) {   // clic sur Annuler dans une ligne
 
                         confirmerAnnulation(inscription);
                     }
                 }
         );
 
-        listInscriptions.setAdapter(adapter);
+        listInscriptions.setAdapter(adapter);           // relie l'adapter à la ListView
 
-        listInscriptions.setEmptyView(txtAucuneInscription);
+        listInscriptions.setEmptyView(txtAucuneInscription);   // message si la liste est vide
 
         // Bouton Retour
 
-        findViewById(R.id.btnRetourInscriptions)
+        findViewById(R.id.btnRetourInscriptions)        // bouton Retour
                 .setOnClickListener(v -> finish());
 
         // Choix de la campagne
 
-        spinnerCampagnes.setOnItemSelectedListener(
+        spinnerCampagnes.setOnItemSelectedListener(     // réagit au choix d'une campagne
                 new AdapterView.OnItemSelectedListener() {
 
+                    // Appelée quand on choisit un élément du Spinner
                     @Override
                     public void onItemSelected(
                             AdapterView<?> parent,
@@ -132,12 +136,13 @@ public class InscriptionActivity extends BaseActivity {
                             int position,
                             long id) {
 
-                        campagneSelectionnee =
+                        campagneSelectionnee =          // id de la campagne choisie
                                 idsCampagnes.get(position);
 
-                        chargerInscriptions();
+                        chargerInscriptions();          // recharge la liste
                     }
 
+                    // Appelée si rien n'est sélectionné (inutile ici)
                     @Override
                     public void onNothingSelected(
                             AdapterView<?> parent) {
@@ -147,9 +152,10 @@ public class InscriptionActivity extends BaseActivity {
 
         // Recherche dynamique
 
-        edtRechercheDonneur.addTextChangedListener(
+        edtRechercheDonneur.addTextChangedListener(     // écoute la saisie dans la recherche
                 new TextWatcher() {
 
+                    // Appelée avant la modification du texte (inutile ici)
                     @Override
                     public void beforeTextChanged(
                             CharSequence s,
@@ -158,6 +164,7 @@ public class InscriptionActivity extends BaseActivity {
                             int after) {
                     }
 
+                    // Appelée à chaque lettre tapée
                     @Override
                     public void onTextChanged(
                             CharSequence s,
@@ -165,9 +172,10 @@ public class InscriptionActivity extends BaseActivity {
                             int before,
                             int count) {
 
-                        rechercherInscriptions(s.toString());
+                        rechercherInscriptions(s.toString());   // filtre à chaque lettre
                     }
 
+                    // Appelée après la modification du texte
                     @Override
                     public void afterTextChanged(Editable s) {
                     }
@@ -185,11 +193,11 @@ public class InscriptionActivity extends BaseActivity {
 
         idsCampagnes.clear();
 
-        titres.add(getString(R.string.inscription_toutes_campagnes));
+        titres.add(getString(R.string.inscription_toutes_campagnes));   // premier choix : Toutes les campagnes
 
-        idsCampagnes.add(-1);
+        idsCampagnes.add(-1);                           // id -1 pour Toutes
 
-        for (Campagne campagne :
+        for (Campagne campagne :                        // appel DAO : campagnes de ce centre
                 campagneDB.consulterCampagnes(uid)) {
 
             titres.add(campagne.getTitre());
@@ -197,18 +205,18 @@ public class InscriptionActivity extends BaseActivity {
             idsCampagnes.add(campagne.getId());
         }
 
-        ArrayAdapter<String> spinnerAdapter =
+        ArrayAdapter<String> spinnerAdapter =           // adapter du Spinner
                 new com.example.bloodconnect.ui.AdaptateurTraduit(this, titres);
 
         spinnerAdapter.setDropDownViewResource(
                 com.example.bloodconnect.R.layout.bc_spinner_dropdown_item
         );
 
-        spinnerCampagnes.setAdapter(spinnerAdapter);
+        spinnerCampagnes.setAdapter(spinnerAdapter);    // remplit le Spinner
 
         // Garder la campagne sélectionnée si elle existe encore
 
-        int position = idsCampagnes.indexOf(campagneSelectionnee);
+        int position = idsCampagnes.indexOf(campagneSelectionnee);   // position de l'ancienne sélection
 
         if (position < 0) {
 
@@ -217,7 +225,7 @@ public class InscriptionActivity extends BaseActivity {
             campagneSelectionnee = -1;
         }
 
-        spinnerCampagnes.setSelection(position);
+        spinnerCampagnes.setSelection(position);        // sélectionne la campagne
 
         chargerInscriptions();
     }
@@ -228,7 +236,7 @@ public class InscriptionActivity extends BaseActivity {
 
         listeComplete.clear();
 
-        listeComplete.addAll(
+        listeComplete.addAll(                           // appel DAO : SELECT avec jointures
                 inscriptionDB.consulterInscriptions(
                         uid,
                         campagneSelectionnee)
@@ -240,17 +248,17 @@ public class InscriptionActivity extends BaseActivity {
 
         for (Inscription inscription : listeComplete) {
 
-            if (InscriptionDB.STATUT_CONFIRME.equals(
+            if (InscriptionDB.STATUT_CONFIRME.equals(   // compte les inscriptions confirmées
                     inscription.getStatut())) {
 
                 confirmes++;
             }
         }
 
-        txtTotalInscrits.setText(
+        txtTotalInscrits.setText(                       // nombre total d'inscrits
                 String.valueOf(listeComplete.size()));
 
-        txtTotalConfirmes.setText(
+        txtTotalConfirmes.setText(                      // nombre de confirmés
                 String.valueOf(confirmes));
 
         rechercherInscriptions(
@@ -267,16 +275,16 @@ public class InscriptionActivity extends BaseActivity {
 
         for (Inscription inscription : listeComplete) {
 
-            if (contient(inscription.getNomDonneur(), mot)
+            if (contient(inscription.getNomDonneur(), mot)   // nom, email, téléphone ou statut contient le mot
                     || contient(inscription.getEmailDonneur(), mot)
                     || contient(inscription.getTelephoneDonneur(), mot)
                     || contient(inscription.getStatut(), mot)) {
 
-                listeAffichee.add(inscription);
+                listeAffichee.add(inscription);         // on garde l'inscription
             }
         }
 
-        txtNombreInscriptions.setText(
+        txtNombreInscriptions.setText(                  // nombre de résultats
                 getString(
                         R.string.inscription_nombre,
                         listeAffichee.size())
@@ -293,9 +301,10 @@ public class InscriptionActivity extends BaseActivity {
                     R.string.inscription_aucun_resultat);
         }
 
-        adapter.notifyDataSetChanged();
+        adapter.notifyDataSetChanged();                 // redessine la liste
     }
 
+    // Vérifie si une valeur contient le mot recherché
     private boolean contient(String valeur, String mot) {
 
         return valeur != null &&
@@ -306,15 +315,15 @@ public class InscriptionActivity extends BaseActivity {
 
     private void confirmerAnnulation(Inscription inscription) {
 
-        new AlertDialog.Builder(this)
+        new AlertDialog.Builder(this)                   // boîte de confirmation
                 .setTitle(R.string.msg_annuler_l_inscription)
                 .setMessage(getString(R.string.msg_annuler_inscription_de, inscription.getNomDonneur()))
-                .setPositiveButton(R.string.msg_oui, (dialog, which) ->
+                .setPositiveButton(R.string.msg_oui, (dialog, which) ->   // Oui : statut Annulé
                         changerStatut(
                                 inscription,
                                 InscriptionDB.STATUT_ANNULE,
                                 getString(R.string.msg_inscription_annulee)))
-                .setNegativeButton(R.string.msg_non, null)
+                .setNegativeButton(R.string.msg_non, null)   // Non : rien ne change
                 .show();
     }
 
@@ -327,23 +336,23 @@ public class InscriptionActivity extends BaseActivity {
 
         try {
 
-            boolean resultat = inscriptionDB.modifierStatut(
+            boolean resultat = inscriptionDB.modifierStatut(   // appel DAO : UPDATE du statut
                     inscription.getId(),
                     uid,
                     statut);
 
-            if (resultat) {
+            if (resultat) {                             // une ligne modifiée
 
-                msg(messageSucces);
+                msg(messageSucces);                     // Toast de succès
 
-                chargerInscriptions();
+                chargerInscriptions();                  // recharge la liste
 
             } else {
 
                 msg(getString(R.string.msg_modification_impossible));
             }
 
-        } catch (SQLiteException e) {
+        } catch (SQLiteException e) {                   // erreur de la base
 
             msg(getString(R.string.msg_erreur_lors_de_la_modification));
         }
@@ -352,13 +361,13 @@ public class InscriptionActivity extends BaseActivity {
     // Actualiser automatiquement
 
     @Override
-    protected void onResume() {
+    protected void onResume() {                         // appelée à chaque retour sur l'écran
 
         super.onResume();
 
         if (interfacePrete) {
 
-            chargerCampagnes();
+            chargerCampagnes();                         // recharge le filtre et la liste
         }
     }
 }
