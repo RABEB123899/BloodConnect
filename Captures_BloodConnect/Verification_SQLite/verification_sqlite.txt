@@ -1,0 +1,73 @@
+== Vérification SQLite de bloodconnect.db (copie extraite de l'émulateur le 27/11/2026 17:00) ==
+
+-- Version du schéma (PRAGMA user_version)
+3
+
+-- Intégrité (PRAGMA integrity_check)
+ok
+
+-- Violations de clés étrangères (PRAGMA foreign_key_check ; vide = aucune)
+
+-- Schéma
+CREATE TABLE android_metadata (locale TEXT);
+CREATE TABLE user (id INTEGER PRIMARY KEY AUTOINCREMENT,nom TEXT NOT NULL,email TEXT UNIQUE NOT NULL,password TEXT NOT NULL,telephone TEXT,role TEXT NOT NULL,disponibilite INTEGER DEFAULT 1, statut TEXT NOT NULL DEFAULT 'Actif');
+CREATE TABLE sqlite_sequence(name,seq);
+CREATE TABLE campagne (id INTEGER PRIMARY KEY AUTOINCREMENT,titre TEXT NOT NULL,description TEXT,date TEXT NOT NULL,lieu TEXT NOT NULL,statut TEXT DEFAULT 'Active',agent_id INTEGER NOT NULL,FOREIGN KEY(agent_id) REFERENCES user(id));
+CREATE TABLE inscription (id INTEGER PRIMARY KEY AUTOINCREMENT,donneur_id INTEGER NOT NULL,campagne_id INTEGER NOT NULL,date_inscription TEXT NOT NULL,statut TEXT DEFAULT 'En attente',FOREIGN KEY(donneur_id) REFERENCES user(id),FOREIGN KEY(campagne_id) REFERENCES campagne(id),UNIQUE(donneur_id, campagne_id));
+CREATE TABLE rendez_vous (id INTEGER PRIMARY KEY AUTOINCREMENT,donneur_id INTEGER NOT NULL,agent_id INTEGER NOT NULL,date TEXT NOT NULL,heure TEXT NOT NULL,statut TEXT DEFAULT 'En attente',FOREIGN KEY(donneur_id) REFERENCES user(id),FOREIGN KEY(agent_id) REFERENCES user(id));
+CREATE TABLE demande (id INTEGER PRIMARY KEY AUTOINCREMENT,demandeur_id INTEGER NOT NULL,groupe_sanguin TEXT NOT NULL,quantite INTEGER NOT NULL CHECK (quantite > 0),urgence TEXT NOT NULL,etablissement TEXT NOT NULL,date_demande TEXT NOT NULL,date_limite TEXT NOT NULL,description TEXT,statut TEXT NOT NULL DEFAULT 'En attente',FOREIGN KEY(demandeur_id) REFERENCES user(id));
+
+-- Table user
+id  nom                             email                   password   telephone   role            disponibilite  statut
+--  ------------------------------  ----------------------  ---------  ----------  --------------  -------------  ------
+1   Centre de Transfusion de Tunis  agent@demo.tn           Demo1234   00000000    Agent           1              Actif 
+2   Sami Testeur                    sami.test@demo.tn       Test1234   55123456    Donneur         1              Actif 
+3   Ahmed Ben Ali                   donneur@demo.tn         Demo1234   22000000    Donneur         1              Actif 
+4   RABEB                           validation@demo.tn      Demo1234   23000000    Demandeur       1              Actif 
+5   Mohamed Ben Ali                 demandeur@demo.tn       Demo1234   23000000    Demandeur       1              Actif 
+6   Administrateur BloodConnect     admin@demo.tn           Demo1234   00000000    Administrateur  1              Actif 
+7   Leila Trabelsi Ep Gharbi        leila.trabelsi@demo.tn  Leila2026  22 999 888  Demandeur       1              Actif 
+8   Centre Regional Sfax            sfax@demo.tn            Sfax2026   74000111    Agent           1              Actif 
+9   Nour Ben Salah                  nour.bensalah@demo.tn   Nour2026   98765432    Donneur         1              Actif 
+10  Yassine Mejri                   yassine.mejri@demo.tn   Yassine26  50111222    Donneur         1              Actif 
+
+-- Table campagne
+id  titre                          description                    date        lieu                       statut     agent_id
+--  -----------------------------  -----------------------------  ----------  -------------------------  ---------  --------
+2   Collecte ESPRIT                Grande collecte etudiante      2026-12-10  ESPRIT Ariana              Active     1       
+3   Don du sang Lac 2              Collecte au centre commercial  2026-12-15  Lac 2 Tunis                Planifiée  1       
+4   Journee solidaire Sousse 2026  Campagne regionale             2026-12-18  Sousse Palais des Congres  Active     1       
+5   Collecte Bizerte               Collecte du nord               2026-12-20  Bizerte                    Annulée    1       
+
+-- Table inscription
+id  donneur_id  campagne_id  date_inscription  statut  
+--  ----------  -----------  ----------------  --------
+2   3           2            2026-11-27        Confirmé
+4   2           2            2026-11-27        Annulé  
+
+-- Table rendez_vous
+id  donneur_id  agent_id  date        heure  statut  
+--  ----------  --------  ----------  -----  --------
+1   2           1         2026-11-27  10:30  Confirmé
+2   3           1         2026-11-28  10:30  Confirmé
+3   3           1         2026-11-29  14:00  Annulé  
+5   3           1         2026-11-28  14:20  Annulé  
+6   3           1         2026-12-03  10:00  Confirmé
+
+-- Table demande
+id  demandeur_id  groupe_sanguin  quantite  urgence   etablissement                  date_demande  date_limite  description                                    statut    
+--  ------------  --------------  --------  --------  -----------------------------  ------------  -----------  ---------------------------------------------  ----------
+1   7             O+              4         Critique  Hopital Charles Nicolle Tunis  2026-11-27    2026-12-05   Patient opere en urgence, besoin de poches O+  En attente
+2   7             A-              2         Normale   Clinique El Manar              2026-11-27    2026-12-20   Preparation operation programmee               En attente
+3   7             AB+             1         Urgente   Hopital Militaire Tunis        2026-11-27    2026-12-10   Accident de la route                           Annulée   
+
+-- Doublons d'inscription (donneur, campagne) ; vide = aucun
+
+-- Doublons de créneau RDV non annulé pour un même donneur ; vide = aucun
+
+-- Doublons d'email ; vide = aucun
+
+-- Comptages globaux
+utilisateurs  donneurs  demandeurs  agents  campagnes  demandes  inscriptions  rdv
+------------  --------  ----------  ------  ---------  --------  ------------  ---
+10            4         3           2       4          3         2             5  
