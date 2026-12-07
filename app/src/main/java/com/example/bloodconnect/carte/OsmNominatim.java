@@ -33,24 +33,27 @@ import okhttp3.ResponseBody;
 // tous les mots significatifs demandés (ex. « Sousse Palais des Congres » ne
 // doit pas renvoyer le Palais des congrès de Tunis). Sinon, on se replie sur
 // la ville citée, signalée comme position approximative.
+// Utilisée par MapsActivity (acteur : Donneur) : transforme un nom de lieu en latitude / longitude.
 public class OsmNominatim {
 
+    // adresse du service Nominatim
     private static final String URL_RECHERCHE = "https://nominatim.openstreetmap.org/search";
 
     // Délai minimal entre deux requêtes (politique : 1 requête / seconde max)
     private static final long DELAI_MS = 1100;
 
-    public static final String APPROXIMATIF = " (position approximative)";
+    public static final String APPROXIMATIF = " (position approximative)";   // ajouté à l'adresse quand on n'a trouvé que la ville
 
     // Mots ignorés lors de la vérification
-    private static final Set<String> MOTS_VIDES = new HashSet<>(Arrays.asList(
+    private static final Set<String> MOTS_VIDES = new HashSet<>(Arrays.asList(   // petits mots ignorés dans la comparaison
             "de", "des", "du", "la", "le", "les", "et", "au", "aux", "en", "sur",
             "rue", "avenue", "av", "bd", "boulevard", "tunisie", "tunisia"));
 
-    private static long dernierAppel = 0;
+    private static long dernierAppel = 0;               // heure de la dernière requête (pour attendre 1 s)
 
-    private final OkHttpClient client;
+    private final OkHttpClient client;                  // client HTTP partagé (CarteOsm.client())
 
+    // Constructeur : reçoit le client OkHttp
     public OsmNominatim(OkHttpClient client) {
         this.client = client;
     }
@@ -59,19 +62,19 @@ public class OsmNominatim {
     public LocalisationDB.Point chercher(String texte) {
 
         try {
-            List<String> mots = motsSignificatifs(texte);
+            List<String> mots = motsSignificatifs(texte);   // mots importants du texte
 
             // 0. Un seul mot (« Ariana ») : la ville plutôt que le gouvernorat
             if (mots.size() == 1) {
-                JSONObject v = premier(texte, true);
+                JSONObject v = premier(texte, true);    // recherche limitée aux villes
                 if (v != null && normaliser(v.optString("name")).equals(mots.get(0))) {
-                    return point(v, v.optString("display_name"));
+                    return point(v, v.optString("display_name"));   // coordonnées trouvées
                 }
             }
 
             // 1. Recherche exacte, vérifiée
-            JSONObject r = premier(texte, false);
-            if (r != null && correspond(texte, texteVerifiable(texte, r))) {
+            JSONObject r = premier(texte, false);       // recherche complète
+            if (r != null && correspond(texte, texteVerifiable(texte, r))) {   // vérifie que le résultat contient tous les mots
                 return point(r, r.optString("display_name"));
             }
 
@@ -82,27 +85,27 @@ public class OsmNominatim {
                 if (mot.length() < 3 || mot.chars().allMatch(Character::isDigit)) {
                     continue;
                 }
-                JSONObject v = premier(mot, true);
+                JSONObject v = premier(mot, true);      // cherche la ville seule
                 if (v != null && normaliser(v.optString("name")).equals(mot)) {
-                    return point(v, v.optString("name") + ", Tunisie" + APPROXIMATIF);
+                    return point(v, v.optString("name") + ", Tunisie" + APPROXIMATIF);   // position de la ville seulement
                 }
             }
 
-        } catch (IOException | JSONException e) {
+        } catch (IOException | JSONException e) {       // IOException = réseau ; JSONException = réponse mal formée
             // réseau indisponible ou réponse invalide : lieu non localisé
         }
 
-        return null;
+        return null;                                    // lieu non trouvé
     }
 
     // Première réponse de Nominatim (null si aucune)
     private JSONObject premier(String q, boolean localite) throws IOException, JSONException {
 
-        HttpUrl.Builder url = HttpUrl.get(URL_RECHERCHE).newBuilder()
-                .addQueryParameter("q", q)
-                .addQueryParameter("format", "jsonv2")
-                .addQueryParameter("countrycodes", "tn")
-                .addQueryParameter("limit", "1")
+        HttpUrl.Builder url = HttpUrl.get(URL_RECHERCHE).newBuilder()   // construit l'URL avec ses paramètres
+                .addQueryParameter("q", q)              // q = texte recherché
+                .addQueryParameter("format", "jsonv2")   // réponse au format JSON
+                .addQueryParameter("countrycodes", "tn")   // seulement en Tunisie
+                .addQueryParameter("limit", "1")        // un seul résultat
                 .addQueryParameter("accept-language", "fr")
                 .addQueryParameter("addressdetails", "1");
 
@@ -110,48 +113,50 @@ public class OsmNominatim {
             url.addQueryParameter("featureType", "settlement");
         }
 
-        attendreTour();
+        attendreTour();                                 // respecte 1 requête par seconde
 
-        Request requete = new Request.Builder().url(url.build()).build();
+        Request requete = new Request.Builder().url(url.build()).build();   // requête HTTP GET
 
-        try (Response reponse = client.newCall(requete).execute()) {
+        try (Response reponse = client.newCall(requete).execute()) {   // envoie la requête et attend la réponse (thread d'arrière-plan)
 
-            ResponseBody corps = reponse.body();
-            if (!reponse.isSuccessful() || corps == null) {
+            ResponseBody corps = reponse.body();        // corps de la réponse
+            if (!reponse.isSuccessful() || corps == null) {   // code HTTP 200 attendu
                 throw new IOException("HTTP " + reponse.code());
             }
 
-            JSONArray res = new JSONArray(corps.string());
-            return res.length() > 0 ? res.getJSONObject(0) : null;
+            JSONArray res = new JSONArray(corps.string());   // lit le texte JSON : un tableau de résultats
+            return res.length() > 0 ? res.getJSONObject(0) : null;   // premier résultat, ou null si le tableau est vide
         }
     }
 
+    // Attend si besoin pour ne jamais faire plus d'une requête par seconde
     private static synchronized void attendreTour() {
 
-        long attente = dernierAppel + DELAI_MS - System.currentTimeMillis();
+        long attente = dernierAppel + DELAI_MS - System.currentTimeMillis();   // temps restant avant d'avoir le droit
 
         if (attente > 0) {
             try {
-                Thread.sleep(attente);
+                Thread.sleep(attente);                  // pause du thread d'arrière-plan
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
         }
 
-        dernierAppel = System.currentTimeMillis();
+        dernierAppel = System.currentTimeMillis();      // note l'heure de cette requête
     }
 
+    // Crée un Point à partir des champs lat et lon du JSON
     private static LocalisationDB.Point point(JSONObject r, String adresse) {
         return new LocalisationDB.Point(
-                Double.parseDouble(r.optString("lat")),
+                Double.parseDouble(r.optString("lat")),   // texte JSON -> nombre décimal
                 Double.parseDouble(r.optString("lon")),
                 adresse);
     }
 
     // Texte du résultat utilisé pour la vérification
     private static String texteVerifiable(String demande, JSONObject r) {
-        JSONObject adresse = r.optJSONObject("address");
-        String voie = adresse != null ? adresse.optString("road", null) : null;
+        JSONObject adresse = r.optJSONObject("address");   // partie address du JSON (null si absente)
+        String voie = adresse != null ? adresse.optString("road", null) : null;   // nom de la rue
         return sansVoie(demande, r.optString("display_name"), voie);
     }
 
@@ -177,7 +182,7 @@ public class OsmNominatim {
             }
         }
 
-        return resultat.replace(voie, "");
+        return resultat.replace(voie, "");              // enlève le nom de la rue du texte
     }
 
     // Minuscules, sans accents ni ponctuation
@@ -187,11 +192,11 @@ public class OsmNominatim {
             return "";
         }
 
-        String sansAccents = Normalizer.normalize(s, Normalizer.Form.NFD)
-                .replaceAll("\\p{M}", "");
+        String sansAccents = Normalizer.normalize(s, Normalizer.Form.NFD)   // sépare les lettres et leurs accents
+                .replaceAll("\\p{M}", "");              // supprime les accents
 
         return sansAccents.toLowerCase(Locale.ROOT)
-                .replaceAll("[^\\p{L}\\p{N}]+", " ")
+                .replaceAll("[^\\p{L}\\p{N}]+", " ")    // remplace la ponctuation par des espaces
                 .trim();
     }
 
@@ -201,7 +206,7 @@ public class OsmNominatim {
         List<String> mots = new ArrayList<>();
 
         for (String mot : normaliser(texte).split(" ")) {
-            if (mot.length() >= 2 && !MOTS_VIDES.contains(mot)) {
+            if (mot.length() >= 2 && !MOTS_VIDES.contains(mot)) {   // garde les mots d'au moins 2 lettres, hors petits mots
                 mots.add(mot);
             }
         }
@@ -213,20 +218,20 @@ public class OsmNominatim {
     public static boolean correspond(String demande, String resultat) {
 
         List<String> mots = motsSignificatifs(demande);
-        Set<String> motsResultat = new HashSet<>(Arrays.asList(normaliser(resultat).split(" ")));
+        Set<String> motsResultat = new HashSet<>(Arrays.asList(normaliser(resultat).split(" ")));   // mots du résultat
 
         boolean auMoinsUn = false;
 
         for (String mot : mots) {
-            if (mot.chars().allMatch(Character::isDigit)) {
+            if (mot.chars().allMatch(Character::isDigit)) {   // ignore les nombres
                 continue; // « Lac 2 » s'écrit « Lac II » dans OSM
             }
-            if (!motsResultat.contains(mot)) {
+            if (!motsResultat.contains(mot)) {          // un mot manque : pas correspondant
                 return false;
             }
             auMoinsUn = true;
         }
 
-        return auMoinsUn;
+        return auMoinsUn;                               // vrai si au moins un mot a été trouvé
     }
 }

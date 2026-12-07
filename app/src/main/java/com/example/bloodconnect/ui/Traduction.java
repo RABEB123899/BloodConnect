@@ -10,13 +10,14 @@ import java.util.Map;
 // Traduction de l'AFFICHAGE des valeurs internes (rôles, statuts, urgences, filtres).
 // Les valeurs enregistrées dans SQLite restent en français et ne sont jamais modifiées :
 // seule leur présentation à l'écran change selon la langue choisie.
+// Utilisée par tous les écrans et adapters, pour les 4 acteurs.
 public final class Traduction {
 
-    private static final Map<String, Integer> LIBELLES = new HashMap<>();
+    private static final Map<String, Integer> LIBELLES = new HashMap<>();   // valeur interne -> id du texte traduit (strings.xml)
 
-    static {
+    static {                                            // bloc static : exécuté une seule fois au chargement de la classe
         // Rôles
-        LIBELLES.put("Donneur", R.string.val_donneur);
+        LIBELLES.put("Donneur", R.string.val_donneur);   // R.string... : texte dans values, values-en ou values-ar
         LIBELLES.put("Demandeur", R.string.val_demandeur);
         LIBELLES.put("Agent", R.string.val_agent);
         LIBELLES.put("Administrateur", R.string.val_administrateur);
@@ -65,6 +66,7 @@ public final class Traduction {
         LIBELLES.put("Aucune donnée", R.string.val_aucune_donnee);
     }
 
+    // Constructeur privé : classe utilitaire, pas d'objet à créer
     private Traduction() {
     }
 
@@ -76,8 +78,8 @@ public final class Traduction {
             return "";
         }
 
-        Integer id = LIBELLES.get(valeur);
+        Integer id = LIBELLES.get(valeur);              // id du texte traduit (null si inconnu)
 
-        return id == null ? valeur : context.getString(id);
+        return id == null ? valeur : context.getString(id);   // Android choisit le texte dans la langue active
     }
 }
