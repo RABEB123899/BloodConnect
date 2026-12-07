@@ -1,12 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Fichier de configuration lu par Android : nom du paquet, permissions et liste de TOUS les écrans. -->
+<!-- Un écran (activity) qui n'est pas déclaré ici ne peut pas être ouvert. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Carte des centres : réseau (tuiles, géocodage) et localisation -->
+    <!-- INTERNET : télécharger les tuiles de la carte et interroger Nominatim (OkHttp) -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Localisation approximative et précise (GPS) : demandées aussi à l'exécution dans MapsActivity -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
+    <!-- application : réglages communs (icône, nom, thème, langues) et déclaration des écrans -->
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -19,6 +24,7 @@
         android:theme="@style/Theme.BloodConnect">
         <!-- Page de bienvenue : point d'entrée. Au tout premier lancement, elle ouvre
              d'abord la sélection de la langue (LangueActivity), puis n'y revient plus. -->
+        <!-- exported=true + MAIN / LAUNCHER : c'est l'icône lancée depuis le téléphone -->
         <activity
             android:name=".activities.AccueilActivity"
             android:exported="true"
@@ -48,15 +54,18 @@
             android:name=".MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Écrans de l'Agent (centre) : tableau de bord -->
         <activity
             android:name=".activities.AgentActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Écran de connexion (tous les acteurs) ; adjustResize : l'écran se réduit quand le clavier s'ouvre -->
         <activity
             android:name=".activities.CentreLoginActivity"
             android:exported="false"
             android:theme="@style/Theme.BloodConnect.Login"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Agent : ajouter et gérer les campagnes ; exported=false : ouvrable seulement depuis l'application -->
         <activity
             android:name=".activities.AjouterCampagneActivity"
             android:exported="false"/>
@@ -64,26 +73,32 @@
             android:name=".activities.CampagneActivity"
             android:exported="false"/>
 
+        <!-- Agent : inscriptions des donneurs -->
         <activity
             android:name=".activities.InscriptionActivity"
             android:exported="false"/>
+        <!-- Création de compte (Donneur ou Demandeur) -->
         <activity
             android:name=".activities.CreerCompteActivity"
             android:exported="false"
             android:theme="@style/Theme.BloodConnect.Login"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Écrans du Donneur : accueil -->
         <activity
             android:name=".activities.DonneurActivity"
             android:exported="false"/>
+        <!-- Agent : gestion des rendez-vous -->
         <activity
             android:name=".activities.RendezVousActivity"
             android:exported="false"/>
+        <!-- Donneur : prendre un rendez-vous et gérer sa disponibilité -->
         <activity
             android:name=".activities.PrendreRendezVousActivity"
             android:exported="false"/>
         <activity
             android:name=".activities.DisponibiliteActivity"
             android:exported="false"/>
+        <!-- Écrans du Demandeur : accueil, formulaire, liste des demandes, campagnes en lecture -->
         <activity
             android:name=".activities.DemandeurActivity"
             android:exported="false"/>
@@ -97,9 +112,11 @@
         <activity
             android:name=".activities.CampagnesLectureActivity"
             android:exported="false"/>
+        <!-- Donneur : besoins en sang -->
         <activity
             android:name=".activities.BesoinsSangActivity"
             android:exported="false"/>
+        <!-- Écrans de l'Administrateur : tableau de bord, utilisateurs, ajout, modification, statistiques -->
         <activity
             android:name=".activities.AdministrateurActivity"
             android:exported="false"/>
@@ -118,6 +135,7 @@
             android:name=".activities.StatistiquesActivity"
             android:exported="false"/>
 
+        <!-- Donneur : carte des centres ; adjustPan : le clavier pousse l'écran vers le haut -->
         <activity
             android:name=".activities.MapsActivity"
             android:exported="false"
