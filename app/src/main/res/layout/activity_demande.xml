@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Demandes de sang : « Mes demandes » (Demandeur) et « Besoins en sang » (Donneur).
      Recherche + filtre, liste de cartes, bouton d'ajout. -->
+<!-- Écrans : DemandeActivity (Demandeur) et BesoinsSangActivity (Donneur) utilisent ce même XML -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -63,6 +64,7 @@
 
     </LinearLayout>
 
+    <!-- Nombre de demandes affichées -->
     <TextView
         android:id="@+id/txtNombreDemandes"
         style="@style/BC.Texte.TitreSection"
@@ -73,6 +75,7 @@
         android:layout_marginBottom="10dp"
         tools:text="Mes demandes (0)"/>
 
+    <!-- ===== Liste des demandes (remplie par DemandeAdapter) + message si vide ===== -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -91,6 +94,7 @@
 
     </FrameLayout>
 
+    <!-- Bouton Nouvelle demande (caché côté Donneur) -->
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnNouvelleDemande"
         style="@style/BC.Bouton.Principal"

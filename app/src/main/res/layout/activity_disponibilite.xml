@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Donneur : gestion de la disponibilité (interrupteur + statut) -->
+<!-- Écran : DisponibiliteActivity (setContentView). Acteur : Donneur -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -150,6 +151,7 @@
                 android:textColor="@color/bc_info"
                 app:drawableTint="@color/bc_info"/>
 
+            <!-- Message de succès ou d'erreur -->
             <TextView
                 android:id="@+id/txtMessageDisponibilite"
                 style="@style/BC.Texte"
@@ -160,6 +162,7 @@
                 android:textStyle="bold"
                 android:visibility="gone"/>
 
+            <!-- Boutons Enregistrer et Annuler -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnEnregistrerDisponibilite"
                 style="@style/BC.Bouton.Principal"

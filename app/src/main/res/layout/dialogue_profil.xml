@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Fiche « Mon profil » affichée dans une boîte de dialogue (BaseActivity.afficherProfil) -->
+<!-- Chargé par getLayoutInflater().inflate dans BaseActivity.afficherProfil. Acteurs : les 4 -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

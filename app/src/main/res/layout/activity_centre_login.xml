@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Connexion : logo, champs Material avec icônes, affichage / masquage du
      mot de passe, encadré d'erreur, connexion Google et accès aux 4 espaces. -->
+<!-- Écran : CentreLoginActivity (setContentView). Acteurs : les 4 (Donneur, Demandeur, Agent, Administrateur) -->
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -123,6 +124,7 @@
             tools:text="@string/login_identifiants_incorrects"
             tools:visibility="visible"/>
 
+        <!-- Bouton Se connecter (id login) -->
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/login"
             style="@style/BC.Bouton.Principal"
@@ -160,6 +162,7 @@
 
         </LinearLayout>
 
+        <!-- Bouton Continuer avec Google -->
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/loginGoogle"
             style="@style/BC.Bouton"
@@ -171,6 +174,7 @@
             android:text="@string/login_google"
             android:textColor="@color/bc_texte"/>
 
+        <!-- Lien Créer un compte -->
         <TextView
             android:id="@+id/lienCreerCompte"
             style="@style/BC.Texte"

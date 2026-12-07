@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Administrateur : consultation des utilisateurs (recherche, filtres rôle et statut) -->
+<!-- Écran : UtilisateurActivity (setContentView). Acteur : Administrateur -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -85,6 +86,7 @@
 
     </LinearLayout>
 
+    <!-- Nombre d'utilisateurs affichés -->
     <TextView
         android:id="@+id/txtNombreUtilisateurs"
         style="@style/BC.Texte.TitreSection"
@@ -95,6 +97,7 @@
         android:layout_marginBottom="10dp"
         tools:text="Utilisateurs (0)"/>
 
+    <!-- ===== Liste des utilisateurs (remplie par UtilisateurAdapter) + message si vide ===== -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -113,6 +116,7 @@
 
     </FrameLayout>
 
+    <!-- Bouton Nouvel utilisateur -->
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnNouvelUtilisateur"
         style="@style/BC.Bouton.Principal"

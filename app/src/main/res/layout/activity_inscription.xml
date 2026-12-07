@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Agent : gestion des inscriptions (statistiques, filtre par campagne, recherche) -->
+<!-- Écran : InscriptionActivity (setContentView). Acteur : Agent -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -137,6 +138,7 @@
 
     </LinearLayout>
 
+    <!-- Nombre d'inscriptions affichées -->
     <TextView
         android:id="@+id/txtNombreInscriptions"
         style="@style/BC.Texte.TitreSection"
@@ -147,6 +149,7 @@
         android:layout_marginBottom="10dp"
         tools:text="Liste des inscriptions (0)"/>
 
+    <!-- ===== Liste des inscriptions (remplie par InscriptionAdapter) + message si vide ===== -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"

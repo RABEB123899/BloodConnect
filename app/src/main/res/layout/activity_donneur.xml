@@ -3,6 +3,7 @@
      en-tête dégradé (salutation, menu, recherche) ; liste défilante dont l'en-tête
      (entete_donneur.xml) contient statistiques, carte OSM et actions rapides ;
      barre de navigation inférieure. -->
+<!-- Écran : DonneurActivity (setContentView). Acteur : Donneur -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

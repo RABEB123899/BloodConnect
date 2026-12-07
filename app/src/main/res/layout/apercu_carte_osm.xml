@@ -4,6 +4,7 @@
      affiché dans l'application (la vraie carte est le fragment MapLibre).
      Image : capture de la carte OpenStreetMap de l'application
      (© OpenStreetMap contributors). -->
+<!-- Utilisé seulement par l'éditeur : aucun écran Java ne charge ce fichier -->
 <ImageView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"

@@ -2,6 +2,7 @@
 <!-- Page de bienvenue : bandeau dégradé (logo, slogan, illustration),
      présentation courte, trois atouts, puis « Se connecter » / « Créer un compte ».
      ScrollView + fillViewport : tout reste accessible sur un petit écran. -->
+<!-- Écran : AccueilActivity (setContentView). Acteur : tout utilisateur, avant la connexion. ScrollView = contenu qui défile -->
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

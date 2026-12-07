@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Administrateur : modifier un utilisateur (formulaire commun form_utilisateur.xml) -->
+<!-- Écran : ModifierUtilisateurActivity (setContentView). Acteur : Administrateur -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -67,8 +68,10 @@
 
             </LinearLayout>
 
+            <!-- include : insère ici le formulaire commun form_utilisateur.xml -->
             <include layout="@layout/form_utilisateur"/>
 
+            <!-- Boutons Modifier et Annuler -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnEnregistrerUser"
                 style="@style/BC.Bouton.Principal"

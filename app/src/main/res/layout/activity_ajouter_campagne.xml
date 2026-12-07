@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Agent : ajout / modification d'une campagne -->
+<!-- Écran : AjouterCampagneActivity (setContentView). Acteur : Agent -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -143,11 +144,13 @@
 
             </LinearLayout>
 
+            <!-- Message d'erreur (caché tant qu'il n'y a pas d'erreur) -->
             <TextView
                 android:id="@+id/txtErreur"
                 style="@style/BC.Texte.Erreur"
                 android:visibility="gone"/>
 
+            <!-- Boutons Ajouter et Annuler -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnEnregistrerCampagne"
                 style="@style/BC.Bouton.Principal"
