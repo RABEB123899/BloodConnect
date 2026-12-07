@@ -18,12 +18,15 @@ import com.example.bloodconnect.User;
 import java.util.ArrayList;
 
 // Adaptateur de la liste des utilisateurs (espace Administrateur)
-public class UtilisateurAdapter extends BaseAdapter {
+// Une ligne par compte : nom, contact, rôle, statut, boutons Modifier et Désactiver / Réactiver.
+// Utilisé par l'Administrateur dans UtilisateurActivity.
+public class UtilisateurAdapter extends BaseAdapter {   // hérite de BaseAdapter : classe Android de base pour les adapters de ListView
 
-    private final Context context;
-    private final ArrayList<User> utilisateurs;
-    private final OnUtilisateurAction listener;
+    private final Context context;                      // écran qui utilise l'adapter
+    private final ArrayList<User> utilisateurs;         // données à afficher
+    private final OnUtilisateurAction listener;         // reçoit les clics (implémenté par UtilisateurActivity)
 
+    // Interface : actions que l'écran doit écrire pour les boutons
     public interface OnUtilisateurAction {
 
         void onModifier(User user);
@@ -32,6 +35,7 @@ public class UtilisateurAdapter extends BaseAdapter {
         void onChangerStatut(User user);
     }
 
+    // Constructeur : reçoit les données et le listener
     public UtilisateurAdapter(Context context,
                               ArrayList<User> utilisateurs,
                               OnUtilisateurAction listener) {
@@ -41,41 +45,45 @@ public class UtilisateurAdapter extends BaseAdapter {
         this.listener = listener;
     }
 
+    // Nombre de lignes de la liste
     @Override
     public int getCount() {
         return utilisateurs.size();
     }
 
+    // Utilisateur à une position
     @Override
     public Object getItem(int position) {
         return utilisateurs.get(position);
     }
 
+    // Identifiant d'une ligne
     @Override
     public long getItemId(int position) {
         return utilisateurs.get(position).getId();
     }
 
+    // Construit l'affichage d'une ligne (appelée pour chaque utilisateur visible)
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
 
-        if (convertView == null) {
-            convertView = LayoutInflater.from(context)
+        if (convertView == null) {                      // pas de vue à réutiliser : on en crée une
+            convertView = LayoutInflater.from(context)   // LayoutInflater transforme le XML item_utilisateur en vue
                     .inflate(R.layout.item_utilisateur, parent, false);
         }
 
-        User u = utilisateurs.get(position);
+        User u = utilisateurs.get(position);            // utilisateur de cette ligne
 
-        ((TextView) convertView.findViewById(R.id.itemNomUser)).setText(u.getNom());
+        ((TextView) convertView.findViewById(R.id.itemNomUser)).setText(u.getNom());   // affiche le nom
 
-        String tel = u.getTelephone() == null || u.getTelephone().isEmpty()
+        String tel = u.getTelephone() == null || u.getTelephone().isEmpty()   // tiret si pas de téléphone
                 ? "-" : u.getTelephone();
 
         ((TextView) convertView.findViewById(R.id.itemEmailUser))
                 .setText(context.getString(R.string.rdv_contact, u.getEmail(), tel));
 
         TextView role = convertView.findViewById(R.id.itemRoleUser);
-        role.setText(com.example.bloodconnect.ui.Traduction.libelle(context, u.getRole()));
+        role.setText(com.example.bloodconnect.ui.Traduction.libelle(context, u.getRole()));   // rôle traduit
 
         // Badge du rôle (une couleur par acteur)
         Badge.appliquer(role, couleurRole(u.getRole()));
@@ -91,7 +99,7 @@ public class UtilisateurAdapter extends BaseAdapter {
 
         statut.setText(context.getString(R.string.gestion_statut, com.example.bloodconnect.ui.Traduction.libelle(context, u.getStatut())));
 
-        if (u.estActif()) {
+        if (u.estActif()) {                             // compte actif : bouton Désactiver en rouge
 
             Badge.succes(statut);
             colorerIcone(icone, couleurRole(u.getRole()));
@@ -100,7 +108,7 @@ public class UtilisateurAdapter extends BaseAdapter {
             imgBouton.setImageResource(R.drawable.ic_cancel);
             imgBouton.setImageTintList(ColorStateList.valueOf(Color.parseColor("#D3122F")));
 
-        } else {
+        } else {                                        // compte désactivé : bouton Réactiver en vert
 
             Badge.neutre(statut);
             colorerIcone(icone, Color.parseColor("#A79DA1"));
@@ -110,15 +118,16 @@ public class UtilisateurAdapter extends BaseAdapter {
             imgBouton.setImageTintList(ColorStateList.valueOf(Color.parseColor("#16935A")));
         }
 
-        convertView.findViewById(R.id.btnModifierUser)
+        convertView.findViewById(R.id.btnModifierUser)   // clic Modifier : prévient l'écran
                 .setOnClickListener(v -> listener.onModifier(u));
 
-        convertView.findViewById(R.id.btnStatutUser)
+        convertView.findViewById(R.id.btnStatutUser)    // clic Désactiver / Réactiver : prévient l'écran
                 .setOnClickListener(v -> listener.onChangerStatut(u));
 
-        return convertView;
+        return convertView;                             // renvoie la ligne prête à afficher
     }
 
+    // Choisit l'icône selon le rôle
     private static int iconeRole(String role) {
 
         if (User.ROLE_AGENT.equals(role)) {
@@ -133,7 +142,7 @@ public class UtilisateurAdapter extends BaseAdapter {
             return R.drawable.ic_shield;
         }
 
-        return R.drawable.ic_goutte_pleine;
+        return R.drawable.ic_goutte_pleine;             // Donneur : goutte de sang
     }
 
     // Pastille de l'icône : fond clair + icône de la couleur du rôle (présentation)
